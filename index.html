@@ -1,89 +1,191 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff4e8">
-  <meta name="description" content="LOVE BITE Cloud Kitchen in Zirakpur. Breakfast, lunch, dinner and 26-day tiffin plans.">
-  <title>LOVE BITE | Cloud Kitchen</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7ee">
+  <meta name="description" content="LOVE BITE Cloud Kitchen in Zirakpur. Enjoy our ₹99 Complete Veg Thali, fresh breakfast, lunch, dinner and daily, weekly or monthly tiffin plans.">
+  <title>LOVE BITE Cloud Kitchen | Zirakpur</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement">Freshly prepared in Zirakpur <span aria-hidden="true">·</span> Delivery within 5 km</div>
+
   <header class="site-header">
     <a class="brand" href="#home" aria-label="LOVE BITE home">
-      <span class="brand-mark">♥</span>
-      <span>LOVE <b>BITE</b><small>CLOUD KITCHEN</small></span>
+      <span class="brand-mark" aria-hidden="true">♥</span>
+      <span class="brand-type">LOVE <b>BITE</b><small>CLOUD KITCHEN</small></span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav id="mainNav">
-      <a href="#home">Home</a><a href="#menu">Menu</a><a href="#tiffin">Tiffin Plans</a>
-      <a href="#about">About</a><a href="#contact">Contact</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#tiffin">Tiffin Service</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-order" href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer">Order on WhatsApp <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero" id="home">
       <div class="hero-copy">
-        <span class="eyebrow">FRESH • TASTY • MADE WITH LOVE</span>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Fresh · Tasty · Made with love</p>
         <h1>Good food.<br><em>Big love.</em></h1>
-        <p>Your neighbourhood cloud kitchen for delicious meals throughout the day. Breakfast, lunch and dinner in Zirakpur.</p>
+        <p class="hero-description">Your neighbourhood cloud kitchen for comforting meals made fresh every day. Find your favourite, from breakfast through dinner.</p>
+        <a class="hero-offer" href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20I%27d%20like%20to%20order%20the%20Complete%20Veg%20Thali%20for%20%E2%82%B999." target="_blank" rel="noopener noreferrer" aria-label="Order the Complete Veg Thali for ₹99 on WhatsApp">
+          <span>FEATURED OFFER</span><strong>Complete Veg Thali</strong><b>₹99 <span aria-hidden="true">↗</span></b>
+        </a>
         <div class="hero-actions">
-          <a class="btn primary" href="#menu">Explore Menu</a>
-          <a class="btn secondary" href="#contact">Order Now</a>
+          <a class="button button-primary" href="#menu">Explore the menu <span aria-hidden="true">↓</span></a>
+          <a class="button button-text" href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◉</span> WhatsApp Order Now</a>
         </div>
-        <div class="hero-note">Complete Veg Thali <strong>starting at ₹99</strong></div>
+        <p class="hero-promise">Cooked fresh, with a little extra love.</p>
       </div>
-      <div class="hero-art" role="img" aria-label="Illustration of a delicious Indian meal">
-        <div class="plate"><span>🍛</span><span>🥗</span><span>🫓</span><span>🍚</span></div>
-        <div class="floating-tag">Made fresh<br><b>with love ♥</b></div>
+      <div class="hero-art">
+        <img class="hero-image" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" data-fallback="images/love-bite-thali.svg" alt="A freshly prepared Indian meal" width="1000" height="760" fetchpriority="high" referrerpolicy="no-referrer">
+        <div class="floating-tag"><span aria-hidden="true">♥</span> Made fresh<br><b>just for you</b></div>
       </div>
     </section>
 
-    <section class="highlights">
-      <div><span>🍳</span><b>All-day service</b><small>Breakfast to dinner</small></div>
-      <div><span>🛵</span><b>5 KM delivery</b><small>Across our service area</small></div>
-      <div><span>🥡</span><b>Safe packaging</b><small>Disposable food packing</small></div>
-      <div><span>🍱</span><b>26-day tiffin</b><small>Meal plans available</small></div>
+    <section class="highlights" aria-label="LOVE BITE highlights">
+      <div><span aria-hidden="true">✳</span><b>Freshly made</b><small>Every meal, every day</small></div>
+      <div><span aria-hidden="true">⌂</span><b>Homestyle comfort</b><small>Food that feels like home</small></div>
+      <div><span aria-hidden="true">↗</span><b>Local delivery</b><small>Zirakpur &amp; nearby</small></div>
+      <div><span aria-hidden="true">♡</span><b>Tiffin plans</b><small>Daily, weekly &amp; monthly</small></div>
     </section>
 
-    <section class="section" id="menu">
-      <div class="section-heading"><span class="eyebrow">MADE TO MAKE YOU SMILE</span><h2>Our <em>Menu</em></h2>
-        <p>Freshly prepared food for your everyday cravings.</p></div>
+    <section class="section menu-section" id="menu" aria-labelledby="menuTitle">
+      <div class="section-heading">
+        <p class="eyebrow">Made to make you smile</p>
+        <h2 id="menuTitle">Find your <em>happy plate.</em></h2>
+        <p>Little breakfast pick-me-ups, proper lunches and cosy dinners. There's always something good cooking.</p>
+      </div>
       <div class="menu-grid">
-        <article class="menu-card featured"><div class="food-icon">🍛</div><span class="tag">POPULAR</span><h3>Complete Veg Thali</h3><p>A satisfying, homestyle meal.</p><strong>₹99</strong></article>
-        <article class="menu-card"><div class="food-icon">🥪</div><h3>Breakfast</h3><p>Start your day with a fresh meal.</p><span class="price-note">Ask for today's options</span></article>
-        <article class="menu-card"><div class="food-icon">🍲</div><h3>Lunch</h3><p>Delicious meals for your afternoon.</p><span class="price-note">Ask for today's options</span></article>
-        <article class="menu-card"><div class="food-icon">🥘</div><h3>Dinner</h3><p>Comforting food to end your day.</p><span class="price-note">Ask for today's options</span></article>
+        <section class="menu-card featured" id="thali" aria-labelledby="thaliTitle">
+          <span class="card-kicker">01 / FEATURED OFFER</span>
+          <img class="menu-image" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&amp;fit=crop&amp;w=800&amp;q=82" data-fallback="images/thali-card.svg" alt="A colourful, freshly prepared vegetarian meal" width="800" height="500" loading="lazy" referrerpolicy="no-referrer">
+          <h3 id="thaliTitle">Complete Veg Thali</h3>
+          <p>A satisfying, homestyle meal made fresh with everyday favourites.</p>
+          <div class="card-bottom"><span>Featured price</span><strong>₹99</strong></div>
+          <a class="menu-order-button" href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20I%27d%20like%20to%20order%20the%20Complete%20Veg%20Thali%20for%20%E2%82%B999." target="_blank" rel="noopener noreferrer">Order this thali <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="menu-card" id="breakfast" aria-labelledby="breakfastTitle">
+          <span class="card-kicker">02 / GOOD MORNINGS</span>
+          <img class="menu-image" src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&amp;fit=crop&amp;w=800&amp;q=82" data-fallback="images/breakfast.svg" alt="A freshly prepared breakfast dish" width="800" height="500" loading="lazy" referrerpolicy="no-referrer">
+          <h3 id="breakfastTitle">Breakfast</h3>
+          <p>Start your day with something warm, hearty and freshly made.</p>
+          <div class="card-bottom"><span>Ask for today's menu</span><span aria-hidden="true">↗</span></div>
+          <a class="menu-order-button" href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20please%20share%20today%27s%20breakfast%20menu%20and%20prices." target="_blank" rel="noopener noreferrer">Breakfast menu <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="menu-card" id="lunch" aria-labelledby="lunchTitle">
+          <span class="card-kicker">03 / LUNCH BREAK</span>
+          <img class="menu-image" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=800&amp;q=82" data-fallback="images/lunch.svg" alt="A fresh and colourful lunch plate" width="800" height="500" loading="lazy" referrerpolicy="no-referrer">
+          <h3 id="lunchTitle">Lunch</h3>
+          <p>A proper, feel-good meal to make the middle of your day.</p>
+          <div class="card-bottom"><span>Ask for today's menu</span><span aria-hidden="true">↗</span></div>
+          <a class="menu-order-button" href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20please%20share%20today%27s%20lunch%20menu%20and%20prices." target="_blank" rel="noopener noreferrer">Lunch menu <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="menu-card" id="dinner" aria-labelledby="dinnerTitle">
+          <span class="card-kicker">04 / WINDING DOWN</span>
+          <img class="menu-image" src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&amp;fit=crop&amp;w=800&amp;q=82" data-fallback="images/dinner.svg" alt="A warm, freshly prepared dinner" width="800" height="500" loading="lazy" referrerpolicy="no-referrer">
+          <h3 id="dinnerTitle">Dinner</h3>
+          <p>End the day with familiar flavours and a little extra comfort.</p>
+          <div class="card-bottom"><span>Ask for today's menu</span><span aria-hidden="true">↗</span></div>
+          <a class="menu-order-button" href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20please%20share%20today%27s%20dinner%20menu%20and%20prices." target="_blank" rel="noopener noreferrer">Dinner menu <span aria-hidden="true">↗</span></a>
+        </section>
       </div>
-      <p class="menu-footnote">Menu availability and daily specials may vary. Contact us for today's menu.</p>
+      <p class="menu-footnote">Daily options and prices can change. <a href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20please%20share%20today%27s%20menu%20and%20prices." target="_blank" rel="noopener noreferrer">Message us for today's menu and prices <span aria-hidden="true">↗</span></a></p>
     </section>
 
-    <section class="tiffin-section" id="tiffin">
-      <div class="tiffin-emoji">🍱</div>
-      <div><span class="eyebrow">YOUR DAILY MEAL PARTNER</span><h2>Enjoy our <em>26-Day Tiffin Plan</em></h2>
-        <p>Convenient meal service for your routine. Get in touch for plan details, menu and pricing.</p>
-        <a class="btn primary" href="#contact">Enquire About Tiffin</a></div>
-    </section>
-
-    <section class="section about" id="about">
-      <div class="section-heading"><span class="eyebrow">A LITTLE ABOUT US</span><h2>Food made with <em>LOVE</em></h2></div>
-      <p>LOVE BITE Cloud Kitchen serves breakfast, lunch and dinner in Zirakpur. We focus on tasty everyday meals, convenient ordering and careful disposable packaging. Order directly or find us on your favourite delivery platform.</p>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div><span class="eyebrow">LET'S GET YOU FED</span><h2>Hungry? Let's <em>talk!</em></h2>
-        <p>Serving Zirakpur with a 5 KM delivery radius.</p>
-        <p class="phone">📞 7009792664</p>
-        <a class="btn light" href="https://wa.me/917009792664?text=Hello%20LOVE%20BITE%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener">Order on WhatsApp</a>
+    <section class="tiffin-section" id="tiffin" aria-labelledby="tiffinTitle">
+      <div class="tiffin-intro">
+        <img class="tiffin-image" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=800&amp;q=82" data-fallback="images/tiffin.svg" alt="A fresh, home-style meal" width="800" height="500" loading="lazy" referrerpolicy="no-referrer">
+        <div>
+          <p class="eyebrow">Your everyday meal, sorted</p>
+          <h2 id="tiffinTitle">Veg Tiffin <em>Service.</em></h2>
+          <p>Fresh, comforting vegetarian meals to fit your routine. Choose a plan and order directly with us.</p>
+        </div>
       </div>
-      <div class="platforms"><h3>Also order through</h3><a href="https://www.zomato.com/" target="_blank" rel="noopener">Zomato ↗</a><a href="https://www.swiggy.com/" target="_blank" rel="noopener">Swiggy ↗</a><small>Search for LOVE BITE on the app.</small></div>
+      <div class="tiffin-plan-grid">
+        <article class="tiffin-plan">
+          <span class="plan-kicker">FRESH TODAY</span>
+          <h3>Daily Veg Tiffin</h3>
+          <p>A freshly prepared vegetarian meal for the day.</p>
+          <div class="plan-price">₹99</div>
+          <a class="menu-order-button" href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20I%27d%20like%20to%20order%20the%20Daily%20Veg%20Tiffin%20for%20%E2%82%B999." target="_blank" rel="noopener noreferrer">Order daily <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="tiffin-plan plan-featured">
+          <span class="plan-kicker">A WEEK OF GOOD FOOD</span>
+          <h3>Weekly Veg Tiffin</h3>
+          <p>Make everyday meals one less thing to plan.</p>
+          <div class="plan-price">₹899</div>
+          <a class="menu-order-button" href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20I%27d%20like%20to%20order%20the%20Weekly%20Veg%20Tiffin%20for%20%E2%82%B9899." target="_blank" rel="noopener noreferrer">Order weekly <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="tiffin-plan">
+          <span class="plan-kicker">YOUR MONTH, SORTED</span>
+          <h3>Monthly Veg Tiffin</h3>
+          <p>A regular meal routine with homestyle vegetarian food.</p>
+          <div class="plan-price">₹2,999</div>
+          <a class="menu-order-button" href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20I%27d%20like%20to%20order%20the%20Monthly%20Veg%20Tiffin%20for%20%E2%82%B92999." target="_blank" rel="noopener noreferrer">Order monthly <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section section" id="about" aria-labelledby="aboutTitle">
+      <div class="about-mark" aria-hidden="true"><span>LOVE</span><span>is the secret<br>ingredient.</span><b>♥</b></div>
+      <div class="about-copy">
+        <p class="eyebrow">A little about us</p>
+        <h2 id="aboutTitle">Food should feel<br>like <em>someone cares.</em></h2>
+        <p>That's the idea behind LOVE BITE. We're a neighbourhood cloud kitchen in Zirakpur, making everyday meals with care—from breakfast to dinner. Whether you're ordering a thali or settling into a tiffin routine, we're happy to make you something good.</p>
+        <a class="button button-primary" href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20I%27d%20like%20to%20know%20more%20about%20the%20kitchen." target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contactTitle">
+      <div class="contact-copy">
+        <p class="eyebrow">Your next good meal is close</p>
+        <h2 id="contactTitle">Hungry?<br><em>Let's talk.</em></h2>
+        <p>We're serving Zirakpur and nearby. Tell us what sounds good and we'll help with the rest.</p>
+        <a class="phone-link" href="tel:+917814735783">+91 78147 35783 <span aria-hidden="true">↗</span></a>
+        <p class="delivery-note"><span aria-hidden="true">⌖</span> Zirakpur, Punjab · Delivery within 5 km</p>
+      </div>
+      <div class="contact-options">
+        <a class="contact-option whatsapp-option" href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer">
+          <span class="option-icon" aria-hidden="true">◉</span><span><small>THE DIRECT LINE</small><strong>Order on WhatsApp</strong></span><span aria-hidden="true">↗</span>
+        </a>
+        <a class="contact-option" href="https://www.zomato.com/ncr/search?query=LOVE%20BITE%20Zirakpur" target="_blank" rel="noopener noreferrer">
+          <span class="option-icon platform-icon" aria-hidden="true">Z</span><span><small>FIND US ON</small><strong>Search on Zomato</strong></span><span aria-hidden="true">↗</span>
+        </a>
+        <a class="contact-option" href="https://www.swiggy.com/search?query=LOVE%20BITE%20Zirakpur" target="_blank" rel="noopener noreferrer">
+          <span class="option-icon platform-icon" aria-hidden="true">S</span><span><small>OR SEARCH ON</small><strong>Search on Swiggy</strong></span><span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="location-section" aria-labelledby="locationTitle">
+      <div>
+        <p class="eyebrow">Made with love in Zirakpur</p>
+        <h2 id="locationTitle">Good food,<br><em>close to home.</em></h2>
+        <p>We serve Zirakpur and nearby within a 5 km delivery radius. Message us to confirm delivery coverage for your address.</p>
+      </div>
+      <a class="button button-primary" href="https://www.google.com/maps/search/?api=1&amp;query=LOVE%20BITE%20CLOUD%20KITCHEN%2C%20Zirakpur" target="_blank" rel="noopener noreferrer">Find us in Zirakpur <span aria-hidden="true">↗</span></a>
     </section>
   </main>
 
-  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">♥</span><span>LOVE <b>BITE</b><small>CLOUD KITCHEN</small></span></a>
-    <p>Zirakpur, Punjab · Breakfast | Lunch | Dinner</p><small>© <span id="year"></span> LOVE BITE Cloud Kitchen. All rights reserved.</small>
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home" aria-label="LOVE BITE home">
+      <span class="brand-mark" aria-hidden="true">♥</span>
+      <span class="brand-type">LOVE <b>BITE</b><small>CLOUD KITCHEN</small></span>
+    </a>
+    <p>Fresh food, made with love in Zirakpur.</p>
+    <small>© <span id="year"></span> LOVE BITE Cloud Kitchen</small>
   </footer>
-  <a class="whatsapp-float" href="https://wa.me/917009792664?text=Hello%20LOVE%20BITE" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
-  <script src="script.js"></script>
+
+  <a class="whatsapp-float" href="https://wa.me/917814735783?text=Hello%20LOVE%20BITE%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp">◉</a>
 </body>
 </html>
