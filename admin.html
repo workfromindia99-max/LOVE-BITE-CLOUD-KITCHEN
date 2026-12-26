@@ -33,10 +33,6 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
 <button id="loginButton" type="submit">Login securely</button>
 </form><div id="loginStatus" class="status" role="status"></div>
 </section>
-<section class="panel hidden" id="dashboard">
-<div class="topline"><div><h1>Orders</h1><p class="muted" id="signedIn"></p></div><div class="row"><button class="secondary" id="refreshButton" type="button">Refresh orders</button><button id="logoutButton" type="button">Logout</button></div></div>
-<div id="ordersStatus" class="status" role="status">Loading orders…</div><div id="ordersList"></div>
-</section>
 <section class="panel hidden" id="settingsPanel">
 <h2>Website Editor · Logo, Photos & Prices</h2>
 <p class="muted">Upload a photo or paste an image URL. Changes are saved for the customer website.</p>
@@ -57,6 +53,10 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
 </div>
 <div class="row"><button id="saveSettings" type="button">Save website changes</button><button class="secondary" id="reloadSettings" type="button">Reload saved settings</button></div>
 <p class="hint">Image uploads go to the existing public website-photos bucket in Supabase.</p><div id="settingsStatus" class="status" role="status"></div>
+</section>
+<section class="panel hidden" id="dashboard">
+<div class="topline"><div><h1>Orders</h1><p class="muted" id="signedIn"></p></div><div class="row"><button class="secondary" id="refreshButton" type="button">Refresh orders</button><button id="logoutButton" type="button">Logout</button></div></div>
+<div id="ordersStatus" class="status" role="status">Loading orders…</div><div id="ordersList"></div>
 </section>
 <section class="panel"><p class="muted">Security note: never share your password or private service-role key in chat. This page uses the public project key and Supabase sign-in; database access is controlled by your Supabase Row Level Security policies.</p><a class="button" href="./">Back to website</a></section>
 </main>
