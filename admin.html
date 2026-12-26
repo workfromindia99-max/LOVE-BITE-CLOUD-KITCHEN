@@ -16,7 +16,7 @@ label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}input{width
 button,.button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 19px;background:var(--red);color:white;font-weight:750;font:inherit;cursor:pointer;text-decoration:none;margin-top:14px}
 button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{margin-top:12px;font-size:13px;white-space:pre-wrap}.error{color:#b42318}.ok{color:#18794e}
-.order{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}.order pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,monospace;margin:8px 0 0;color:#51483f}
+.order{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}.order pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,monospace;margin:8px 0 0;color:#51483f}.order h3{margin:0 0 10px;font-size:16px}.order-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}.field{background:#fffaf5;border:1px solid var(--line);border-radius:9px;padding:10px}.field small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.field strong{overflow-wrap:anywhere}.order details{margin-top:12px}.order summary{cursor:pointer;color:var(--muted);font-size:12px}
 .hidden{display:none!important}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 @media(max-width:560px){.panel{padding:17px}main{margin-top:18px}h1{font-size:22px}}
 </style>
@@ -57,7 +57,46 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
    const rows=result.data||[];
    if(!rows.length){status($("ordersStatus"),"No saved orders found yet. WhatsApp messages alone do not automatically create database records.","");return;}
    status($("ordersStatus"),rows.length+" saved order record(s).","ok");
-   rows.forEach((row,index)=>{const card=document.createElement("article");card.className="order";const title=document.createElement("strong");title.textContent="Order "+(index+1);const pre=document.createElement("pre");pre.textContent=JSON.stringify(row,null,2);card.append(title,pre);$("ordersList").append(card);});
+   const candidates = {
+     "Customer name":["customer_name","customer","name","full_name","customername","user_name"],
+     "Mobile number":["mobile_number","mobile","phone_number","phone","contact","customer_phone"],
+     "Delivery address":["delivery_address","address","customer_address"],
+     "Order item":["item_name","item","product_name","product","order_item","food_item","plan","menu_item"],
+     "Quantity":["quantity","qty"],
+     "Unit price":["unit_price","price","item_price"],
+     "Total amount":["total_amount","total","grand_total","amount","final_amount"],
+     "Order date":["created_at","order_date","created","date","timestamp"],
+     "Order status":["status","order_status"]
+   };
+   const normalize=(v)=>String(v).toLowerCase().replace(/[^a-z0-9]/g,"");
+   const pretty=(v)=>{if(v===null||v===undefined||v==="")return "—";if(typeof v==="object")return JSON.stringify(v);return String(v);};
+   rows.forEach((row,index)=>{
+     const card=document.createElement("article");card.className="order";
+     const heading=document.createElement("h3");heading.textContent="Order "+(index+1);card.append(heading);
+     const grid=document.createElement("div");grid.className="order-grid";
+     const used=new Set();
+     Object.entries(candidates).forEach(([label,keys])=>{
+       const actual=Object.keys(row).find(k=>keys.some(candidate=>normalize(candidate)===normalize(k)));
+       if(!actual)return;
+       used.add(actual);
+       const box=document.createElement("div");box.className="field";
+       const small=document.createElement("small");small.textContent=label;
+       const value=document.createElement("strong");value.textContent=pretty(row[actual]);
+       box.append(small,value);grid.append(box);
+     });
+     if(!grid.children.length){
+       Object.entries(row).slice(0,8).forEach(([key,value])=>{
+         const box=document.createElement("div");box.className="field";
+         const small=document.createElement("small");small.textContent=key.replace(/_/g," ");
+         const val=document.createElement("strong");val.textContent=pretty(value);
+         box.append(small,val);grid.append(box);
+       });
+     }
+     card.append(grid);
+     const details=document.createElement("details");const summary=document.createElement("summary");summary.textContent="Show complete record (technical details)";
+     const pre=document.createElement("pre");pre.textContent=JSON.stringify(row,null,2);details.append(summary,pre);card.append(details);
+     $("ordersList").append(card);
+   });
  }
  $("loginForm").addEventListener("submit",async(e)=>{e.preventDefault();$("loginButton").disabled=true;status($("loginStatus"),"Signing in…");const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});$("loginButton").disabled=false;if(error){status($("loginStatus"),"Login failed: "+error.message,"error");return;}showDashboard(data.user);});
  $("refreshButton").addEventListener("click",loadOrders);
