@@ -51,20 +51,20 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
  const showDashboard=(user)=>{loginPanel.classList.add("hidden");dashboard.classList.remove("hidden");$("signedIn").textContent="Signed in as "+(user.email||"admin");loadOrders();};
  async function loadOrders(){
    status($("ordersStatus"),"Loading saved orders…");$("ordersList").replaceChildren();
-   let result=await client.from("love_bite_orders").select("*").order("created_at",{ascending:false}).limit(100);
-   if(result.error && /created_at|column/i.test(result.error.message)) result=await client.from("love_bite_orders").select("*").limit(100);
+   let result=await client.from("orders").select("*").order("created_at",{ascending:false}).limit(100);
+   if(result.error && /created_at|column/i.test(result.error.message)) result=await client.from("orders").select("*").limit(100);
    if(result.error){status($("ordersStatus"),"Could not read the orders table. "+result.error.message+"\nCheck that the orders table exists and its RLS policy allows the signed-in admin to SELECT orders.","error");return;}
    const rows=result.data||[];
    if(!rows.length){status($("ordersStatus"),"No saved orders found in the new LOVE BITE order table yet.","");return;}
    status($("ordersStatus"),rows.length+" saved order record(s).","ok");
    const candidates = {
      "Customer name":["customer_name","customer","name","full_name","customername","user_name"],
-     "Mobile number":["mobile_number","mobile","phone_number","phone","contact","customer_phone"],
+     "Mobile number":["phone","mobile_number","mobile","phone_number","contact","customer_phone"],
      "Delivery address":["delivery_address","address","customer_address"],
-     "Order item":["item_name","item","product_name","product","order_item","food_item","plan","menu_item"],
+     "Order item":["items","item_name","item","product_name","product","order_item","food_item","plan","menu_item"],
      "Quantity":["quantity","qty"],
      "Unit price":["unit_price","price","item_price"],
-     "Total amount":["total_amount","total","grand_total","amount","final_amount"],
+     "Total amount":["total","total_amount","grand_total","amount","final_amount"],
      "Order date":["created_at","order_date","created","date","timestamp"],
      "Order status":["status","order_status"]
    };
