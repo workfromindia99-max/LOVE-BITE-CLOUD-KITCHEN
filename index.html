@@ -1,5 +1,4 @@
-
- html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -23,123 +22,107 @@ h2{color:#b52f25;font-size:28px;margin-bottom:12px}
 .card h3{font-size:22px}
 .food{font-size:42px}
 .price{font-size:30px;font-weight:bold;color:#bd3328;margin:12px}
-.btn{display:inline-block;background:#168a45;color:white;text-decoration:none;padding:12px 20px;border-radius:30px;font-weight:bold;margin-top:8px}
+.btn{display:inline-block;background:#168a45;color:white;text-decoration:none;padding:12px 20px;border:0;border-radius:30px;font-weight:bold;margin-top:8px;cursor:pointer;font-size:16px}
+.btn:hover{background:#106c35}
 .light{background:#fff0df}
+.order-area{background:white;max-width:550px;margin:25px auto;padding:25px;border-radius:18px;box-shadow:0 3px 15px #0001;text-align:left}
+.order-area label{display:block;font-weight:bold;margin-top:13px}
+.order-area input,.order-area select,.order-area textarea{width:100%;padding:13px;margin-top:5px;border:1px solid #ddcbbb;border-radius:9px;font-size:16px;background:#fffdf9}
+.order-area textarea{min-height:85px;resize:vertical}
+.total{background:#fff0df;padding:15px;border-radius:10px;margin-top:18px;font-size:21px;font-weight:bold;text-align:center;color:#b52f25}
+.submit{width:100%;padding:15px;margin-top:18px;font-size:18px}
+.note{font-size:13px;color:#777;margin-top:10px;text-align:center}
 footer{background:#33251e;color:white;padding:25px;text-align:center}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">LOVE BITE ❤️</div>
 <p>Ghar Jaisa Swad</p>
 <nav>
-<a href="#home">Home</a>
-<a href="#meals">Breakfast / Lunch / Dinner</a>
-<a href="#menu">Menu</a>
-<a href="#tiffin">Tiffin</a>
-<a href="#contact">Contact</a>
+<a href="#home">Home</a><a href="#meals">Breakfast / Lunch / Dinner</a><a href="#menu">Menu</a><a href="#tiffin">Tiffin</a><a href="#order">Place Order</a><a href="#contact">Contact</a>
 </nav>
 </header>
-
 <div class="hero" id="home">
 <h1>Good Food. Big Love. ❤️</h1>
-<p>Pure Vegetarian Cloud Kitchen</p>
-<p>Fresh Food, Made with Love in Zirakpur</p>
-<p>Delivery within 5 KM</p>
-<a class="btn" href="#meals">Order Food</a>
+<p>Pure Vegetarian Cloud Kitchen</p><p>Fresh Food, Made with Love in Zirakpur</p><p>Delivery within 5 KM</p>
+<a class="btn" href="#order">ORDER NOW</a>
 </div>
-
 <section id="meals">
-<h2>Our Daily Meals 🍽️</h2>
-<p>Fresh Pure Vegetarian Meals - ₹99 Each</p>
+<h2>Our Daily Meals 🍽️</h2><p>Fresh Pure Vegetarian Meals - ₹99 Each</p>
 <div class="cards">
-
-<div class="card">
-<div class="food">🍳</div>
-<h3>Breakfast</h3>
-<p>Fresh Vegetarian Breakfast</p>
-<div class="price">₹99</div>
-<a class="btn" target="_blank" rel="noopener" href="https://wa.me/919878544669?text=Hello%20LOVE%20BITE%2C%20I%20want%20Breakfast%20for%20Rs%2099.">Order Breakfast</a>
-</div>
-
-<div class="card">
-<div class="food">🍛</div>
-<h3>Lunch</h3>
-<p>Fresh Homemade Vegetarian Lunch</p>
-<div class="price">₹99</div>
-<a class="btn" target="_blank" rel="noopener" href="https://wa.me/919878544669?text=Hello%20LOVE%20BITE%2C%20I%20want%20Lunch%20for%20Rs%2099.">Order Lunch</a>
-</div>
-
-<div class="card">
-<div class="food">🍽️</div>
-<h3>Dinner</h3>
-<p>Fresh Homemade Vegetarian Dinner</p>
-<div class="price">₹99</div>
-<a class="btn" target="_blank" rel="noopener" href="https://wa.me/919878544669?text=Hello%20LOVE%20BITE%2C%20I%20want%20Dinner%20for%20Rs%2099.">Order Dinner</a>
-</div>
-
+<div class="card"><div class="food">🍳</div><h3>Breakfast</h3><p>Fresh Vegetarian Breakfast</p><div class="price">₹99</div><button class="btn" type="button" onclick="selectItem('Breakfast')">ORDER BREAKFAST</button></div>
+<div class="card"><div class="food">🍛</div><h3>Lunch</h3><p>Fresh Homemade Vegetarian Lunch</p><div class="price">₹99</div><button class="btn" type="button" onclick="selectItem('Lunch')">ORDER LUNCH</button></div>
+<div class="card"><div class="food">🍽️</div><h3>Dinner</h3><p>Fresh Homemade Vegetarian Dinner</p><div class="price">₹99</div><button class="btn" type="button" onclick="selectItem('Dinner')">ORDER DINNER</button></div>
 </div>
 </section>
-
 <section id="menu" class="light">
 <h2>Our Special Menu</h2>
-<div class="cards">
-<div class="card">
-<div class="food">🥗</div>
-<h3>Complete Veg Thali</h3>
-<p>Fresh Homemade Veg Thali</p>
-<div class="price">₹99</div>
-<a class="btn" target="_blank" rel="noopener" href="https://wa.me/919878544669?text=Hello%20LOVE%20BITE%2C%20I%20want%20Complete%20Veg%20Thali%20for%20Rs%2099.">Order Thali</a>
-</div>
-</div>
+<div class="cards"><div class="card"><div class="food">🥗</div><h3>Complete Veg Thali</h3><p>Fresh Homemade Veg Thali</p><div class="price">₹99</div><button class="btn" type="button" onclick="selectItem('Complete Veg Thali')">ORDER THALI</button></div></div>
 </section>
-
 <section id="tiffin">
 <h2>26 Days Tiffin Service ❤️</h2>
 <div class="cards">
-
-<div class="card">
-<div class="food">🍱</div>
-<h3>Daily Tiffin</h3>
-<div class="price">₹99</div>
-<a class="btn" target="_blank" rel="noopener" href="https://wa.me/919878544669?text=Hello%20LOVE%20BITE%2C%20Daily%20Tiffin%20Rs%2099.">Order Daily</a>
-</div>
-
-<div class="card">
-<div class="food">🥘</div>
-<h3>Weekly Tiffin</h3>
-<div class="price">₹899</div>
-<a class="btn" target="_blank" rel="noopener" href="https://wa.me/919878544669?text=Hello%20LOVE%20BITE%2C%20Weekly%20Tiffin%20Rs%20899.">Order Weekly</a>
-</div>
-
-<div class="card">
-<div class="food">🍲</div>
-<h3>Monthly Tiffin</h3>
-<p>26 Days Plan</p>
-<div class="price">₹2,999</div>
-<a class="btn" target="_blank" rel="noopener" href="https://wa.me/919878544669?text=Hello%20LOVE%20BITE%2C%20Monthly%2026%20Days%20Tiffin%20Rs%202999.">Order Monthly</a>
-</div>
-
+<div class="card"><div class="food">🍱</div><h3>Daily Tiffin</h3><div class="price">₹99</div><button class="btn" type="button" onclick="selectItem('Daily Tiffin')">ORDER DAILY</button></div>
+<div class="card"><div class="food">🥘</div><h3>Weekly Tiffin</h3><div class="price">₹899</div><button class="btn" type="button" onclick="selectItem('Weekly Tiffin')">ORDER WEEKLY</button></div>
+<div class="card"><div class="food">🍲</div><h3>Monthly Tiffin</h3><p>26 Days Plan</p><div class="price">₹2,999</div><button class="btn" type="button" onclick="selectItem('Monthly Tiffin')">ORDER MONTHLY</button></div>
 </div>
 </section>
-
+<section id="order" class="light">
+<h2>🛒 Place Your Order</h2><p>Fill in your details to order directly from LOVE BITE.</p>
+<div class="order-area">
+<form id="orderForm">
+<label for="customerName">Your Name *</label><input id="customerName" type="text" placeholder="Enter your name" autocomplete="name" required>
+<label for="customerPhone">Mobile Number *</label><input id="customerPhone" type="tel" inputmode="numeric" placeholder="10 digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+<label for="item">Select Food / Tiffin *</label>
+<select id="item" required>
+<option value="Breakfast">Breakfast - ₹99</option><option value="Lunch">Lunch - ₹99</option><option value="Dinner">Dinner - ₹99</option><option value="Complete Veg Thali">Complete Veg Thali - ₹99</option><option value="Daily Tiffin">Daily Tiffin - ₹99</option><option value="Weekly Tiffin">Weekly Tiffin - ₹899</option><option value="Monthly Tiffin">Monthly Tiffin - ₹2,999</option>
+</select>
+<label for="quantity">Quantity *</label><input id="quantity" type="number" min="1" max="50" value="1" required>
+<label for="address">Delivery Address *</label><textarea id="address" placeholder="House number, sector, area, Zirakpur" required></textarea>
+<label for="instructions">Additional Instructions (Optional)</label><textarea id="instructions" placeholder="Any special request?"></textarea>
+<div class="total">Total Amount: ₹<span id="total">99</span></div>
+<button class="btn submit" type="submit">PLACE ORDER ON WHATSAPP ❤️</button>
+<p class="note">Your order details will open in WhatsApp for sending to LOVE BITE. Delivery charges, if any, will be confirmed separately.</p>
+</form>
+</div>
+</section>
 <section id="contact" class="light">
-<h2>Contact LOVE BITE</h2>
-<p>Zirakpur, Punjab</p>
-<p>Delivery Radius: 5 KM</p>
-<p>WhatsApp: +91 98785 44669</p>
-<a class="btn" target="_blank" rel="noopener" href="https://wa.me/919878544669?text=Hello%20LOVE%20BITE%2C%20please%20share%20your%20menu.">WhatsApp Us</a>
+<h2>Contact LOVE BITE</h2><p>Zirakpur, Punjab</p><p>Delivery Radius: 5 KM</p><p>WhatsApp: +91 98785 44669</p>
+<a class="btn" target="_blank" rel="noopener" href="https://wa.me/919878544669">WhatsApp Us</a>
 </section>
-
-<footer>
-<h3>LOVE BITE ❤️</h3>
-<p>Ghar Jaisa Swad</p>
-<p>Pure Vegetarian Cloud Kitchen</p>
-<p>Fresh Food, Made with Love in Zirakpur.</p>
-<p>© 2026 LOVE BITE</p>
-</footer>
-
+<footer><h3>LOVE BITE ❤️</h3><p>Ghar Jaisa Swad</p><p>Pure Vegetarian Cloud Kitchen</p><p>Fresh Food, Made with Love in Zirakpur.</p><p>© 2026 LOVE BITE</p></footer>
+<script>
+const prices={"Breakfast":99,"Lunch":99,"Dinner":99,"Complete Veg Thali":99,"Daily Tiffin":99,"Weekly Tiffin":899,"Monthly Tiffin":2999};
+const item=document.getElementById("item");
+const quantity=document.getElementById("quantity");
+const total=document.getElementById("total");
+function updateTotal(){
+ const price=prices[item.value]||99;
+ const qty=Math.max(1,Math.min(50,Number(quantity.value)||1));
+ total.textContent=(price*qty).toLocaleString("en-IN");
+}
+function selectItem(name){
+ item.value=name;quantity.value=1;updateTotal();
+ document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+item.addEventListener("change",updateTotal);
+quantity.addEventListener("input",updateTotal);
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("address").value.trim();
+ const instructions=document.getElementById("instructions").value.trim();
+ const food=item.value;const qty=Number(quantity.value);const price=prices[food];
+ if(!name||!/^[0-9]{10}$/.test(phone)||!address||!Number.isInteger(qty)||qty<1||qty>50){
+  alert("Please enter your name, valid 10 digit mobile number, address and quantity.");return;
+ }
+ const message="Hello LOVE BITE ❤️\nNEW WEBSITE ORDER\n\nCustomer Name: "+name+"\nMobile: "+phone+"\nFood: "+food+"\nQuantity: "+qty+"\nPrice: ₹"+price+" each\nTotal: ₹"+(price*qty)+"\n\nDelivery Address: "+address+"\nSpecial Instructions: "+(instructions||"None")+"\n\nPlease confirm my order and delivery charges.";
+ const url="https://wa.me/919878544669?text="+encodeURIComponent(message);
+ window.location.href=url;
+});
+updateTotal();
+</script>
 </body>
 </html>
-
