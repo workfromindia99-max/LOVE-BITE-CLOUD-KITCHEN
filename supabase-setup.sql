@@ -89,3 +89,8 @@ where id = 1 and (special_thali_price is null or special_thali_price = 99);
 
 -- Refresh PostgREST's schema cache so the new columns are immediately visible.
 notify pgrst, 'reload schema';
+
+
+-- Separate customer-facing photo for the ₹149 Special Veg Thali + Kheer.
+alter table public.love_bite_site_settings add column if not exists special_thali_image_url text;
+notify pgrst, 'reload schema';
