@@ -1,38 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
-  <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#faead4"/><stop offset="1" stop-color="#f2d6bd"/></linearGradient>
-    <radialGradient id="bowl" cx=".35" cy=".26" r=".85"><stop stop-color="#fffefa"/><stop offset=".83" stop-color="#f5eddf"/><stop offset="1" stop-color="#d6c6b1"/></radialGradient>
-    <radialGradient id="gravy" cx=".34" cy=".24" r=".83"><stop stop-color="#f18a4e"/><stop offset="1" stop-color="#aa3328"/></radialGradient>
-    <linearGradient id="flatbread" x2="1" y2="1"><stop stop-color="#f8dc9f"/><stop offset="1" stop-color="#dba952"/></linearGradient>
-    <filter id="shadow" x="-.2" y="-.3" width="1.4" height="1.7"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dy="13"/><feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <path fill="url(#bg)" d="M0 0h800v500H0z"/>
-  <circle cx="118" cy="400" r="95" fill="#fff7e7" opacity=".48"/>
-  <circle cx="681" cy="97" r="70" fill="#d58a5d" opacity=".1"/>
-  <g filter="url(#shadow)" transform="rotate(-5 385 260)">
-    <ellipse cx="376" cy="278" rx="227" ry="157" fill="#d4c2aa"/>
-    <ellipse cx="376" cy="266" rx="227" ry="156" fill="url(#bowl)" stroke="#fffdf8" stroke-width="9"/>
-    <ellipse cx="376" cy="260" rx="194" ry="128" fill="#fbf6eb" stroke="#e8ddcd" stroke-width="3"/>
-    <ellipse cx="376" cy="256" rx="174" ry="108" fill="url(#gravy)"/>
-    <path d="M245 229c48-54 126-69 229-33-58 2-99 20-140 65-24 26-52 35-88 34" fill="#ffad6b" opacity=".43"/>
-    <g fill="#f1d9a0">
-      <rect x="295" y="212" width="48" height="46" rx="12" transform="rotate(-12 295 212)"/>
-      <rect x="381" y="196" width="48" height="45" rx="12" transform="rotate(13 381 196)"/>
-      <rect x="434" y="256" width="50" height="46" rx="12" transform="rotate(-7 434 256)"/>
-      <rect x="337" y="296" width="48" height="44" rx="12" transform="rotate(8 337 296)"/>
-      <rect x="261" y="277" width="43" height="40" rx="11" transform="rotate(-15 261 277)"/>
-    </g>
-    <g fill="#4e7a49">
-      <path d="M364 202c-10-31-1-42 21-31 3 18-4 29-21 31Zm80 49c2-27 14-33 29-17-4 18-15 24-29 17Zm-121 60c-9-23 0-33 20-25 5 14-2 23-20 25Z"/>
-    </g>
-    <g fill="#f3da9b"><circle cx="354" cy="276" r="4"/><circle cx="416" cy="321" r="4"/><circle cx="299" cy="252" r="3"/></g>
-  </g>
-  <g transform="rotate(14 620 340)">
-    <ellipse cx="626" cy="359" rx="98" ry="39" fill="#d6c1a3"/>
-    <ellipse cx="626" cy="350" rx="98" ry="38" fill="url(#flatbread)" stroke="#efc578" stroke-width="3"/>
-    <path d="M554 352c36-20 87-22 144-9M574 372c27-13 66-16 105-7" fill="none" stroke="#fff0c8" stroke-linecap="round" stroke-width="5"/>
-    <g fill="#ae733c" opacity=".64"><circle cx="597" cy="342" r="5"/><circle cx="651" cy="363" r="4"/><circle cx="631" cy="338" r="3"/></g>
-  </g>
-  <path d="M135 173c28 12 41 31 42 58-25-11-39-30-42-58Zm-19 27c30 4 48 18 57 43-27-4-45-18-57-43Z" fill="#5d8550"/>
-  <g fill="#fff9ed" opacity=".85"><path d="m668 139 5 14 14 5-14 5-5 14-5-14-14-5 14-5Zm-526 178 4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/></g>
-</svg>
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#faf8f2"/><stop offset="1" stop-color="#c6b3a1"/></linearGradient><linearGradient id="plate" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e7e2d8"/></linearGradient><filter id="sh"><feGaussianBlur stdDeviation="12"/></filter></defs>
+ <rect width="800" height="500" rx="34" fill="url(#bg)"/><circle cx="105" cy="90" r="48" fill="#fff" opacity=".45"/><circle cx="700" cy="400" r="72" fill="#fff" opacity=".35"/>
+ <ellipse cx="400" cy="393" rx="240" ry="35" fill="#43534a" opacity=".14" filter="url(#sh)"/>
+ <ellipse cx="400" cy="280" rx="250" ry="150" fill="#b8a995"/><ellipse cx="400" cy="265" rx="250" ry="150" fill="url(#plate)" stroke="#fff" stroke-width="9"/>
+ <ellipse cx="400" cy="263" rx="218" ry="122" fill="#f2eadb"/>
+ <g><ellipse cx="300" cy="240" rx="92" ry="66" fill="#ba654f"/><ellipse cx="300" cy="231" rx="83" ry="57" fill="#f5ad55"/><path d="M250 224q40-34 92 0" fill="none" stroke="#ffe3a1" stroke-width="8" stroke-linecap="round"/>
+ <ellipse cx="512" cy="240" rx="80" ry="62" fill="#6f956d"/><ellipse cx="512" cy="231" rx="70" ry="52" fill="#93b56f"/><circle cx="490" cy="221" r="9" fill="#f6d16b"/><circle cx="530" cy="241" r="10" fill="#f6d16b"/>
+ <ellipse cx="405" cy="315" rx="100" ry="53" fill="#fffdf7" stroke="#e5dccb" stroke-width="4"/><path d="M330 312q72-35 150 0" fill="none" stroke="#d9c49b" stroke-width="7" stroke-linecap="round"/>
+ </g>
+ <g fill="#293744"><ellipse cx="370" cy="260" rx="8" ry="12"/><ellipse cx="430" cy="260" rx="8" ry="12"/></g><path d="M382 281q18 18 36 0" fill="none" stroke="#b85f45" stroke-width="7" stroke-linecap="round"/>
+ <g fill="#fff" opacity=".85"><path d="M173 166l10-18 10 18-10 18z"/><path d="M630 132l8-15 8 15-8 15z"/></g>
+ <rect x="242" y="425" width="316" height="44" rx="22" fill="#293744"/><text x="400" y="454" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="3" fill="#fff">DINNER</text>
+ </svg>
