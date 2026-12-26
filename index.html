@@ -87,25 +87,12 @@ footer p{margin:5px;color:#c5cbd0}
 <label for="instructions">Additional Instructions</label><textarea id="instructions" placeholder="Any special request?"></textarea>
 <div class="total">Total Amount: ₹<span id="total">99</span></div><button class="btn submit" id="submitBtn" type="submit">PLACE ORDER ❤️</button><p class="status" id="orderStatus" aria-live="polite">Order details are securely submitted to PUNJAB DA RAJWADA.</p></form></div></section>
 <section id="reviews">
-<h2>⭐ अपना अनुभव बताएं</h2>
-<p class="sub">आपकी राय हमारे लिए बहुत कीमती है। हमें 1 से 5 स्टार रेटिंग दें।</p>
-<div class="review-box">
-<form id="reviewForm">
-<p><strong>PUNJAB DA RAJWADA को कितने स्टार देंगे?</strong></p>
-<div class="star-picker" role="radiogroup" aria-label="Choose rating">
-<label aria-label="5 stars">★<input type="radio" name="rating" value="5"></label>
-<label aria-label="4 stars">★<input type="radio" name="rating" value="4"></label>
-<label aria-label="3 stars">★<input type="radio" name="rating" value="3"></label>
-<label aria-label="2 stars">★<input type="radio" name="rating" value="2"></label>
-<label aria-label="1 star">★<input type="radio" name="rating" value="1" required></label>
-</div>
-<label for="reviewName">आपका नाम</label><input id="reviewName" maxlength="60" placeholder="अपना नाम लिखें">
-<label for="reviewText">आपका अनुभव (वैकल्पिक)</label><textarea id="reviewText" maxlength="500" placeholder="खाने का स्वाद और सेवा कैसी लगी?"></textarea>
-<button class="btn submit" type="submit">रेटिंग WhatsApp पर भेजें ⭐</button>
-<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=PUNJAB+DA+RAJWADA+Zirakpur+Punjab" target="_blank" rel="noopener" style="display:block;text-align:center;background:linear-gradient(135deg,#4285f4,#2867c7)">Google पर PUNJAB DA RAJWADA खोजें ⭐</a>
-<p style="text-align:center;font-size:13px;color:#71808a">Google खुलने पर सही PUNJAB DA RAJWADA प्रोफ़ाइल चुनें। यदि प्रोफ़ाइल दिखाई दे, तो वहीं अपना असली अनुभव लिखें।</p>
-<p id="ratingStatus" aria-live="polite">रेटिंग भेजने के लिए स्टार चुनें।</p>
-</form></div></section>
+<h2>⭐ Google पर अपना अनुभव बताएं</h2>
+<p class="sub">आपकी सच्ची राय हमारे लिए बहुत कीमती है। कृपया Google पर PUNJAB DA RAJWADA को रेटिंग और रिव्यू दें।</p>
+<div class="review-box" style="text-align:center">
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=PUNJAB+DA+RAJWADA+Zirakpur+Punjab" target="_blank" rel="noopener" style="display:block;text-align:center;background:linear-gradient(135deg,#4285f4,#2867c7)">Google पर रेटिंग दें ⭐</a>
+<p style="text-align:center;font-size:13px;color:#71808a">Google Maps खुलने पर सही PUNJAB DA RAJWADA प्रोफ़ाइल चुनें और अपना असली अनुभव लिखें।</p>
+</div></section>
 <section id="contact" class="light"><h2>Contact PUNJAB DA RAJWADA</h2><p>Zirakpur, Punjab · Delivery radius 5 KM</p><p>WhatsApp: +91 98785 44669</p><a class="btn" href="https://wa.me/919878544669" target="_blank" rel="noopener">WhatsApp Us</a></section>
 <footer><h3>♛ PUNJAB DA RAJWADA ♛</h3><p>ASLI PUNJABI SWAD · Royal Taste • Punjabi Tradition</p><p>Pure Vegetarian Cloud Kitchen · Freshly prepared in Zirakpur.</p><p>© <span id="year"></span> PUNJAB DA RAJWADA</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
@@ -129,16 +116,6 @@ const {error}=await db.from('love_bite_orders').insert(payload);
 const message='Hello PUNJAB DA RAJWADA ❤️\nNEW WEBSITE ORDER\n\nOrder ID: '+'Submitted'+'\nCustomer Name: '+name+'\nMobile: '+phone+'\nFood: '+food+'\nQuantity: '+qty+'\nPrice: ₹'+price+' each\nTotal: ₹'+(price*qty)+'\nDelivery Address: '+address+'\nSpecial Instructions: '+(instructions||'None')+'\n\nPlease confirm my order and delivery charges.';
 if(error){status.textContent='Database save failed: '+error.message+' — opening WhatsApp so your order is not lost.';alert('Database save failed. Your order details will still open in WhatsApp. Please send the message.');}else{status.textContent='Order saved successfully! WhatsApp is opening for confirmation.';}
 const wa='https://wa.me/919878544669?text='+encodeURIComponent(message);window.location.href=wa;btn.disabled=false;btn.textContent='PLACE ORDER ❤️';
-});
-document.getElementById('reviewForm').addEventListener('submit',e=>{
- e.preventDefault();
- const chosen=document.querySelector('input[name="rating"]:checked');
- if(!chosen){document.getElementById('ratingStatus').textContent='कृपया 1 से 5 स्टार चुनें।';return;}
- const rating=Number(chosen.value),name=document.getElementById('reviewName').value.trim(),review=document.getElementById('reviewText').value.trim();
- const stars='★'.repeat(rating)+'☆'.repeat(5-rating);
- const message='नमस्ते PUNJAB DA RAJWADA! ❤️\\nमेरी ग्राहक रेटिंग: '+stars+' ('+rating+'/5)\\nनाम: '+(name||'नहीं बताया')+'\\nमेरा अनुभव: '+(review||'कोई टिप्पणी नहीं');
- document.getElementById('ratingStatus').textContent='WhatsApp खुल रहा है। कृपया Send दबाकर अपनी रेटिंग भेज दें।';
- window.open('https://wa.me/919878544669?text='+encodeURIComponent(message),'_blank','noopener');
 });
 updateTotal();
 </script></body></html>
