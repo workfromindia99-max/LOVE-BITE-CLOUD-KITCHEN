@@ -65,3 +65,27 @@ drop policy if exists "Signed-in users can upload LOVE BITE website photos" on s
 create policy "Signed-in users can upload LOVE BITE website photos" on storage.objects for insert to authenticated with check (bucket_id='website-photos');
 drop policy if exists "Signed-in users can update LOVE BITE website photos" on storage.objects;
 create policy "Signed-in users can update LOVE BITE website photos" on storage.objects for update to authenticated using (bucket_id='website-photos') with check (bucket_id='website-photos');
+
+
+-- Add columns required by the current LOVE BITE admin editor.
+-- Safe to run on an existing table; does not drop or alter profiles/orders.
+alter table public.love_bite_site_settings
+  add column if not exists menu_breakfast text,
+  add column if not exists menu_lunch text,
+  add column if not exists menu_dinner text,
+  add column if not exists menu_tiffin text,
+  add column if not exists menu_thali text,
+  add column if not exists menu_special_thali text,
+  add column if not exists special_thali_price integer not null default 149;
+
+-- Keep the agreed thali prices when upgrading the old default values.
+update public.love_bite_site_settings
+set thali_price = 129
+where id = 1 and thali_price = 99;
+
+update public.love_bite_site_settings
+set special_thali_price = 149
+where id = 1 and (special_thali_price is null or special_thali_price = 99);
+
+-- Refresh PostgREST's schema cache so the new columns are immediately visible.
+notify pgrst, 'reload schema';
