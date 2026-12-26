@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7ee">
+<title>LOVE BITE | Admin</title>
+<style>
+:root{color-scheme:light;--ink:#29231f;--muted:#71675f;--red:#c63d2d;--cream:#fff7ee;--line:#eee5d8}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px max(5%,calc((100% - 980px)/2));background:#fffdf9;border-bottom:1px solid var(--line)}
+.brand{font-weight:850;font-size:21px;letter-spacing:-.5px}.brand b{color:var(--red)}header p{margin:5px 0 0;color:var(--muted);font-size:13px}
+main{width:min(940px,92%);margin:28px auto 60px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 8px 24px #4b2c1410}
+h1{font-size:25px;margin:0 0 6px}h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}input{width:100%;padding:13px;border:1px solid #d9cec2;border-radius:9px;font:inherit;background:#fff}
+button,.button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 19px;background:var(--red);color:white;font-weight:750;font:inherit;cursor:pointer;text-decoration:none;margin-top:14px}
+button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{margin-top:12px;font-size:13px;white-space:pre-wrap}.error{color:#b42318}.ok{color:#18794e}
+.order{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}.order pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,monospace;margin:8px 0 0;color:#51483f}
+.hidden{display:none!important}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:560px){.panel{padding:17px}main{margin-top:18px}h1{font-size:22px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><div class="brand">LOVE <b>BITE</b> <span style="font-size:12px;color:#71675f">ADMIN PANEL</span></div><p>Private order dashboard · Zirakpur</p></header>
+<main>
+<section class="panel" id="loginPanel">
+<h1>Admin Login</h1><p class="muted">Sign in with the admin account already created in your LOVE BITE Supabase project.</p>
+<form id="loginForm">
+<label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required placeholder="Admin email">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Your password">
+<button id="loginButton" type="submit">Login securely</button>
+</form><div id="loginStatus" class="status" role="status"></div>
+</section>
+<section class="panel hidden" id="dashboard">
+<div class="topline"><div><h1>Orders</h1><p class="muted" id="signedIn"></p></div><div class="row"><button class="secondary" id="refreshButton" type="button">Refresh orders</button><button id="logoutButton" type="button">Logout</button></div></div>
+<div id="ordersStatus" class="status" role="status">Loading orders…</div><div id="ordersList"></div>
+</section>
+<section class="panel"><p class="muted">Security note: never share your password or private service-role key in chat. This page uses the public project key and Supabase sign-in; database access is controlled by your Supabase Row Level Security policies.</p><a class="button" href="./">Back to website</a></section>
+</main>
+<script>
+(() => {
+ const SUPABASE_URL = "https://fjkwcruwogyhtesnteah.supabase.co";
+ const SUPABASE_KEY = "sb_publishable_ByKiZwCPfWh8SbK354fiQg_6hklf9be";
+ const $ = (id) => document.getElementById(id);
+ const loginPanel=$("loginPanel"), dashboard=$("dashboard");
+ const status=(el,msg,kind="")=>{el.textContent=msg;el.className="status "+kind};
+ if(!window.supabase?.createClient){status($("loginStatus"),"Could not load the secure sign-in library. Check your internet connection.","error");return;}
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ const showDashboard=(user)=>{loginPanel.classList.add("hidden");dashboard.classList.remove("hidden");$("signedIn").textContent="Signed in as "+(user.email||"admin");loadOrders();};
+ async function loadOrders(){
+   status($("ordersStatus"),"Loading saved orders…");$("ordersList").replaceChildren();
+   let result=await client.from("orders").select("*").order("created_at",{ascending:false}).limit(100);
+   if(result.error && /created_at|column/i.test(result.error.message)) result=await client.from("orders").select("*").limit(100);
+   if(result.error){status($("ordersStatus"),"Could not read the orders table. "+result.error.message+"\nCheck that the orders table exists and its RLS policy allows the signed-in admin to SELECT orders.","error");return;}
+   const rows=result.data||[];
+   if(!rows.length){status($("ordersStatus"),"No saved orders found yet. WhatsApp messages alone do not automatically create database records.","");return;}
+   status($("ordersStatus"),rows.length+" saved order record(s).","ok");
+   rows.forEach((row,index)=>{const card=document.createElement("article");card.className="order";const title=document.createElement("strong");title.textContent="Order "+(index+1);const pre=document.createElement("pre");pre.textContent=JSON.stringify(row,null,2);card.append(title,pre);$("ordersList").append(card);});
+ }
+ $("loginForm").addEventListener("submit",async(e)=>{e.preventDefault();$("loginButton").disabled=true;status($("loginStatus"),"Signing in…");const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});$("loginButton").disabled=false;if(error){status($("loginStatus"),"Login failed: "+error.message,"error");return;}showDashboard(data.user);});
+ $("refreshButton").addEventListener("click",loadOrders);
+ $("logoutButton").addEventListener("click",async()=>{await client.auth.signOut();dashboard.classList.add("hidden");loginPanel.classList.remove("hidden");$("password").value="";status($("loginStatus"),"You have signed out.","ok");});
+ client.auth.getSession().then(({data})=>{if(data.session?.user)showDashboard(data.session.user);});
+})();
+</script>
+</body></html>
