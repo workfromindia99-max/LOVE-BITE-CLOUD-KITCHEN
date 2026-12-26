@@ -27,3 +27,41 @@ using (auth.uid() is not null);
 grant insert on public.love_bite_orders to anon, authenticated;
 grant select on public.love_bite_orders to authenticated;
 grant usage, select on sequence public.love_bite_orders_id_seq to anon, authenticated;
+
+
+-- LOVE BITE website editor settings: public website can read; signed-in admin can edit.
+create table if not exists public.love_bite_site_settings (
+ id integer primary key check (id=1),
+ logo_url text,
+ breakfast_image_url text,
+ lunch_image_url text,
+ dinner_image_url text,
+ thali_image_url text,
+ tiffin_image_url text,
+ breakfast_price integer not null default 99,
+ lunch_price integer not null default 99,
+ dinner_price integer not null default 99,
+ thali_price integer not null default 99,
+ daily_price integer not null default 99,
+ weekly_price integer not null default 899,
+ monthly_price integer not null default 2999,
+ updated_at timestamptz not null default now()
+);
+alter table public.love_bite_site_settings enable row level security;
+drop policy if exists "Public can read LOVE BITE website settings" on public.love_bite_site_settings;
+create policy "Public can read LOVE BITE website settings" on public.love_bite_site_settings for select to anon, authenticated using (true);
+drop policy if exists "Signed-in users can edit LOVE BITE website settings" on public.love_bite_site_settings;
+create policy "Signed-in users can edit LOVE BITE website settings" on public.love_bite_site_settings for all to authenticated using (auth.uid() is not null) with check (auth.uid() is not null);
+grant select on public.love_bite_site_settings to anon, authenticated;
+grant insert, update, delete on public.love_bite_site_settings to authenticated;
+insert into public.love_bite_site_settings (id,logo_url,breakfast_image_url,lunch_image_url,dinner_image_url,thali_image_url,tiffin_image_url)
+values (1,'https://fjkwcruwogyhtesnteah.supabase.co/storage/v1/object/public/website-photos/logo/1798179022103-1002128198.png','./images/breakfast.svg','./images/lunch.svg','./images/dinner.svg','./images/love-bite-thali.svg','./images/tiffin.svg')
+on conflict (id) do nothing;
+
+-- Storage upload permissions for signed-in admins; public can view uploaded website images.
+drop policy if exists "Public can view LOVE BITE website photos" on storage.objects;
+create policy "Public can view LOVE BITE website photos" on storage.objects for select to public using (bucket_id='website-photos');
+drop policy if exists "Signed-in users can upload LOVE BITE website photos" on storage.objects;
+create policy "Signed-in users can upload LOVE BITE website photos" on storage.objects for insert to authenticated with check (bucket_id='website-photos');
+drop policy if exists "Signed-in users can update LOVE BITE website photos" on storage.objects;
+create policy "Signed-in users can update LOVE BITE website photos" on storage.objects for update to authenticated using (bucket_id='website-photos') with check (bucket_id='website-photos');
