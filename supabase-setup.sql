@@ -99,3 +99,10 @@ notify pgrst, 'reload schema';
 -- Dedicated image shown at the top of the customer website.
 alter table public.love_bite_site_settings add column if not exists hero_image_url text;
 notify pgrst, 'reload schema';
+
+
+-- Dedicated weekly and monthly tiffin photos for the customer website.
+alter table public.love_bite_site_settings
+  add column if not exists weekly_tiffin_image_url text,
+  add column if not exists monthly_tiffin_image_url text;
+notify pgrst, 'reload schema';
