@@ -699,6 +699,14 @@ document.getElementById('signupTab').addEventListener('click',showSignup);
 document.getElementById('loginTab').addEventListener('click',showCustomerLogin);
 db.auth.onAuthStateChange((_event,session)=>{renderCustomer(session?.user||null);});
 refreshCustomerSession();
+
+// In the installed Android app, open the customer account screen on launch.
+// The regular website continues to open on its normal home page.
+if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) {
+  window.setTimeout(function () {
+    openCustomerAccount();
+  }, 350);
+}
 document.getElementById('customerLogout').addEventListener('click',async()=>{
  const {error}=await db.auth.signOut();
  if(error){accountMessage('Logout failed: '+error.message,true);return;}
