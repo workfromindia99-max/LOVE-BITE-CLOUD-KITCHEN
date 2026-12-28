@@ -399,6 +399,34 @@ footer p a[href^="tel:"],footer p a[href^="mailto:"]{
  text-underline-offset:3px!important;
 }
 
+
+/* International royal profile / brand box */
+header{gap:16px!important}
+header .brand{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ gap:20px!important;padding:15px 23px!important;min-width:0!important;
+ border:1px solid #d8b96f!important;border-radius:24px!important;
+ background:linear-gradient(135deg,#fffdf5 0%,#f5e9ce 48%,#fffaf0 100%)!important;
+ box-shadow:0 12px 30px rgba(18,53,43,.18),inset 0 1px 0 #fff!important;
+}
+header .brand-crest{
+ display:block!important;flex:0 0 116px!important;width:116px!important;height:116px!important;
+ margin:0!important;object-fit:cover!important;object-position:center!important;
+ border:3px solid #d4ad58!important;border-radius:22px!important;
+ background:#fff8e9!important;box-shadow:0 7px 18px rgba(42,35,20,.22)!important;
+}
+header .brand-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;text-align:left!important;min-width:0}
+header .brand-main{font-size:clamp(27px,3.1vw,39px)!important;line-height:1.02!important;color:#173e32!important;-webkit-text-fill-color:#173e32!important;text-shadow:0 2px 0 #fff,0 4px 10px #173e3220!important}
+header .brand-cloud{font-size:clamp(15px,2vw,21px)!important;color:#a4772e!important;-webkit-text-fill-color:#a4772e!important;letter-spacing:2px!important}
+header .brand-copy small{margin-left:0!important;text-align:left!important;color:#405b4c!important;background:transparent!important;border:0!important;padding:0!important}
+@media(max-width:700px){
+ header .brand{gap:13px!important;padding:11px 13px!important;border-radius:19px!important}
+ header .brand-crest{flex-basis:88px!important;width:88px!important;height:88px!important;border-radius:17px!important}
+ header .brand-main{font-size:clamp(23px,6vw,31px)!important;letter-spacing:1px!important}
+ header .brand-cloud{font-size:15px!important;letter-spacing:1.3px!important}
+ header .brand-copy small{font-size:10px!important}
+}
+
 </style></head><body>
 <header><div class="brand"><img class="brand-crest" src="./images/maharani-logo.jpg" alt="Punjab Da Rajwada Maharani logo" style="object-fit:cover"><div class="brand-copy"><span class="brand-main">PUNJAB<br>DA RAJWADA</span><span class="brand-cloud">CLOUD KITCHEN</span><small>ASLI PUNJABI SWAD</small><small style="display:block;margin-top:6px;background:transparent;border:0;padding:0;font-size:12px;color:#79613a">Royal Taste • Punjabi Tradition</small></div></div><nav><a href="#home">Home</a><a href="#meals">Meals</a><a href="#menu">Menu</a><a href="#tiffin">Tiffin</a><a href="#order">Order</a><a href="#reviews">Google Review ⭐</a><a href="#contact">Contact</a><a href="#location">Location 📍</a><a href="https://www.instagram.com/punjabda_rajwadacloud_kitchen/" target="_blank" rel="noopener">Instagram 📸</a></nav></header>
 
