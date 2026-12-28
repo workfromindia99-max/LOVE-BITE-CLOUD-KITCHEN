@@ -93,7 +93,7 @@ document.getElementById('directLoginBtn').addEventListener('click',function(){
 function showApp(){
   loginCard.classList.add('hidden');app.classList.remove('hidden');
   const frame=document.getElementById('siteFrame');
-  if(frame.src==='about:blank') frame.src='./site.html';
+  if(frame.src==='about:blank') frame.src='./index.html';
 }
 function showLogin(){app.classList.add('hidden');loginCard.classList.remove('hidden');document.getElementById('siteFrame').src='about:blank';}
 async function checkSession(){
