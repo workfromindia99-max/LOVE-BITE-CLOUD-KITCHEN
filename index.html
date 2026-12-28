@@ -592,19 +592,20 @@ header .brand-copy small[style]{
   <div id="accountTabs"><button type="button" id="signupTab" class="active">Create Account</button><button type="button" id="loginTab">Login</button></div>
   <form id="signupForm">
    <label for="signupName">Full name</label><input id="signupName" autocomplete="name" required placeholder="Your full name">
+   <label for="signupEmail">Email address *</label><input id="signupEmail" type="email" autocomplete="email" required placeholder="Your email address">
    <label for="signupPhone">Mobile number</label><input id="signupPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 digit mobile number">
    <label for="signupPassword">Create password</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
    <label for="signupConfirmPassword">Confirm password</label><input id="signupConfirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Enter password again">
    <button id="accountSubmit" type="button">CREATE CUSTOMER ACCOUNT</button>
   </form>
   <form id="customerLoginForm" hidden>
-   <label for="customerPhoneLogin">Mobile number</label><input id="customerPhoneLogin" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 digit registered mobile number">
+   <label for="customerEmailLogin">Email address</label><input id="customerEmailLogin" type="email" autocomplete="email" required placeholder="Registered email address">
    <label for="customerPasswordLogin">Password</label><input id="customerPasswordLogin" type="password" autocomplete="current-password" required placeholder="Your password">
    <button id="customerLoginSubmit" type="button">LOGIN</button>
   </form>
   <div id="accountLoggedIn" hidden style="padding:14px;border:1px solid #b7d4bf;border-radius:14px;background:#f0faf1;margin-top:12px"><strong id="accountWelcome">You are signed in.</strong><p class="account-note">Your customer account is active on this device.</p><button type="button" id="customerLogout" style="background:#8b3028;color:#fff;width:100%">LOG OUT</button></div>
   <div id="accountStatus" role="status"></div>
-  <p class="account-note">Admin access is separate. Customers cannot open the private admin dashboard.</p>
+  <p class="account-note">Email verification is required for new accounts. Your mobile number is saved for order contact. Admin access is separate.</p>
  </div>
 </div>
 <div class="royal-ticker" aria-label="Punjab Da Rajwada food services">
@@ -722,39 +723,41 @@ document.getElementById('accountSubmit').addEventListener('click',async()=>{
  const form=document.getElementById('signupForm');
  if(!form.reportValidity())return;
  const name=document.getElementById('signupName').value.trim();
+ const email=document.getElementById('signupEmail').value.trim().toLowerCase();
  const phone=indianPhone(document.getElementById('signupPhone').value);
  const password=document.getElementById('signupPassword').value;
  const confirmPassword=document.getElementById('signupConfirmPassword').value;
+ if(!email){accountMessage('Please enter a valid email address.',true);return;}
  if(!phone){accountMessage('Please enter a valid 10-digit Indian mobile number.',true);return;}
  if(password.length<8){accountMessage('Password must be at least 8 characters.',true);return;}
  if(password!==confirmPassword){accountMessage('Passwords do not match. Please check again.',true);return;}
  const button=document.getElementById('accountSubmit');
  button.disabled=true;accountMessage('Creating your customer account…');
  try{
-  const {data,error}=await db.auth.signUp({phone,password,options:{data:{full_name:name,mobile_number:phone,account_type:'customer'}}});
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,mobile_number:phone,account_type:'customer'}}});
   if(error)throw error;
   if(data.session&&data.user){
    renderCustomer(data.user);
    accountMessage('Your customer account has been created successfully. Welcome!');
   }else{
-   accountMessage('Account request received, but Supabase Phone Confirmation is still ON. Please turn Phone Confirmation OFF in Supabase Authentication settings to allow password signup without OTP.',true);
+   accountMessage('Verification email sent to '+email+'. Please open your inbox, tap the verification link, then return here and log in with your email and password.');
   }
  }catch(err){
   const message=err.message||'Please try again.';
-  accountMessage(message.toLowerCase().includes('already registered')?'This mobile number already has an account. Please open Login and use your password.': 'Account could not be created: '+message,true);
+  accountMessage(message.toLowerCase().includes('already registered')?'This email already has an account. Please open Login and use your email and password.': 'Account could not be created: '+message,true);
  }finally{button.disabled=false;}
 });
 document.getElementById('customerLoginSubmit').addEventListener('click',async()=>{
  if(!db){accountMessage('Login service load nahi hui. Internet check karke page refresh karein.',true);return;}
  const form=document.getElementById('customerLoginForm');
  if(!form.reportValidity())return;
- const phone=indianPhone(document.getElementById('customerPhoneLogin').value);
+ const email=document.getElementById('customerEmailLogin').value.trim().toLowerCase();
  const password=document.getElementById('customerPasswordLogin').value;
- if(!phone){accountMessage('Please enter a valid 10-digit Indian mobile number.',true);return;}
+ if(!email){accountMessage('Please enter your registered email address.',true);return;}
  const button=document.getElementById('customerLoginSubmit');
  button.disabled=true;accountMessage('Signing in…');
  try{
-  const {data,error}=await db.auth.signInWithPassword({phone,password});
+  const {data,error}=await db.auth.signInWithPassword({email,password});
   if(error)throw error;
   renderCustomer(data.user);
   accountMessage('Login successful. Welcome back!');
