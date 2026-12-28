@@ -115,7 +115,7 @@ authForm.addEventListener('submit',async(e)=>{
       const fullName=nameInput.value.trim();
       if(!fullName){status('Apna poora naam daalein.');return}
       if(password!==confirmInput.value){status('Dono password match nahi kar rahe.');return}
-      const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName,account_type:'customer'},emailRedirectTo:location.origin+location.pathname+'?mode=login'}});
+      const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName,account_type:'customer'},emailRedirectTo:'https://workfromindia99-max.github.io/LOVE-BITE-CLOUD-KITCHEN/app-login.html?mode=login'}});
       if(error){status('ACCOUNT NAHI BANA\n'+error.message);return}
       if(data.session){status('Account ban gaya. Welcome!');showApp();return}
       status('Account request ho gayi hai. Apni email inbox kholiye aur Supabase ka verification link dabaiye. Verification ke baad yahan wapas aakar email ID aur password se Login karein. Spam/Junk folder bhi check karein.');
