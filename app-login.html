@@ -14,7 +14,7 @@ label{display:block;text-align:left;font-weight:700;margin:15px 0 6px}
 input{width:100%;padding:15px;border:1px solid #ddcbbb;border-radius:11px;font-size:17px;background:#fffdf9}
 button{width:100%;padding:15px;border:0;border-radius:11px;background:#168a45;color:white;font-size:16px;font-weight:700;margin-top:14px}
 button:disabled{opacity:.55}.switch{background:#fff0df;color:#8d3028;border:1px solid #e7cdb6}
-.note{font-size:12px}.status{min-height:36px;font-size:14px;color:#8b3b2e}.hidden{display:none!important}
+.note{font-size:12px}.status{min-height:44px;font-size:14px;color:#8b2b20;background:#fff4e9;border:1px solid #f0d7c2;border-radius:10px;padding:10px;margin:12px 0;white-space:pre-wrap}.hidden{display:none!important}
 #app{position:fixed;inset:0;background:white}
 #appbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:4px 12px;background:#fff7ee;border-bottom:1px solid #ead9c8;font-size:13px}
 #logout{width:auto;margin:0;padding:8px 13px;font-size:13px}
@@ -61,6 +61,7 @@ const loginCard=document.getElementById('loginCard');
 const app=document.getElementById('app');
 const authForm=document.getElementById('authForm');
 const phoneInput=document.getElementById('phone');
+phoneInput.addEventListener('input',()=>{phoneInput.value=phoneInput.value.replace(/\\D/g,'').slice(0,10)});
 const nameInput=document.getElementById('fullName');
 const passwordInput=document.getElementById('password');
 const confirmInput=document.getElementById('confirmPassword');
@@ -103,23 +104,23 @@ authForm.addEventListener('submit',async(e)=>{
   const password=passwordInput.value;
   if(!phone){status('Sahi 10-digit mobile number daalein.');return}
   if(password.length<8){status('Password kam se kam 8 characters ka hona chahiye.');return}
-  submitBtn.disabled=true;status(mode==='signup'?'Customer account ban raha hai…':'Login ho raha hai…');
+  submitBtn.disabled=true;submitBtn.textContent=mode==='signup'?'Creating account…':'Logging in…';status(mode==='signup'?'Account ban raha hai. Kripya 10–20 second rukhein…':'Login ho raha hai. Kripya rukhein…');
   try{
     if(mode==='signup'){
       const fullName=nameInput.value.trim();
       if(!fullName){status('Apna poora naam daalein.');return}
       if(password!==confirmInput.value){status('Dono password match nahi kar rahe.');return}
       const {data,error}=await supabase.auth.signUp({phone,password,options:{data:{full_name:fullName,mobile_number:digits,account_type:'customer'}}});
-      if(error){status('Account nahi bana: '+error.message);return}
+      if(error){status('ACCOUNT NAHI BANA\n'+error.message+'\n\nAgar SMS OTP/confirmation ka error hai, Supabase Dashboard → Authentication → Providers → Phone mein phone confirmation OFF karna hoga.');return}
       if(data.session){status('Account ban gaya. Welcome!');showApp();return}
-      status('Account bana, lekin Supabase mein phone confirmation abhi ON hai. Admin ko Supabase Auth settings mein Confirm phone OFF karna hoga; phir OTP ke bina signup chalega.');
+      status('Supabase ne account request le li, lekin login session nahi diya. Phone confirmation abhi ON ho sakta hai. Supabase Dashboard → Authentication → Providers → Phone mein confirmation OFF karke phir naya account banayein.');
       return;
     }
     const {data,error}=await supabase.auth.signInWithPassword({phone,password});
     if(error){status('Login nahi hua: '+error.message);return}
     if(data.session){status('Login successful.');showApp();}
   }catch(err){status('Error: '+(err?.message||'Dobara koshish karein.'))}
-  finally{submitBtn.disabled=false}
+  finally{submitBtn.disabled=false;submitBtn.textContent=mode==='signup'?'Create Customer Account':'Login'}
 });
 document.getElementById('logout').addEventListener('click',async()=>{
   if(!supabase){showLogin();setMode('login');return}
