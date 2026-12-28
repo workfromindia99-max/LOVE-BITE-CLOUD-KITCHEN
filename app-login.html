@@ -8,13 +8,13 @@
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(145deg,#fff0df,#fffaf4);color:#33251e;display:flex;align-items:center;justify-content:center;padding:18px}
 main{width:100%;max-width:440px;background:#fff;border:1px solid #f0ddca;border-radius:22px;padding:26px 22px;box-shadow:0 12px 38px #5a2b1614;text-align:center}
-.brand{font-size:28px;font-weight:900;color:#b52f25}.tag{color:#76665b;margin:5px 0 22px}
+.brand{font-size:27px;font-weight:900;color:#b52f25}.tag{color:#76665b;margin:5px 0 22px}
 h1{font-size:23px;margin:8px 0;color:#33251e}p{line-height:1.5;color:#6c5b50}
-label{display:block;text-align:left;font-weight:700;margin:16px 0 6px}
+label{display:block;text-align:left;font-weight:700;margin:15px 0 6px}
 input{width:100%;padding:15px;border:1px solid #ddcbbb;border-radius:11px;font-size:17px;background:#fffdf9}
-button{width:100%;padding:15px;border:0;border-radius:11px;background:#168a45;color:white;font-size:17px;font-weight:700;margin-top:16px}
-button:disabled{opacity:.55}
-.note{font-size:13px}.status{min-height:25px;font-size:14px;color:#8b3b2e}.hidden{display:none!important}
+button{width:100%;padding:15px;border:0;border-radius:11px;background:#168a45;color:white;font-size:16px;font-weight:700;margin-top:14px}
+button:disabled{opacity:.55}.switch{background:#fff0df;color:#8d3028;border:1px solid #e7cdb6}
+.note{font-size:12px}.status{min-height:36px;font-size:14px;color:#8b3b2e}.hidden{display:none!important}
 #app{position:fixed;inset:0;background:white}
 #appbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:4px 12px;background:#fff7ee;border-bottom:1px solid #ead9c8;font-size:13px}
 #logout{width:auto;margin:0;padding:8px 13px;font-size:13px}
@@ -25,23 +25,26 @@ iframe{display:block;width:100%;height:calc(100% - 48px);border:0}
 <main id="loginCard">
   <div class="brand">PUNJAB DA RAJWADA ❤️</div>
   <div class="tag">Ghar Jaisa Swad · Customer App</div>
-  <h1 id="heading">Customer Sign Up / Login</h1>
-  <p id="intro">Pehli baar account banayein ya wapas login karein. Mobile par 6-digit OTP aayega.</p>
-  <form id="emailForm">
-    <label for="fullName">Customer name</label>
-    <input id="fullName" type="text" autocomplete="name" placeholder="Apna poora naam" required>
+  <h1 id="heading">Customer Sign Up</h1>
+  <p id="intro">Pehli baar account banayein. Mobile number aur apna password set karein.</p>
+  <form id="authForm">
+    <div id="nameWrap">
+      <label for="fullName">Customer name</label>
+      <input id="fullName" type="text" autocomplete="name" placeholder="Apna poora naam">
+    </div>
     <label for="phone">Mobile number</label>
     <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number" required>
-    <button id="sendBtn" type="submit">Send Mobile OTP</button>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="new-password" minlength="8" placeholder="Kam se kam 8 characters" required>
+    <div id="confirmWrap">
+      <label for="confirmPassword">Confirm password</label>
+      <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Password dobara likhein">
+    </div>
+    <button id="submitBtn" type="submit">Create Customer Account</button>
   </form>
-  <form id="otpForm" class="hidden">
-    <label for="otp">SMS par aaya 6-digit OTP</label>
-    <input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit code" required>
-    <button id="verifyBtn" type="submit">Verify & Continue</button>
-    <button id="backBtn" type="button" style="background:#eee;color:#33251e">Change mobile number</button>
-  </form>
+  <button id="modeBtn" class="switch" type="button">Already account hai? Login karein</button>
   <p id="status" class="status" role="status" aria-live="polite"></p>
-  <p class="note">OTP SMS se aayega. Pehli baar verify karne par customer account ban jayega; baad mein isi mobile number se login karein.</p>
+  <p class="note">Ab SMS OTP nahi aayega. Apna password yaad rakhein. Password kisi ke saath share na karein.</p>
 </main>
 <div id="app" class="hidden">
   <div id="appbar"><span>Signed in · Punjab Da Rajwada</span><button id="logout" type="button">Logout</button></div>
@@ -54,73 +57,73 @@ const SUPABASE_KEY='sb_publishable_ByKiZwCPfWh8SbK354fiQg_6hklf9be';
 const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const loginCard=document.getElementById('loginCard');
 const app=document.getElementById('app');
-const emailForm=document.getElementById('emailForm');
-const otpForm=document.getElementById('otpForm');
+const authForm=document.getElementById('authForm');
 const phoneInput=document.getElementById('phone');
 const nameInput=document.getElementById('fullName');
-const otpInput=document.getElementById('otp');
+const passwordInput=document.getElementById('password');
+const confirmInput=document.getElementById('confirmPassword');
 const statusEl=document.getElementById('status');
-const sendBtn=document.getElementById('sendBtn');
-const verifyBtn=document.getElementById('verifyBtn');
+const submitBtn=document.getElementById('submitBtn');
+let mode='signup';
 function status(message){statusEl.textContent=message}
+function setMode(next){
+  mode=next;
+  const signup=mode==='signup';
+  document.getElementById('heading').textContent=signup?'Customer Sign Up':'Customer Login';
+  document.getElementById('intro').textContent=signup?'Pehli baar account banayein. Mobile number aur apna password set karein.':'Apna registered mobile number aur password daal kar login karein.';
+  document.getElementById('nameWrap').classList.toggle('hidden',!signup);
+  document.getElementById('confirmWrap').classList.toggle('hidden',!signup);
+  nameInput.required=signup;confirmInput.required=signup;
+  passwordInput.autocomplete=signup?'new-password':'current-password';
+  confirmInput.value='';
+  submitBtn.textContent=signup?'Create Customer Account':'Login';
+  document.getElementById('modeBtn').textContent=signup?'Already account hai? Login karein':'Naye customer hain? Account banayein';
+  status('');
+}
 function showApp(){
-  loginCard.classList.add('hidden');
-  app.classList.remove('hidden');
+  loginCard.classList.add('hidden');app.classList.remove('hidden');
   const frame=document.getElementById('siteFrame');
   if(frame.src==='about:blank') frame.src='./site.html';
 }
-function showLogin(){
-  app.classList.add('hidden');
-  loginCard.classList.remove('hidden');
-  document.getElementById('siteFrame').src='about:blank';
-}
+function showLogin(){app.classList.add('hidden');loginCard.classList.remove('hidden');document.getElementById('siteFrame').src='about:blank';}
 async function checkSession(){
   const {data,error}=await supabase.auth.getSession();
   if(error){status(error.message);return}
-  if(data.session) showApp();
+  if(data.session)showApp();
 }
-emailForm.addEventListener('submit',async(e)=>{
+document.getElementById('modeBtn').addEventListener('click',()=>setMode(mode==='signup'?'login':'signup'));
+authForm.addEventListener('submit',async(e)=>{
   e.preventDefault();
   const digits=phoneInput.value.replace(/\D/g,'');
   const phone=digits.length===10?'+91'+digits:null;
-  const fullName=nameInput.value.trim();
+  const password=passwordInput.value;
   if(!phone){status('Sahi 10-digit mobile number daalein.');return}
-  if(!fullName){status('Apna naam daalein.');return}
-  sendBtn.disabled=true;status('Mobile par OTP bheja ja raha hai…');
-  const {error}=await supabase.auth.signInWithOtp({phone,options:{shouldCreateUser:true,data:{full_name:fullName,mobile_number:digits,account_type:'customer'}}});
-  sendBtn.disabled=false;
-  if(error){status('OTP nahi bheja ja saka: '+error.message);return}
-  emailForm.classList.add('hidden');otpForm.classList.remove('hidden');
-  document.getElementById('intro').textContent='SMS mein aaya 6-digit OTP daalein.';
-  status('OTP aapke mobile par bhej diya gaya hai.');
-  otpInput.focus();
-});
-otpForm.addEventListener('submit',async(e)=>{
-  e.preventDefault();
-  const digits=phoneInput.value.replace(/\\D/g,'');
-  const phone=digits.length===10?'+91'+digits:null;
-  const token=otpInput.value.trim();
-  if(!phone){status('Sahi mobile number daalein.');return}
-  verifyBtn.disabled=true;status('Verification ho rahi hai…');
-  const {data,error}=await supabase.auth.verifyOtp({phone,token,type:'sms'});
-  verifyBtn.disabled=false;
-  if(error){status('Code verify nahi hua: '+error.message);return}
-  if(!data.session){status('Verification hui, lekin session nahi mila. Dobara OTP mangayein.');return}
-  status('Login successful.');
-  showApp();
-});
-document.getElementById('backBtn').addEventListener('click',()=>{
-  otpForm.classList.add('hidden');emailForm.classList.remove('hidden');
-  document.getElementById('intro').textContent='Pehli baar account banayein ya wapas login karein. Mobile par 6-digit OTP aayega.';
-  status('');
+  if(password.length<8){status('Password kam se kam 8 characters ka hona chahiye.');return}
+  submitBtn.disabled=true;status(mode==='signup'?'Customer account ban raha hai…':'Login ho raha hai…');
+  try{
+    if(mode==='signup'){
+      const fullName=nameInput.value.trim();
+      if(!fullName){status('Apna poora naam daalein.');return}
+      if(password!==confirmInput.value){status('Dono password match nahi kar rahe.');return}
+      const {data,error}=await supabase.auth.signUp({phone,password,options:{data:{full_name:fullName,mobile_number:digits,account_type:'customer'}}});
+      if(error){status('Account nahi bana: '+error.message);return}
+      if(data.session){status('Account ban gaya. Welcome!');showApp();return}
+      status('Account bana, lekin Supabase mein phone confirmation abhi ON hai. Admin ko Supabase Auth settings mein Confirm phone OFF karna hoga; phir OTP ke bina signup chalega.');
+      return;
+    }
+    const {data,error}=await supabase.auth.signInWithPassword({phone,password});
+    if(error){status('Login nahi hua: '+error.message);return}
+    if(data.session){status('Login successful.');showApp();}
+  }catch(err){status('Error: '+(err?.message||'Dobara koshish karein.'))}
+  finally{submitBtn.disabled=false}
 });
 document.getElementById('logout').addEventListener('click',async()=>{
   const {error}=await supabase.auth.signOut();
   if(error){alert('Logout nahi hua: '+error.message);return}
-  showLogin();status('Aap logout ho gaye hain.');
+  showLogin();setMode('login');status('Aap logout ho gaye hain.');
 });
 supabase.auth.onAuthStateChange((_event,session)=>{if(session)showApp()});
-checkSession();
+setMode('signup');checkSession();
 </script>
 </body>
 </html>
