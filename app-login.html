@@ -42,7 +42,7 @@ iframe{display:block;width:100%;height:calc(100% - 48px);border:0}
     </div>
     <button id="submitBtn" type="submit">Create Customer Account</button>
   </form>
-  <button id="modeBtn" class="switch" type="button" onclick="toggleLoginMode()">Already account hai? Login karein</button>
+  <a id="modeBtn" class="switch" href="?mode=login" style="display:block;width:100%;padding:15px;border-radius:11px;text-decoration:none;font-size:16px;font-weight:700;margin-top:14px;text-align:center">Already account hai? Login karein</a>
   <p id="status" class="status" role="status" aria-live="polite"></p>
   <p class="note">Ab SMS OTP nahi aayega. Apna password yaad rakhein. Password kisi ke saath share na karein.</p>
 </main>
@@ -80,7 +80,7 @@ function setMode(next){
   passwordInput.autocomplete=signup?'new-password':'current-password';
   confirmInput.value='';
   submitBtn.textContent=signup?'Create Customer Account':'Login';
-  document.getElementById('modeBtn').textContent=signup?'Already account hai? Login karein':'Naye customer hain? Account banayein';
+  const modeLink=document.getElementById('modeBtn');modeLink.textContent=signup?'Already account hai? Login karein':'Naye customer hain? Account banayein';modeLink.href=signup?'?mode=login':'?mode=signup';
   status('');
 }
 function showApp(){
@@ -95,7 +95,6 @@ async function checkSession(){
   if(error){status(error.message);return}
   if(data.session)showApp();
 }
-function toggleLoginMode(){setMode(mode==='signup'?'login':'signup');}
 authForm.addEventListener('submit',async(e)=>{
   e.preventDefault();
   if(!supabase){status('Login service load nahi hui. Internet check karke page refresh karein.');return}
@@ -129,7 +128,7 @@ document.getElementById('logout').addEventListener('click',async()=>{
   showLogin();setMode('login');status('Aap logout ho gaye hain.');
 });
 if(supabase) supabase.auth.onAuthStateChange((_event,session)=>{if(session)showApp()});
-setMode('signup');checkSession();
+setMode(new URLSearchParams(location.search).get('mode')==='login'?'login':'signup');checkSession();
 </script>
 </body>
 </html>
