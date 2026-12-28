@@ -22,5 +22,17 @@
       "type": "image/png",
       "purpose": "any"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Customer Sign Up / Login",
+      "short_name": "My Account",
+      "url": "./#account"
+    },
+    {
+      "name": "Place an Order",
+      "short_name": "Order Food",
+      "url": "./#order"
+    }
   ]
 }
