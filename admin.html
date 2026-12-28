@@ -128,6 +128,42 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
        });
      }
      card.append(grid);
+     // Admin status control: save the new status and prepare a WhatsApp update for the customer.
+     if(row.id!==undefined && row.id!==null){
+       const statusWrap=document.createElement("div");statusWrap.className="field";statusWrap.style.marginTop="12px";
+       const statusLabel=document.createElement("label");statusLabel.textContent="Update customer order status";statusWrap.append(statusLabel);
+       const statusSelect=document.createElement("select");statusSelect.style.width="100%";statusSelect.style.padding="12px";statusSelect.style.border="1px solid #d9cec2";statusSelect.style.borderRadius="9px";
+       const statusOptions=[["New","Order Received"],["Pending","Pending"],["Received","Order Accepted"],["Cancelled","Cancelled"]];
+       statusOptions.forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;statusSelect.append(option);});
+       const currentStatus=String(row.order_status||row.status||"New");
+       statusSelect.value=statusOptions.some(x=>x[0].toLowerCase()===currentStatus.toLowerCase())?statusOptions.find(x=>x[0].toLowerCase()===currentStatus.toLowerCase())[0]:"New";
+       const sendStatus=document.createElement("button");sendStatus.type="button";sendStatus.textContent="Save status & message customer on WhatsApp";
+       const statusNote=document.createElement("p");statusNote.className="hint";statusNote.textContent="WhatsApp message opens after you change and save the status. Tap SEND in WhatsApp to notify the customer.";
+       sendStatus.addEventListener("click",async()=>{
+         const next=statusSelect.value;
+         const phone=String(row.mobile_number||row.phone||row.mobile||row.phone_number||row.customer_phone||"").replace(/\\D/g,"");
+         if(!phone){statusNote.textContent="Customer mobile number is missing in this order.";return;}
+         const destination=phone.length===10?"91"+phone:phone;
+         const customer=String(row.customer_name||row.name||"Customer");
+         const item=String(row.item_name||row.item||row.product_name||"your order");
+         const messages={
+           New:"Your order has been received by PUNJAB DA RAJWADA. Thank you!",
+           Pending:"Your order at PUNJAB DA RAJWADA is currently pending. We will update you shortly.",
+           Received:"Good news! Your order at PUNJAB DA RAJWADA has been accepted.",
+           Cancelled:"We are sorry. Your order at PUNJAB DA RAJWADA has been cancelled. Please contact us if you need help."
+         };
+         const message="Hello "+customer+",\\n\\n"+messages[next]+"\\n\\nOrder: "+item+"\\nThank you — PUNJAB DA RAJWADA";
+         window.open("https://wa.me/"+destination+"?text="+encodeURIComponent(message),"_blank");
+         sendStatus.disabled=true;statusNote.textContent="Saving order status…";
+         const {error}=await client.from("love_bite_orders").update({order_status:next}).eq("id",row.id);
+         sendStatus.disabled=false;
+         if(error){statusNote.textContent="WhatsApp opened, but status could not be saved: "+error.message;return;}
+         row.order_status=next;statusNote.textContent="Status saved. Now tap SEND in the WhatsApp chat to notify the customer.";
+         const shown=grid.querySelectorAll(".field");
+         shown.forEach(box=>{if(box.querySelector("small")?.textContent==="Order status")box.querySelector("strong").textContent=next;});
+       });
+       statusWrap.append(statusSelect,sendStatus,statusNote);card.append(statusWrap);
+     }
      const details=document.createElement("details");const summary=document.createElement("summary");summary.textContent="Show complete record (technical details)";
      const pre=document.createElement("pre");pre.textContent=JSON.stringify(row,null,2);details.append(summary,pre);card.append(details);
      $("ordersList").append(card);
