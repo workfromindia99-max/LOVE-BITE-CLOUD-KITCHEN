@@ -658,7 +658,8 @@ function selectItem(name){item.value=name;quantity.value=1;updateTotal();documen
 item.addEventListener('change',updateTotal);quantity.addEventListener('input',updateTotal);document.getElementById('year').textContent=new Date().getFullYear();
 function applySettings(s){settings={...defaults,...(s||{})};settings.thali_price=99;const menuFields=[['menuBreakfast','menu_breakfast'],['menuLunch','menu_lunch'],['menuDinner','menu_dinner'],['menuTiffin','menu_tiffin'],['menuThali','menu_thali'],['menuSpecialThali','menu_special_thali']];menuFields.forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=settings[key]||'आज का मेन्यू अपडेट हो रहा है।';});const dateEl=document.getElementById('menuDate');if(dateEl)dateEl.textContent='आज का मेन्यू · '+new Date().toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});prices.Breakfast=Number(settings.breakfast_price)||99;prices.Lunch=Number(settings.lunch_price)||99;prices.Dinner=Number(settings.dinner_price)||99;prices['Complete Veg Thali']=Number(settings.thali_price)||129;prices['Special Veg Thali + Kheer']=Number(settings.special_thali_price)||149;prices['Daily Tiffin']=Number(settings.daily_price)||99;prices['Weekly Tiffin']=Number(settings.weekly_price)||899;prices['Monthly Tiffin']=Number(settings.monthly_price)||2999;[['menuBreakfastPrice',prices.Breakfast],['menuLunchPrice',prices.Lunch],['menuDinnerPrice',prices.Dinner],['menuTiffinPrice',prices['Daily Tiffin']],['menuThaliPrice',prices['Complete Veg Thali']]].forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent='₹'+Number(value).toLocaleString('en-IN');});const setImg=(id,key)=>{const el=document.getElementById(id);if(el&&settings[key])el.src=settings[key];};setImg('breakfastImage','breakfast_image_url');setImg('lunchImage','lunch_image_url');setImg('dinnerImage','dinner_image_url');setImg('thaliImage','thali_image_url');setImg('specialThaliImage','special_thali_image_url');setImg('tiffinImage','tiffin_image_url');setImg('weeklyTiffinImage','weekly_tiffin_image_url');setImg('monthlyTiffinImage','monthly_tiffin_image_url');[['priceBreakfast','breakfast_price'],['priceLunch','lunch_price'],['priceDinner','dinner_price'],['priceThali','thali_price'],['priceSpecialThali','special_thali_price'],['priceDaily','daily_price'],['priceWeekly','weekly_price'],['priceMonthly','monthly_price']].forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent='₹'+(Number(settings[key]||(key==='thali_price'?129:key==='special_thali_price'?149:99))).toLocaleString('en-IN');});updateTotal();}
 
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let db=null;
+try{if(window.supabase&&typeof window.supabase.createClient==='function'){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}}catch(initError){console.error('Supabase initialization failed:',initError);}
 
 const accountModal=document.getElementById('accountModal');
 const accountStatus=document.getElementById('accountStatus');
@@ -687,6 +688,7 @@ function renderCustomer(user){
  }
 }
 async function refreshCustomerSession(){
+ if(!db){accountMessage('Login service abhi load nahi hui. Internet check karke page refresh karein.',true);return;}
  const {data,error}=await db.auth.getSession();
  if(!error)renderCustomer(data.session?.user||null);
 }
@@ -698,7 +700,7 @@ document.getElementById('accountClose').addEventListener('click',()=>accountModa
 accountModal.addEventListener('click',e=>{if(e.target===accountModal)accountModal.classList.remove('open');});
 document.getElementById('signupTab').addEventListener('click',showSignup);
 document.getElementById('loginTab').addEventListener('click',showCustomerLogin);
-db.auth.onAuthStateChange((_event,session)=>{renderCustomer(session?.user||null);});
+if(db)db.auth.onAuthStateChange((_event,session)=>{renderCustomer(session?.user||null);});
 refreshCustomerSession();
 
 // In the installed Android app, open the customer account screen on launch.
@@ -709,12 +711,14 @@ if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' 
   }, 350);
 }
 document.getElementById('customerLogout').addEventListener('click',async()=>{
+ if(!db){accountMessage('Login service load nahi hui. Page refresh karein.',true);return;}
  const {error}=await db.auth.signOut();
  if(error){accountMessage('Logout failed: '+error.message,true);return;}
  renderCustomer(null);accountLoggedIn.hidden=true;document.getElementById('accountTabs').hidden=false;showSignup();accountMessage('You have been logged out successfully.');
 });
 function indianPhone(value){const digits=String(value||'').replace(/\D/g,'');return /^[0-9]{10}$/.test(digits)?'+91'+digits:null;}
 document.getElementById('accountSubmit').addEventListener('click',async()=>{
+ if(!db){accountMessage('Login service load nahi hui. Internet check karke page refresh karein.',true);return;}
  const form=document.getElementById('signupForm');
  if(!form.reportValidity())return;
  const name=document.getElementById('signupName').value.trim();
@@ -741,6 +745,7 @@ document.getElementById('accountSubmit').addEventListener('click',async()=>{
  }finally{button.disabled=false;}
 });
 document.getElementById('customerLoginSubmit').addEventListener('click',async()=>{
+ if(!db){accountMessage('Login service load nahi hui. Internet check karke page refresh karein.',true);return;}
  const form=document.getElementById('customerLoginForm');
  if(!form.reportValidity())return;
  const phone=indianPhone(document.getElementById('customerPhoneLogin').value);
@@ -757,9 +762,10 @@ document.getElementById('customerLoginSubmit').addEventListener('click',async()=
   accountMessage('Login failed: '+(err.message||'Please check your mobile number and password.'),true);
  }finally{button.disabled=false;}
 });
-db.from('love_bite_site_settings').select('*').eq('id',1).maybeSingle().then(({data})=>{if(data)applySettings(data);}).catch(()=>{});
+if(db)db.from('love_bite_site_settings').select('*').eq('id',1).maybeSingle().then(({data})=>{if(data)applySettings(data);}).catch(err=>console.warn('Settings could not load:',err));
 document.getElementById('orderForm').addEventListener('submit',async e=>{
  e.preventDefault();
+ if(!db){document.getElementById('orderStatus').textContent='Order/Login service load nahi hui. Internet check karke page refresh karein.';return;}
  const {data:sessionData}=await db.auth.getSession();
  if(!sessionData.session?.user){document.getElementById('orderStatus').textContent='Please Sign Up or Login before placing an order.';openCustomerAccount();showSignup();return;}
  currentCustomer=sessionData.session.user;
