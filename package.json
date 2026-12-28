@@ -1,0 +1,17 @@
+{
+  "name": "punjab-da-rajwada-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android APK wrapper for Punjab Da Rajwada Cloud Kitchen",
+  "scripts": {
+    "build:web": "mkdir -p www && cp index.html manifest.json sw.js www/ && cp -R images www/images",
+    "android:sync": "npm run build:web && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/core": "^6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1"
+  }
+}
