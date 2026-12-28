@@ -1,5 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8e8"><title>PUNJAB DA RAJWADA | Cloud Kitchen</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8e8">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="https://fjkwcruwogyhtesnteah.supabase.co/storage/v1/object/public/website-photos/logo/1798179022103-1002128198.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PUNJAB DA RAJWADA">
+<meta name="mobile-web-app-capable" content="yes"><title>PUNJAB DA RAJWADA | Cloud Kitchen</title>
 <style>
 :root{--red:#b85f45;--red2:#cf795b;--green:#71866f;--green2:#84977d;--cream:#f7f4ed;--ink:#293744;--muted:#71808a;--gold:#c9a96e;--line:#e8e1d6;--shadow:0 14px 34px rgba(35,49,60,.09)}
 *{box-sizing:border-box;scroll-behavior:smooth}
@@ -644,4 +649,33 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
 });
 updateTotal();
 
-</script></body></html>
+</script>
+<button id="pwaInstallButton" type="button" aria-label="Install Punjab Da Rajwada app">📲 INSTALL APP</button>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function (err) { console.log('App offline setup:', err); });
+  });
+}
+(function () {
+  var installEvent = null;
+  var installButton = document.getElementById('pwaInstallButton');
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();
+    installEvent = event;
+    installButton.classList.add('show');
+  });
+  installButton.addEventListener('click', async function () {
+    if (!installEvent) return;
+    installEvent.prompt();
+    await installEvent.userChoice;
+    installEvent = null;
+    installButton.classList.remove('show');
+  });
+  window.addEventListener('appinstalled', function () {
+    installButton.classList.remove('show');
+    installEvent = null;
+  });
+})();
+</script>
+</body></html>
