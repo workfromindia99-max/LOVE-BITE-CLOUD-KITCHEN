@@ -570,6 +570,7 @@ header .brand-copy small[style]{
 #accountTabs button.active{background:#174b3c;color:#fff}
 #accountSubmit{width:100%;margin-top:16px;background:linear-gradient(135deg,#d6b56e,#a87931);color:white}
 #customerLoginSubmit{display:block;width:100%;min-height:52px;margin-top:16px;background:linear-gradient(135deg,#174b3c,#0d392e);color:#fff;font-size:17px;letter-spacing:.4px;position:relative;z-index:2;pointer-events:auto;touch-action:manipulation}
+#signupOtpArea,#loginOtpArea{margin-top:10px;padding:12px;border:1px solid #c7d9c8;border-radius:12px;background:#f4faf2}#signupOtpArea button,#loginOtpArea button{min-height:48px}
 #accountClose{float:right;background:#eee4d2;color:#173b34}
 #accountStatus{min-height:24px;font-size:13px;margin-top:10px;white-space:pre-wrap}
 .account-note{font-size:12px;color:#5d7067}
@@ -592,14 +593,19 @@ header .brand-copy small[style]{
   <form id="signupForm">
    <label for="signupName">Full name</label><input id="signupName" autocomplete="name" required placeholder="Your full name">
    <label for="signupPhone">Mobile number</label><input id="signupPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 digit mobile number">
-   <label for="signupEmail">Email address</label><input id="signupEmail" type="email" autocomplete="email" required placeholder="you@example.com">
-   <label for="signupPassword">Create password (minimum 8 characters)</label><input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Create a strong password">
-   <button id="accountSubmit" type="submit">CREATE CUSTOMER ACCOUNT</button>
+   <button id="accountSubmit" type="button">SEND SIGN-UP OTP</button>
+   <div id="signupOtpArea" hidden>
+    <label for="signupOtp">Enter 6-digit OTP</label><input id="signupOtp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6 digit OTP">
+    <button id="verifySignupOtp" type="button" style="width:100%;margin-top:10px;background:#174b3c;color:#fff">VERIFY OTP & CREATE ACCOUNT</button>
+   </div>
   </form>
   <form id="customerLoginForm" hidden>
-   <label for="customerEmail">Email address</label><input id="customerEmail" type="email" autocomplete="email" required placeholder="you@example.com">
-   <label for="customerPassword">Password</label><input id="customerPassword" type="password" autocomplete="current-password" required placeholder="Your password">
-   <button id="customerLoginSubmit" type="submit">LOGIN</button>
+   <label for="customerPhoneLogin">Mobile number</label><input id="customerPhoneLogin" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 digit registered mobile number">
+   <button id="customerLoginSubmit" type="button">SEND LOGIN OTP</button>
+   <div id="loginOtpArea" hidden>
+    <label for="customerLoginOtp">Enter 6-digit OTP</label><input id="customerLoginOtp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6 digit OTP">
+    <button id="verifyLoginOtp" type="button" style="width:100%;margin-top:10px;background:#174b3c;color:#fff">VERIFY OTP & LOGIN</button>
+   </div>
   </form>
   <div id="accountLoggedIn" hidden style="padding:14px;border:1px solid #b7d4bf;border-radius:14px;background:#f0faf1;margin-top:12px"><strong id="accountWelcome">You are signed in.</strong><p class="account-note">Your customer account is active on this device.</p><button type="button" id="customerLogout" style="background:#8b3028;color:#fff;width:100%">LOG OUT</button></div>
   <div id="accountStatus" role="status"></div>
@@ -712,25 +718,45 @@ document.getElementById('customerLogout').addEventListener('click',async()=>{
  if(error){accountMessage('Logout failed: '+error.message,true);return;}
  renderCustomer(null);accountLoggedIn.hidden=true;document.getElementById('accountTabs').hidden=false;showSignup();accountMessage('You have been logged out successfully.');
 });
-document.getElementById('signupForm').addEventListener('submit',async e=>{
- e.preventDefault();const btn=document.getElementById('accountSubmit');btn.disabled=true;accountMessage('Creating your secure account…');
- const fullName=document.getElementById('signupName').value.trim(),phone=document.getElementById('signupPhone').value.trim(),email=document.getElementById('signupEmail').value.trim(),password=document.getElementById('signupPassword').value;
- if(!/^[0-9]{10}$/.test(phone)){accountMessage('Please enter a valid 10-digit mobile number.',true);btn.disabled=false;return;}
+function indianPhone(value){const digits=String(value||'').replace(/\\D/g,'');return /^[0-9]{10}$/.test(digits)?'+91'+digits:null;}
+async function sendCustomerOtp(phone,button,area,options){
+ const formatted=indianPhone(phone);
+ if(!formatted){accountMessage('Please enter a valid 10-digit Indian mobile number.',true);return;}
+ button.disabled=true;accountMessage('Sending OTP by SMS to '+formatted+'…');
  try{
-  const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:'https://workfromindia99-max.github.io/LOVE-BITE-CLOUD-KITCHEN/',data:{full_name:fullName,mobile_number:phone,account_type:'customer'}}});
+  const {error}=await db.auth.signInWithOtp({phone:formatted,options});
   if(error)throw error;
-  if(data.session){renderCustomer(data.session.user);accountMessage('Account created successfully. You are now signed in. Welcome, '+fullName+'!');}
-  else{accountMessage('Account created. Please confirm the email sent to '+email+'. After confirmation, return to this app and Login.');}
- }catch(err){accountMessage('Sign up failed: '+(err.message||'Please try again.'),true);}finally{btn.disabled=false;}
-});
-document.getElementById('customerLoginForm').addEventListener('submit',async e=>{
- e.preventDefault();const btn=document.getElementById('customerLoginSubmit');btn.disabled=true;accountMessage('Signing in…');
+  area.hidden=false;accountMessage('OTP sent. Please check SMS on '+formatted+'.');
+ }catch(err){accountMessage('OTP could not be sent: '+(err.message||'Please try again. Check SMS/Phone Auth settings.'),true);}
+ finally{button.disabled=false;}
+}
+async function verifyCustomerOtp(phone,otp,button,isSignup){
+ const formatted=indianPhone(phone),token=String(otp||'').trim();
+ if(!formatted){accountMessage('Please enter a valid 10-digit mobile number.',true);return;}
+ if(!/^[0-9]{6}$/.test(token)){accountMessage('Please enter the 6-digit OTP received by SMS.',true);return;}
+ button.disabled=true;accountMessage('Verifying OTP…');
  try{
-  const {data,error}=await db.auth.signInWithPassword({email:document.getElementById('customerEmail').value.trim(),password:document.getElementById('customerPassword').value});
+  const {data,error}=await db.auth.verifyOtp({phone:formatted,token,type:'sms'});
   if(error)throw error;
   renderCustomer(data.user);
-  accountMessage('Welcome back, '+(data.user.user_metadata?.full_name||data.user.email)+'! You are signed in.');
- }catch(err){accountMessage('Login failed: '+(err.message||'Please check your email and password.'),true);}finally{btn.disabled=false;}
+  accountMessage(isSignup?'Mobile verified. Your customer account is ready!':'Mobile verified. Welcome back!');
+ }catch(err){accountMessage('OTP verification failed: '+(err.message||'Check the OTP and try again.'),true);}
+ finally{button.disabled=false;}
+}
+document.getElementById('accountSubmit').addEventListener('click',()=>{
+ const name=document.getElementById('signupName').value.trim();
+ const phone=document.getElementById('signupPhone').value.trim();
+ if(!name){accountMessage('Please enter your full name.',true);return;}
+ sendCustomerOtp(phone,document.getElementById('accountSubmit'),document.getElementById('signupOtpArea'),{shouldCreateUser:true,data:{full_name:name,mobile_number:phone,account_type:'customer'}});
+});
+document.getElementById('verifySignupOtp').addEventListener('click',()=>{
+ verifyCustomerOtp(document.getElementById('signupPhone').value,document.getElementById('signupOtp').value,document.getElementById('verifySignupOtp'),true);
+});
+document.getElementById('customerLoginSubmit').addEventListener('click',()=>{
+ sendCustomerOtp(document.getElementById('customerPhoneLogin').value,document.getElementById('customerLoginSubmit'),document.getElementById('loginOtpArea'),{shouldCreateUser:false});
+});
+document.getElementById('verifyLoginOtp').addEventListener('click',()=>{
+ verifyCustomerOtp(document.getElementById('customerPhoneLogin').value,document.getElementById('customerLoginOtp').value,document.getElementById('verifyLoginOtp'),false);
 });
 db.from('love_bite_site_settings').select('*').eq('id',1).maybeSingle().then(({data})=>{if(data)applySettings(data);}).catch(()=>{});
 document.getElementById('orderForm').addEventListener('submit',async e=>{
