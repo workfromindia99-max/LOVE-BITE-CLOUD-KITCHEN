@@ -141,7 +141,7 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
        const statusNote=document.createElement("p");statusNote.className="hint";statusNote.textContent="WhatsApp message opens after you change and save the status. Tap SEND in WhatsApp to notify the customer.";
        sendStatus.addEventListener("click",async()=>{
          const next=statusSelect.value;
-         const phone=String(row.mobile_number||row.phone||row.mobile||row.phone_number||row.customer_phone||"").replace(/\\D/g,"");
+         const phone=String(row.mobile_number||row.phone||row.mobile||row.phone_number||row.customer_phone||"").replace(/\D/g,"");
          if(!phone){statusNote.textContent="Customer mobile number is missing in this order.";return;}
          const destination=phone.length===10?"91"+phone:phone;
          const customer=String(row.customer_name||row.name||"Customer");
@@ -152,7 +152,7 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
            Received:"Good news! Your order at PUNJAB DA RAJWADA has been accepted.",
            Cancelled:"We are sorry. Your order at PUNJAB DA RAJWADA has been cancelled. Please contact us if you need help."
          };
-         const message="Hello "+customer+",\\n\\n"+messages[next]+"\\n\\nOrder: "+item+"\\nThank you — PUNJAB DA RAJWADA";
+         const message="Hello "+customer+"\n\n"+messages[next]+"\n\nOrder: "+item+"\nThank you — PUNJAB DA RAJWADA";
          window.open("https://wa.me/"+destination+"?text="+encodeURIComponent(message),"_blank");
          sendStatus.disabled=true;statusNote.textContent="Saving order status…";
          const {error}=await client.from("love_bite_orders").update({order_status:next}).eq("id",row.id);
