@@ -12,8 +12,9 @@ main{width:100%;max-width:440px;background:#fff;border:1px solid #f0ddca;border-
 h1{font-size:23px;margin:8px 0;color:#33251e}p{line-height:1.5;color:#6c5b50}
 label{display:block;text-align:left;font-weight:700;margin:15px 0 6px}
 input{width:100%;padding:15px;border:1px solid #ddcbbb;border-radius:11px;font-size:17px;background:#fffdf9}
-button{width:100%;padding:15px;border:0;border-radius:11px;background:#168a45;color:white;font-size:16px;font-weight:700;margin-top:14px}
+button{width:100%;padding:15px;border:0;border-radius:11px;background:#168a45;color:white;font-size:16px;font-weight:700;margin-top:14px;cursor:pointer;touch-action:manipulation}
 button:disabled{opacity:.55}.switch{background:#fff0df;color:#8d3028;border:1px solid #e7cdb6}
+#directLoginBtn{background:#1759a6;color:#fff;border:2px solid #124987;font-size:18px;font-weight:900;min-height:56px;box-shadow:0 5px 14px #1759a633}
 .note{font-size:12px}.status{min-height:44px;font-size:14px;color:#8b2b20;background:#fff4e9;border:1px solid #f0d7c2;border-radius:10px;padding:10px;margin:12px 0;white-space:pre-wrap}.hidden{display:none!important}
 #app{position:fixed;inset:0;background:white}
 #appbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:4px 12px;background:#fff7ee;border-bottom:1px solid #ead9c8;font-size:13px}
@@ -42,7 +43,8 @@ iframe{display:block;width:100%;height:calc(100% - 48px);border:0}
     </div>
     <button id="submitBtn" type="submit">Create Customer Account</button>
   </form>
-  <a id="modeBtn" class="switch" href="?mode=login" style="display:block;width:100%;padding:15px;border-radius:11px;text-decoration:none;font-size:16px;font-weight:700;margin-top:14px;text-align:center">Already account hai? Login karein</a>
+  <button id="directLoginBtn" type="button">🔐 ALREADY HAVE AN ACCOUNT? LOGIN</button>
+  <a id="modeBtn" class="switch" href="?mode=login" style="display:block;width:100%;padding:13px;border-radius:11px;text-decoration:none;font-size:14px;font-weight:700;margin-top:10px;text-align:center">Already account hai? Login karein</a>
   <p id="status" class="status" role="status" aria-live="polite"></p>
   <p class="note">Ab SMS OTP nahi aayega. Apna password yaad rakhein. Password kisi ke saath share na karein.</p>
 </main>
@@ -81,8 +83,14 @@ function setMode(next){
   confirmInput.value='';
   submitBtn.textContent=signup?'Create Customer Account':'Login';
   const modeLink=document.getElementById('modeBtn');modeLink.textContent=signup?'Already account hai? Login karein':'Naye customer hain? Account banayein';modeLink.href=signup?'?mode=login':'?mode=signup';
+  document.getElementById('directLoginBtn').classList.toggle('hidden',!signup);
   status('');
 }
+document.getElementById('directLoginBtn').addEventListener('click',function(){
+  setMode('login');
+  passwordInput.focus();
+  document.getElementById('heading').scrollIntoView({behavior:'smooth',block:'center'});
+});
 function showApp(){
   loginCard.classList.add('hidden');app.classList.remove('hidden');
   const frame=document.getElementById('siteFrame');
