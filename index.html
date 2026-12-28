@@ -674,7 +674,7 @@ document.getElementById('signupForm').addEventListener('submit',async e=>{
  e.preventDefault();const btn=document.getElementById('accountSubmit');btn.disabled=true;accountMessage('Creating your secure account…');
  const fullName=document.getElementById('signupName').value.trim(),phone=document.getElementById('signupPhone').value.trim(),email=document.getElementById('signupEmail').value.trim(),password=document.getElementById('signupPassword').value;
  if(!/^[0-9]{10}$/.test(phone)){accountMessage('Please enter a valid 10-digit mobile number.',true);btn.disabled=false;return;}
- try{const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:fullName,mobile_number:phone,account_type:'customer'}}});if(error)throw error;
+ try{const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:'https://workfromindia99-max.github.io/LOVE-BITE-CLOUD-KITCHEN/',data:{full_name:fullName,mobile_number:phone,account_type:'customer'}}});if(error)throw error;
  if(data.session){accountMessage('Account created successfully. You are now signed in. Welcome, '+fullName+'!');}
  else{accountMessage('Account created. Please check your email and confirm your address, then use Login.');}
  }catch(err){accountMessage('Sign up failed: '+(err.message||'Please try again.'),true);}finally{btn.disabled=false;}
