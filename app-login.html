@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7ee">
+<title>Punjab Da Rajwada | Customer Login</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(145deg,#fff0df,#fffaf4);color:#33251e;display:flex;align-items:center;justify-content:center;padding:18px}
+main{width:100%;max-width:440px;background:#fff;border:1px solid #f0ddca;border-radius:22px;padding:26px 22px;box-shadow:0 12px 38px #5a2b1614;text-align:center}
+.brand{font-size:28px;font-weight:900;color:#b52f25}.tag{color:#76665b;margin:5px 0 22px}
+h1{font-size:23px;margin:8px 0;color:#33251e}p{line-height:1.5;color:#6c5b50}
+label{display:block;text-align:left;font-weight:700;margin:16px 0 6px}
+input{width:100%;padding:15px;border:1px solid #ddcbbb;border-radius:11px;font-size:17px;background:#fffdf9}
+button{width:100%;padding:15px;border:0;border-radius:11px;background:#168a45;color:white;font-size:17px;font-weight:700;margin-top:16px}
+button:disabled{opacity:.55}
+.note{font-size:13px}.status{min-height:25px;font-size:14px;color:#8b3b2e}.hidden{display:none!important}
+#app{position:fixed;inset:0;background:white}
+#appbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:4px 12px;background:#fff7ee;border-bottom:1px solid #ead9c8;font-size:13px}
+#logout{width:auto;margin:0;padding:8px 13px;font-size:13px}
+iframe{display:block;width:100%;height:calc(100% - 48px);border:0}
+</style>
+</head>
+<body>
+<main id="loginCard">
+  <div class="brand">PUNJAB DA RAJWADA ❤️</div>
+  <div class="tag">Ghar Jaisa Swad · Customer App</div>
+  <h1 id="heading">Customer Sign Up / Login</h1>
+  <p id="intro">Apna email daalein. Hum aapko 6-digit verification code bhejenge.</p>
+  <form id="emailForm">
+    <label for="email">Email address</label>
+    <input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+    <button id="sendBtn" type="submit">Send OTP</button>
+  </form>
+  <form id="otpForm" class="hidden">
+    <label for="otp">6-digit OTP</label>
+    <input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit code" required>
+    <button id="verifyBtn" type="submit">Verify & Continue</button>
+    <button id="backBtn" type="button" style="background:#eee;color:#33251e">Change email</button>
+  </form>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <p class="note">Your email is used only for customer sign-in and order access.</p>
+</main>
+<div id="app" class="hidden">
+  <div id="appbar"><span>Signed in · Punjab Da Rajwada</span><button id="logout" type="button">Logout</button></div>
+  <iframe id="siteFrame" title="Punjab Da Rajwada customer website" src="about:blank"></iframe>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://fjkwcruwogyhtesnteah.supabase.co';
+const SUPABASE_KEY='sb_publishable_ByKiZwCPfWh8SbK354fiQg_6hklf9be';
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const loginCard=document.getElementById('loginCard');
+const app=document.getElementById('app');
+const emailForm=document.getElementById('emailForm');
+const otpForm=document.getElementById('otpForm');
+const emailInput=document.getElementById('email');
+const otpInput=document.getElementById('otp');
+const statusEl=document.getElementById('status');
+const sendBtn=document.getElementById('sendBtn');
+const verifyBtn=document.getElementById('verifyBtn');
+function status(message){statusEl.textContent=message}
+function showApp(){
+  loginCard.classList.add('hidden');
+  app.classList.remove('hidden');
+  const frame=document.getElementById('siteFrame');
+  if(frame.src==='about:blank') frame.src='./site.html';
+}
+function showLogin(){
+  app.classList.add('hidden');
+  loginCard.classList.remove('hidden');
+  document.getElementById('siteFrame').src='about:blank';
+}
+async function checkSession(){
+  const {data,error}=await supabase.auth.getSession();
+  if(error){status(error.message);return}
+  if(data.session) showApp();
+}
+emailForm.addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  const email=emailInput.value.trim().toLowerCase();
+  sendBtn.disabled=true;status('OTP bheja ja raha hai…');
+  const {error}=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+  sendBtn.disabled=false;
+  if(error){status('OTP nahi bheja ja saka: '+error.message);return}
+  emailForm.classList.add('hidden');otpForm.classList.remove('hidden');
+  document.getElementById('intro').textContent='Apne email inbox mein aaya 6-digit code daalein.';
+  status('OTP aapke email par bhej diya gaya hai.');
+  otpInput.focus();
+});
+otpForm.addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  const email=emailInput.value.trim().toLowerCase();
+  const token=otpInput.value.trim();
+  verifyBtn.disabled=true;status('Verification ho rahi hai…');
+  const {data,error}=await supabase.auth.verifyOtp({email,token,type:'email'});
+  verifyBtn.disabled=false;
+  if(error){status('Code verify nahi hua: '+error.message);return}
+  if(!data.session){status('Verification hui, lekin session nahi mila. Dobara OTP mangayein.');return}
+  status('Login successful.');
+  showApp();
+});
+document.getElementById('backBtn').addEventListener('click',()=>{
+  otpForm.classList.add('hidden');emailForm.classList.remove('hidden');
+  document.getElementById('intro').textContent='Apna email daalein. Hum aapko 6-digit verification code bhejenge.';
+  status('');
+});
+document.getElementById('logout').addEventListener('click',async()=>{
+  const {error}=await supabase.auth.signOut();
+  if(error){alert('Logout nahi hua: '+error.message);return}
+  showLogin();status('Aap logout ho gaye hain.');
+});
+supabase.auth.onAuthStateChange((_event,session)=>{if(session)showApp()});
+checkSession();
+</script>
+</body>
+</html>
