@@ -61,7 +61,7 @@ const loginCard=document.getElementById('loginCard');
 const app=document.getElementById('app');
 const authForm=document.getElementById('authForm');
 const phoneInput=document.getElementById('phone');
-phoneInput.addEventListener('input',()=>{phoneInput.value=phoneInput.value.replace(/\\D/g,'').slice(0,10)});
+phoneInput.addEventListener('input',()=>{phoneInput.value=phoneInput.value.replace(/\D/g,'').slice(0,10)});
 const nameInput=document.getElementById('fullName');
 const passwordInput=document.getElementById('password');
 const confirmInput=document.getElementById('confirmPassword');
