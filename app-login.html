@@ -42,7 +42,7 @@ iframe{display:block;width:100%;height:calc(100% - 48px);border:0}
     </div>
     <button id="submitBtn" type="submit">Create Customer Account</button>
   </form>
-  <button id="modeBtn" class="switch" type="button">Already account hai? Login karein</button>
+  <button id="modeBtn" class="switch" type="button" onclick="toggleLoginMode()">Already account hai? Login karein</button>
   <p id="status" class="status" role="status" aria-live="polite"></p>
   <p class="note">Ab SMS OTP nahi aayega. Apna password yaad rakhein. Password kisi ke saath share na karein.</p>
 </main>
@@ -95,7 +95,7 @@ async function checkSession(){
   if(error){status(error.message);return}
   if(data.session)showApp();
 }
-document.getElementById('modeBtn').addEventListener('click',(e)=>{e.preventDefault();setMode(mode==='signup'?'login':'signup');});
+function toggleLoginMode(){setMode(mode==='signup'?'login':'signup');}
 authForm.addEventListener('submit',async(e)=>{
   e.preventDefault();
   if(!supabase){status('Login service load nahi hui. Internet check karke page refresh karein.');return}
