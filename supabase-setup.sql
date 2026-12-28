@@ -106,3 +106,11 @@ alter table public.love_bite_site_settings
   add column if not exists weekly_tiffin_image_url text,
   add column if not exists monthly_tiffin_image_url text;
 notify pgrst, 'reload schema';
+-- Allow signed-in admins to update order status from the admin dashboard.
+drop policy if exists "Signed-in admins can update LOVE BITE orders" on public.love_bite_orders;
+create policy "Signed-in admins can update LOVE BITE orders"
+on public.love_bite_orders for update to authenticated
+using (auth.uid() is not null)
+with check (auth.uid() is not null);
+grant update on public.love_bite_orders to authenticated;
+notify pgrst, 'reload schema';
