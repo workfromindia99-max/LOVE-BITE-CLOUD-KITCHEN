@@ -734,7 +734,7 @@ document.getElementById('accountSubmit').addEventListener('click',async()=>{
  const button=document.getElementById('accountSubmit');
  button.disabled=true;accountMessage('Creating your customer account…');
  try{
-  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,mobile_number:phone,account_type:'customer'}}});
+  const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:'https://workfromindia99-max.github.io/LOVE-BITE-CLOUD-KITCHEN/',data:{full_name:name,mobile_number:phone,account_type:'customer'}}});
   if(error)throw error;
   if(data.session&&data.user){
    renderCustomer(data.user);
