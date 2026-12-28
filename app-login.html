@@ -81,7 +81,7 @@ async function checkSession(){
 }
 emailForm.addEventListener('submit',async(e)=>{
   e.preventDefault();
-  const digits=phoneInput.value.replace(/\\D/g,'');
+  const digits=phoneInput.value.replace(/\D/g,'');
   const phone=digits.length===10?'+91'+digits:null;
   const fullName=nameInput.value.trim();
   if(!phone){status('Sahi 10-digit mobile number daalein.');return}
