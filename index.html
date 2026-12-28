@@ -555,9 +555,49 @@ header .brand-copy small[style]{
 .delivery-sub{font-family:Arial,sans-serif;font-size:9px;letter-spacing:1.6px;color:#e9d6a7;font-weight:800}
 @media(max-width:700px){.hero .delivery-royal{width:min(82%,270px);padding:7px 12px;font-size:13px;margin:11px auto 5px}.hero .delivery-royal strong{font-size:18px}}
 
-</style></head><body>
-<header><div class="brand"><img class="brand-crest" src="./images/maharani-logo.jpg" alt="Punjab Da Rajwada Maharani logo" style="object-fit:cover"><div class="brand-copy"><span class="brand-main">PUNJAB<br>DA RAJWADA</span><span class="brand-cloud">CLOUD KITCHEN</span><small>ASLI PUNJABI SWAD</small><small style="display:block;margin-top:6px;background:transparent;border:0;padding:0;font-size:12px;color:#79613a">Royal Taste • Punjabi Tradition</small></div></div><nav><a href="#home">Home</a><a href="#meals">Meals</a><a href="#menu">Menu</a><a href="#tiffin">Tiffin</a><a href="#order">Order</a><a href="#reviews">Google Review ⭐</a><a href="#contact">Contact</a><a href="#location">Location 📍</a><a href="https://www.instagram.com/punjabda_rajwadacloud_kitchen/" target="_blank" rel="noopener">Instagram 📸</a></nav></header>
+</style>
+<style>
+#accountModal{display:none;position:fixed;inset:0;z-index:9999;background:#071d18c9;padding:18px;overflow:auto;align-items:center;justify-content:center}
+#accountModal.open{display:flex}
+#accountCard{width:min(100%,460px);background:linear-gradient(145deg,#fffaf0,#e7f0e7);border:2px solid #d6b56e;border-radius:22px;padding:22px;box-shadow:0 20px 60px #0006;color:#173b34}
+#accountCard h2{margin:0 0 8px;color:#174b3c}
+#accountCard label{display:block;text-align:left;margin:11px 0 5px;font-weight:800}
+#accountCard input{width:100%;padding:13px;border:1px solid #cdbb95;border-radius:10px;font-size:16px;background:#fff}
+#accountCard button{border:0;border-radius:12px;padding:12px 16px;font-weight:900;cursor:pointer}
+#accountTabs{display:flex;gap:8px;margin:14px 0}
+#accountTabs button{flex:1;background:#e6eadf;color:#174b3c}
+#accountTabs button.active{background:#174b3c;color:#fff}
+#accountSubmit{width:100%;margin-top:16px;background:linear-gradient(135deg,#d6b56e,#a87931);color:white}
+#accountClose{float:right;background:#eee4d2;color:#173b34}
+#accountStatus{min-height:24px;font-size:13px;margin-top:10px;white-space:pre-wrap}
+.account-note{font-size:12px;color:#5d7067}
+</style>
+</head><body>
+<header><div class="brand"><img class="brand-crest" src="./images/maharani-logo.jpg" alt="Punjab Da Rajwada Maharani logo" style="object-fit:cover"><div class="brand-copy"><span class="brand-main">PUNJAB<br>DA RAJWADA</span><span class="brand-cloud">CLOUD KITCHEN</span><small>ASLI PUNJABI SWAD</small><small style="display:block;margin-top:6px;background:transparent;border:0;padding:0;font-size:12px;color:#79613a">Royal Taste • Punjabi Tradition</small></div></div><nav><a href="#home">Home</a><a href="#meals">Meals</a><a href="#menu">Menu</a><a href="#tiffin">Tiffin</a><a href="#order">Order</a><a href="#reviews">Google Review ⭐</a><a href="#contact">Contact</a><a href="#location">Location 📍</a><a href="#account" id="accountOpenLink">👤 Sign Up / Login</a><a href="https://www.instagram.com/punjabda_rajwadacloud_kitchen/" target="_blank" rel="noopener">Instagram 📸</a></nav></header>
 
+
+<div id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+ <div id="accountCard">
+  <button type="button" id="accountClose" aria-label="Close">✕</button>
+  <h2 id="accountTitle">Customer Account</h2>
+  <p class="account-note">PUNJAB DA RAJWADA · Secure customer access</p>
+  <div id="accountTabs"><button type="button" id="signupTab" class="active">Create Account</button><button type="button" id="loginTab">Login</button></div>
+  <form id="signupForm">
+   <label for="signupName">Full name</label><input id="signupName" autocomplete="name" required placeholder="Your full name">
+   <label for="signupPhone">Mobile number</label><input id="signupPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 digit mobile number">
+   <label for="signupEmail">Email address</label><input id="signupEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+   <label for="signupPassword">Create password (minimum 8 characters)</label><input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Create a strong password">
+   <button id="accountSubmit" type="submit">CREATE CUSTOMER ACCOUNT</button>
+  </form>
+  <form id="customerLoginForm" hidden>
+   <label for="customerEmail">Email address</label><input id="customerEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+   <label for="customerPassword">Password</label><input id="customerPassword" type="password" autocomplete="current-password" required placeholder="Your password">
+   <button id="customerLoginSubmit" type="submit">LOGIN</button>
+  </form>
+  <div id="accountStatus" role="status"></div>
+  <p class="account-note">Admin access is separate. Customers cannot open the private admin dashboard.</p>
+ </div>
+</div>
 <div class="royal-ticker" aria-label="Punjab Da Rajwada food services">
   <div class="royal-ticker-track">
     <span class="gold">♛ PUNJAB DA RAJWADA ♛</span>
@@ -610,6 +650,33 @@ item.addEventListener('change',updateTotal);quantity.addEventListener('input',up
 function applySettings(s){settings={...defaults,...(s||{})};settings.thali_price=99;const menuFields=[['menuBreakfast','menu_breakfast'],['menuLunch','menu_lunch'],['menuDinner','menu_dinner'],['menuTiffin','menu_tiffin'],['menuThali','menu_thali'],['menuSpecialThali','menu_special_thali']];menuFields.forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=settings[key]||'आज का मेन्यू अपडेट हो रहा है।';});const dateEl=document.getElementById('menuDate');if(dateEl)dateEl.textContent='आज का मेन्यू · '+new Date().toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});prices.Breakfast=Number(settings.breakfast_price)||99;prices.Lunch=Number(settings.lunch_price)||99;prices.Dinner=Number(settings.dinner_price)||99;prices['Complete Veg Thali']=Number(settings.thali_price)||129;prices['Special Veg Thali + Kheer']=Number(settings.special_thali_price)||149;prices['Daily Tiffin']=Number(settings.daily_price)||99;prices['Weekly Tiffin']=Number(settings.weekly_price)||899;prices['Monthly Tiffin']=Number(settings.monthly_price)||2999;[['menuBreakfastPrice',prices.Breakfast],['menuLunchPrice',prices.Lunch],['menuDinnerPrice',prices.Dinner],['menuTiffinPrice',prices['Daily Tiffin']],['menuThaliPrice',prices['Complete Veg Thali']]].forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent='₹'+Number(value).toLocaleString('en-IN');});const setImg=(id,key)=>{const el=document.getElementById(id);if(el&&settings[key])el.src=settings[key];};setImg('breakfastImage','breakfast_image_url');setImg('lunchImage','lunch_image_url');setImg('dinnerImage','dinner_image_url');setImg('thaliImage','thali_image_url');setImg('specialThaliImage','special_thali_image_url');setImg('tiffinImage','tiffin_image_url');setImg('weeklyTiffinImage','weekly_tiffin_image_url');setImg('monthlyTiffinImage','monthly_tiffin_image_url');[['priceBreakfast','breakfast_price'],['priceLunch','lunch_price'],['priceDinner','dinner_price'],['priceThali','thali_price'],['priceSpecialThali','special_thali_price'],['priceDaily','daily_price'],['priceWeekly','weekly_price'],['priceMonthly','monthly_price']].forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent='₹'+(Number(settings[key]||(key==='thali_price'?129:key==='special_thali_price'?149:99))).toLocaleString('en-IN');});updateTotal();}
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const accountModal=document.getElementById('accountModal');
+const accountStatus=document.getElementById('accountStatus');
+function accountMessage(t,isError=false){accountStatus.textContent=t;accountStatus.style.color=isError?'#b42318':'#176044';}
+function showSignup(){document.getElementById('signupForm').hidden=false;document.getElementById('customerLoginForm').hidden=true;document.getElementById('signupTab').classList.add('active');document.getElementById('loginTab').classList.remove('active');accountMessage('');}
+function showCustomerLogin(){document.getElementById('signupForm').hidden=true;document.getElementById('customerLoginForm').hidden=false;document.getElementById('loginTab').classList.add('active');document.getElementById('signupTab').classList.remove('active');accountMessage('');}
+document.getElementById('accountOpenLink').addEventListener('click',e=>{e.preventDefault();accountModal.classList.add('open');showSignup();});
+document.getElementById('accountClose').addEventListener('click',()=>accountModal.classList.remove('open'));
+accountModal.addEventListener('click',e=>{if(e.target===accountModal)accountModal.classList.remove('open');});
+document.getElementById('signupTab').addEventListener('click',showSignup);
+document.getElementById('loginTab').addEventListener('click',showCustomerLogin);
+document.getElementById('signupForm').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=document.getElementById('accountSubmit');btn.disabled=true;accountMessage('Creating your secure account…');
+ const fullName=document.getElementById('signupName').value.trim(),phone=document.getElementById('signupPhone').value.trim(),email=document.getElementById('signupEmail').value.trim(),password=document.getElementById('signupPassword').value;
+ if(!/^[0-9]{10}$/.test(phone)){accountMessage('Please enter a valid 10-digit mobile number.',true);btn.disabled=false;return;}
+ try{const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:fullName,mobile_number:phone,account_type:'customer'}}});if(error)throw error;
+ if(data.session){accountMessage('Account created successfully. You are now signed in. Welcome, '+fullName+'!');}
+ else{accountMessage('Account created. Please check your email and confirm your address, then use Login.');}
+ }catch(err){accountMessage('Sign up failed: '+(err.message||'Please try again.'),true);}finally{btn.disabled=false;}
+});
+document.getElementById('customerLoginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=document.getElementById('customerLoginSubmit');btn.disabled=true;accountMessage('Signing in…');
+ try{const {data,error}=await db.auth.signInWithPassword({email:document.getElementById('customerEmail').value.trim(),password:document.getElementById('customerPassword').value});if(error)throw error;
+ accountMessage('Welcome back, '+(data.user.user_metadata?.full_name||data.user.email)+'! You are signed in.');
+ }catch(err){accountMessage('Login failed: '+(err.message||'Please check your email and password.'),true);}finally{btn.disabled=false;}
+});
+
 db.from('love_bite_site_settings').select('*').eq('id',1).maybeSingle().then(({data})=>{if(data)applySettings(data);}).catch(()=>{});
 document.getElementById('orderForm').addEventListener('submit',async e=>{
  e.preventDefault();
