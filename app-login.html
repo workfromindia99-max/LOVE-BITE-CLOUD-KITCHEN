@@ -54,7 +54,7 @@ iframe{display:block;width:100%;height:calc(100% - 48px);border:0}
 <script>
 const SUPABASE_URL='https://fjkwcruwogyhtesnteah.supabase.co';
 const SUPABASE_KEY='sb_publishable_ByKiZwCPfWh8SbK354fiQg_6hklf9be';
-const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const supabase=window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY) : null;
 const loginCard=document.getElementById('loginCard');
 const app=document.getElementById('app');
 const authForm=document.getElementById('authForm');
@@ -87,13 +87,15 @@ function showApp(){
 }
 function showLogin(){app.classList.add('hidden');loginCard.classList.remove('hidden');document.getElementById('siteFrame').src='about:blank';}
 async function checkSession(){
+  if(!supabase){status('Internet connection ya Supabase library load nahi hui. Page refresh karke dobara koshish karein.');return}
   const {data,error}=await supabase.auth.getSession();
   if(error){status(error.message);return}
   if(data.session)showApp();
 }
-document.getElementById('modeBtn').addEventListener('click',()=>setMode(mode==='signup'?'login':'signup'));
+document.getElementById('modeBtn').addEventListener('click',(e)=>{e.preventDefault();setMode(mode==='signup'?'login':'signup');});
 authForm.addEventListener('submit',async(e)=>{
   e.preventDefault();
+  if(!supabase){status('Login service load nahi hui. Internet check karke page refresh karein.');return}
   const digits=phoneInput.value.replace(/\D/g,'');
   const phone=digits.length===10?'+91'+digits:null;
   const password=passwordInput.value;
@@ -118,11 +120,12 @@ authForm.addEventListener('submit',async(e)=>{
   finally{submitBtn.disabled=false}
 });
 document.getElementById('logout').addEventListener('click',async()=>{
+  if(!supabase){showLogin();setMode('login');return}
   const {error}=await supabase.auth.signOut();
   if(error){alert('Logout nahi hua: '+error.message);return}
   showLogin();setMode('login');status('Aap logout ho gaye hain.');
 });
-supabase.auth.onAuthStateChange((_event,session)=>{if(session)showApp()});
+if(supabase) supabase.auth.onAuthStateChange((_event,session)=>{if(session)showApp()});
 setMode('signup');checkSession();
 </script>
 </body>
