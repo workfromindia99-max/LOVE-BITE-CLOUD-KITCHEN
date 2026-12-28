@@ -114,3 +114,34 @@ using (auth.uid() is not null)
 with check (auth.uid() is not null);
 grant update on public.love_bite_orders to authenticated;
 notify pgrst, 'reload schema';
+
+
+-- CUSTOMER SIGN-UP SECURITY HARDENING.
+-- Only the known owner/admin email may read orders, edit site settings, or upload site assets.
+-- Customer sign-ups remain authenticated customers and do not receive admin privileges.
+drop policy if exists "Signed-in admins can view LOVE BITE orders" on public.love_bite_orders;
+drop policy if exists "Signed-in admins can update LOVE BITE orders" on public.love_bite_orders;
+create policy "Owner email can view LOVE BITE orders"
+on public.love_bite_orders for select to authenticated
+using (lower(coalesce(auth.jwt() ->> 'email','')) = 'workfromindia99@gmail.com');
+create policy "Owner email can update LOVE BITE orders"
+on public.love_bite_orders for update to authenticated
+using (lower(coalesce(auth.jwt() ->> 'email','')) = 'workfromindia99@gmail.com')
+with check (lower(coalesce(auth.jwt() ->> 'email','')) = 'workfromindia99@gmail.com');
+
+drop policy if exists "Signed-in users can edit LOVE BITE website settings" on public.love_bite_site_settings;
+create policy "Owner email can edit LOVE BITE website settings"
+on public.love_bite_site_settings for all to authenticated
+using (lower(coalesce(auth.jwt() ->> 'email','')) = 'workfromindia99@gmail.com')
+with check (lower(coalesce(auth.jwt() ->> 'email','')) = 'workfromindia99@gmail.com');
+
+drop policy if exists "Signed-in users can upload LOVE BITE website photos" on storage.objects;
+drop policy if exists "Signed-in users can update LOVE BITE website photos" on storage.objects;
+create policy "Owner email can upload LOVE BITE website photos"
+on storage.objects for insert to authenticated
+with check (bucket_id='website-photos' and lower(coalesce(auth.jwt() ->> 'email','')) = 'workfromindia99@gmail.com');
+create policy "Owner email can update LOVE BITE website photos"
+on storage.objects for update to authenticated
+using (bucket_id='website-photos' and lower(coalesce(auth.jwt() ->> 'email','')) = 'workfromindia99@gmail.com')
+with check (bucket_id='website-photos' and lower(coalesce(auth.jwt() ->> 'email','')) = 'workfromindia99@gmail.com');
+notify pgrst, 'reload schema';
