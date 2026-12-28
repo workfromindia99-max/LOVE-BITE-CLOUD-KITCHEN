@@ -26,20 +26,22 @@ iframe{display:block;width:100%;height:calc(100% - 48px);border:0}
   <div class="brand">PUNJAB DA RAJWADA ❤️</div>
   <div class="tag">Ghar Jaisa Swad · Customer App</div>
   <h1 id="heading">Customer Sign Up / Login</h1>
-  <p id="intro">Apna email daalein. Hum aapko 6-digit verification code bhejenge.</p>
+  <p id="intro">Pehli baar account banayein ya wapas login karein. Mobile par 6-digit OTP aayega.</p>
   <form id="emailForm">
-    <label for="email">Email address</label>
-    <input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
-    <button id="sendBtn" type="submit">Send OTP</button>
+    <label for="fullName">Customer name</label>
+    <input id="fullName" type="text" autocomplete="name" placeholder="Apna poora naam" required>
+    <label for="phone">Mobile number</label>
+    <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number" required>
+    <button id="sendBtn" type="submit">Send Mobile OTP</button>
   </form>
   <form id="otpForm" class="hidden">
-    <label for="otp">6-digit OTP</label>
+    <label for="otp">SMS par aaya 6-digit OTP</label>
     <input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit code" required>
     <button id="verifyBtn" type="submit">Verify & Continue</button>
-    <button id="backBtn" type="button" style="background:#eee;color:#33251e">Change email</button>
+    <button id="backBtn" type="button" style="background:#eee;color:#33251e">Change mobile number</button>
   </form>
   <p id="status" class="status" role="status" aria-live="polite"></p>
-  <p class="note">Your email is used only for customer sign-in and order access.</p>
+  <p class="note">OTP SMS se aayega. Pehli baar verify karne par customer account ban jayega; baad mein isi mobile number se login karein.</p>
 </main>
 <div id="app" class="hidden">
   <div id="appbar"><span>Signed in · Punjab Da Rajwada</span><button id="logout" type="button">Logout</button></div>
@@ -54,7 +56,8 @@ const loginCard=document.getElementById('loginCard');
 const app=document.getElementById('app');
 const emailForm=document.getElementById('emailForm');
 const otpForm=document.getElementById('otpForm');
-const emailInput=document.getElementById('email');
+const phoneInput=document.getElementById('phone');
+const nameInput=document.getElementById('fullName');
 const otpInput=document.getElementById('otp');
 const statusEl=document.getElementById('status');
 const sendBtn=document.getElementById('sendBtn');
@@ -78,22 +81,28 @@ async function checkSession(){
 }
 emailForm.addEventListener('submit',async(e)=>{
   e.preventDefault();
-  const email=emailInput.value.trim().toLowerCase();
-  sendBtn.disabled=true;status('OTP bheja ja raha hai…');
-  const {error}=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+  const digits=phoneInput.value.replace(/\\D/g,'');
+  const phone=digits.length===10?'+91'+digits:null;
+  const fullName=nameInput.value.trim();
+  if(!phone){status('Sahi 10-digit mobile number daalein.');return}
+  if(!fullName){status('Apna naam daalein.');return}
+  sendBtn.disabled=true;status('Mobile par OTP bheja ja raha hai…');
+  const {error}=await supabase.auth.signInWithOtp({phone,options:{shouldCreateUser:true,data:{full_name:fullName,mobile_number:digits,account_type:'customer'}}});
   sendBtn.disabled=false;
   if(error){status('OTP nahi bheja ja saka: '+error.message);return}
   emailForm.classList.add('hidden');otpForm.classList.remove('hidden');
-  document.getElementById('intro').textContent='Apne email inbox mein aaya 6-digit code daalein.';
-  status('OTP aapke email par bhej diya gaya hai.');
+  document.getElementById('intro').textContent='SMS mein aaya 6-digit OTP daalein.';
+  status('OTP aapke mobile par bhej diya gaya hai.');
   otpInput.focus();
 });
 otpForm.addEventListener('submit',async(e)=>{
   e.preventDefault();
-  const email=emailInput.value.trim().toLowerCase();
+  const digits=phoneInput.value.replace(/\\D/g,'');
+  const phone=digits.length===10?'+91'+digits:null;
   const token=otpInput.value.trim();
+  if(!phone){status('Sahi mobile number daalein.');return}
   verifyBtn.disabled=true;status('Verification ho rahi hai…');
-  const {data,error}=await supabase.auth.verifyOtp({email,token,type:'email'});
+  const {data,error}=await supabase.auth.verifyOtp({phone,token,type:'sms'});
   verifyBtn.disabled=false;
   if(error){status('Code verify nahi hua: '+error.message);return}
   if(!data.session){status('Verification hui, lekin session nahi mila. Dobara OTP mangayein.');return}
@@ -102,7 +111,7 @@ otpForm.addEventListener('submit',async(e)=>{
 });
 document.getElementById('backBtn').addEventListener('click',()=>{
   otpForm.classList.add('hidden');emailForm.classList.remove('hidden');
-  document.getElementById('intro').textContent='Apna email daalein. Hum aapko 6-digit verification code bhejenge.';
+  document.getElementById('intro').textContent='Pehli baar account banayein ya wapas login karein. Mobile par 6-digit OTP aayega.';
   status('');
 });
 document.getElementById('logout').addEventListener('click',async()=>{
