@@ -600,6 +600,7 @@ header .brand-copy small[style]{
    <label for="customerPassword">Password</label><input id="customerPassword" type="password" autocomplete="current-password" required placeholder="Your password">
    <button id="customerLoginSubmit" type="submit">LOGIN</button>
   </form>
+  <div id="accountLoggedIn" hidden style="padding:14px;border:1px solid #b7d4bf;border-radius:14px;background:#f0faf1;margin-top:12px"><strong id="accountWelcome">You are signed in.</strong><p class="account-note">Your customer account is active on this device.</p><button type="button" id="customerLogout" style="background:#8b3028;color:#fff;width:100%">LOG OUT</button></div>
   <div id="accountStatus" role="status"></div>
   <p class="account-note">Admin access is separate. Customers cannot open the private admin dashboard.</p>
  </div>
@@ -659,10 +660,34 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const accountModal=document.getElementById('accountModal');
 const accountStatus=document.getElementById('accountStatus');
+const accountLoggedIn=document.getElementById('accountLoggedIn');
+let currentCustomer=null;
 function accountMessage(t,isError=false){accountStatus.textContent=t;accountStatus.style.color=isError?'#b42318':'#176044';}
 function showSignup(){document.getElementById('signupForm').hidden=false;document.getElementById('customerLoginForm').hidden=true;document.getElementById('signupTab').classList.add('active');document.getElementById('loginTab').classList.remove('active');accountMessage('');}
 function showCustomerLogin(){document.getElementById('signupForm').hidden=true;document.getElementById('customerLoginForm').hidden=false;document.getElementById('loginTab').classList.add('active');document.getElementById('signupTab').classList.remove('active');accountMessage('');}
-function openCustomerAccount(){accountModal.classList.add('open');showSignup();}
+function openCustomerAccount(){accountModal.classList.add('open');if(currentCustomer){accountLoggedIn.hidden=false;document.getElementById('signupForm').hidden=true;document.getElementById('customerLoginForm').hidden=true;document.getElementById('accountTabs').hidden=true;}else{accountLoggedIn.hidden=true;document.getElementById('accountTabs').hidden=false;showSignup();}}
+function renderCustomer(user){
+ currentCustomer=user||null;
+ const logged=!!user;
+ accountLoggedIn.hidden=!logged;
+ document.getElementById('accountTabs').hidden=logged;
+ document.getElementById('signupForm').hidden=logged;
+ document.getElementById('customerLoginForm').hidden=logged;
+ const label=user?.user_metadata?.full_name||user?.email||'Customer';
+ document.getElementById('accountWelcome').textContent=logged?'Welcome, '+label+'! You are signed in.':'';
+ const signLink=document.getElementById('accountOpenLink');if(signLink)signLink.textContent=logged?'👤 My Account':'👤 Sign Up / Login';
+ const quick=document.getElementById('accountQuickButton');if(quick)quick.textContent=logged?'👤 MY CUSTOMER ACCOUNT':'👤 CUSTOMER SIGN UP / LOGIN';
+ if(logged){
+   const meta=user.user_metadata||{};
+   const name=document.getElementById('customerName'),phone=document.getElementById('customerPhone');
+   if(name&&!name.value)name.value=meta.full_name||'';
+   if(phone&&!phone.value)phone.value=meta.mobile_number||'';
+ }
+}
+async function refreshCustomerSession(){
+ const {data,error}=await db.auth.getSession();
+ if(!error)renderCustomer(data.session?.user||null);
+}
 ['accountOpenLink','accountQuickButton'].forEach(id=>{const link=document.getElementById(id);if(link)link.addEventListener('click',e=>{e.preventDefault();openCustomerAccount();});});
 function openAccountForDirectLink(){if(window.location.hash==='#account')openCustomerAccount();}
 window.addEventListener('hashchange',openAccountForDirectLink);
@@ -671,25 +696,39 @@ document.getElementById('accountClose').addEventListener('click',()=>accountModa
 accountModal.addEventListener('click',e=>{if(e.target===accountModal)accountModal.classList.remove('open');});
 document.getElementById('signupTab').addEventListener('click',showSignup);
 document.getElementById('loginTab').addEventListener('click',showCustomerLogin);
+db.auth.onAuthStateChange((_event,session)=>{renderCustomer(session?.user||null);});
+refreshCustomerSession();
+document.getElementById('customerLogout').addEventListener('click',async()=>{
+ const {error}=await db.auth.signOut();
+ if(error){accountMessage('Logout failed: '+error.message,true);return;}
+ renderCustomer(null);accountLoggedIn.hidden=true;document.getElementById('accountTabs').hidden=false;showSignup();accountMessage('You have been logged out successfully.');
+});
 document.getElementById('signupForm').addEventListener('submit',async e=>{
  e.preventDefault();const btn=document.getElementById('accountSubmit');btn.disabled=true;accountMessage('Creating your secure account…');
  const fullName=document.getElementById('signupName').value.trim(),phone=document.getElementById('signupPhone').value.trim(),email=document.getElementById('signupEmail').value.trim(),password=document.getElementById('signupPassword').value;
  if(!/^[0-9]{10}$/.test(phone)){accountMessage('Please enter a valid 10-digit mobile number.',true);btn.disabled=false;return;}
- try{const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:'https://workfromindia99-max.github.io/LOVE-BITE-CLOUD-KITCHEN/',data:{full_name:fullName,mobile_number:phone,account_type:'customer'}}});if(error)throw error;
- if(data.session){accountMessage('Account created successfully. You are now signed in. Welcome, '+fullName+'!');}
- else{accountMessage('Account created. Please check your email and confirm your address, then use Login.');}
+ try{
+  const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:'https://workfromindia99-max.github.io/LOVE-BITE-CLOUD-KITCHEN/',data:{full_name:fullName,mobile_number:phone,account_type:'customer'}}});
+  if(error)throw error;
+  if(data.session){renderCustomer(data.session.user);accountMessage('Account created successfully. You are now signed in. Welcome, '+fullName+'!');}
+  else{accountMessage('Account created. Please confirm the email sent to '+email+'. After confirmation, return to this app and Login.');}
  }catch(err){accountMessage('Sign up failed: '+(err.message||'Please try again.'),true);}finally{btn.disabled=false;}
 });
 document.getElementById('customerLoginForm').addEventListener('submit',async e=>{
  e.preventDefault();const btn=document.getElementById('customerLoginSubmit');btn.disabled=true;accountMessage('Signing in…');
- try{const {data,error}=await db.auth.signInWithPassword({email:document.getElementById('customerEmail').value.trim(),password:document.getElementById('customerPassword').value});if(error)throw error;
- accountMessage('Welcome back, '+(data.user.user_metadata?.full_name||data.user.email)+'! You are signed in.');
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email:document.getElementById('customerEmail').value.trim(),password:document.getElementById('customerPassword').value});
+  if(error)throw error;
+  renderCustomer(data.user);
+  accountMessage('Welcome back, '+(data.user.user_metadata?.full_name||data.user.email)+'! You are signed in.');
  }catch(err){accountMessage('Login failed: '+(err.message||'Please check your email and password.'),true);}finally{btn.disabled=false;}
 });
-
 db.from('love_bite_site_settings').select('*').eq('id',1).maybeSingle().then(({data})=>{if(data)applySettings(data);}).catch(()=>{});
 document.getElementById('orderForm').addEventListener('submit',async e=>{
  e.preventDefault();
+ const {data:sessionData}=await db.auth.getSession();
+ if(!sessionData.session?.user){document.getElementById('orderStatus').textContent='Please Sign Up or Login before placing an order.';openCustomerAccount();showSignup();return;}
+ currentCustomer=sessionData.session.user;
  const btn=document.getElementById('submitBtn'),status=document.getElementById('orderStatus');
  const name=document.getElementById('customerName').value.trim(),phone=document.getElementById('customerPhone').value.trim(),address=document.getElementById('address').value.trim(),food=item.value,qty=Number(quantity.value),price=prices[food],instructions=document.getElementById('instructions').value.trim();
  if(!/^[0-9]{10}$/.test(phone)||!Number.isInteger(qty)||qty<1||qty>50){alert('Please enter a valid 10 digit mobile number and quantity.');return}
