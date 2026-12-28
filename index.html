@@ -570,7 +570,7 @@ header .brand-copy small[style]{
 #accountTabs button.active{background:#174b3c;color:#fff}
 #accountSubmit{width:100%;margin-top:16px;background:linear-gradient(135deg,#d6b56e,#a87931);color:white}
 #customerLoginSubmit{display:block;width:100%;min-height:52px;margin-top:16px;background:linear-gradient(135deg,#174b3c,#0d392e);color:#fff;font-size:17px;letter-spacing:.4px;position:relative;z-index:2;pointer-events:auto;touch-action:manipulation}
-#signupOtpArea,#loginOtpArea{margin-top:10px;padding:12px;border:1px solid #c7d9c8;border-radius:12px;background:#f4faf2}#signupOtpArea button,#loginOtpArea button{min-height:48px}
+#accountSubmit,#customerLoginSubmit{min-height:50px;touch-action:manipulation}#accountCard input[type="password"]{letter-spacing:.2px}
 #accountClose{float:right;background:#eee4d2;color:#173b34}
 #accountStatus{min-height:24px;font-size:13px;margin-top:10px;white-space:pre-wrap}
 .account-note{font-size:12px;color:#5d7067}
@@ -593,19 +593,14 @@ header .brand-copy small[style]{
   <form id="signupForm">
    <label for="signupName">Full name</label><input id="signupName" autocomplete="name" required placeholder="Your full name">
    <label for="signupPhone">Mobile number</label><input id="signupPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 digit mobile number">
-   <button id="accountSubmit" type="button">SEND SIGN-UP OTP</button>
-   <div id="signupOtpArea" hidden>
-    <label for="signupOtp">Enter 6-digit OTP</label><input id="signupOtp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6 digit OTP">
-    <button id="verifySignupOtp" type="button" style="width:100%;margin-top:10px;background:#174b3c;color:#fff">VERIFY OTP & CREATE ACCOUNT</button>
-   </div>
+   <label for="signupPassword">Create password</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
+   <label for="signupConfirmPassword">Confirm password</label><input id="signupConfirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Enter password again">
+   <button id="accountSubmit" type="button">CREATE CUSTOMER ACCOUNT</button>
   </form>
   <form id="customerLoginForm" hidden>
    <label for="customerPhoneLogin">Mobile number</label><input id="customerPhoneLogin" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 digit registered mobile number">
-   <button id="customerLoginSubmit" type="button">SEND LOGIN OTP</button>
-   <div id="loginOtpArea" hidden>
-    <label for="customerLoginOtp">Enter 6-digit OTP</label><input id="customerLoginOtp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6 digit OTP">
-    <button id="verifyLoginOtp" type="button" style="width:100%;margin-top:10px;background:#174b3c;color:#fff">VERIFY OTP & LOGIN</button>
-   </div>
+   <label for="customerPasswordLogin">Password</label><input id="customerPasswordLogin" type="password" autocomplete="current-password" required placeholder="Your password">
+   <button id="customerLoginSubmit" type="button">LOGIN</button>
   </form>
   <div id="accountLoggedIn" hidden style="padding:14px;border:1px solid #b7d4bf;border-radius:14px;background:#f0faf1;margin-top:12px"><strong id="accountWelcome">You are signed in.</strong><p class="account-note">Your customer account is active on this device.</p><button type="button" id="customerLogout" style="background:#8b3028;color:#fff;width:100%">LOG OUT</button></div>
   <div id="accountStatus" role="status"></div>
@@ -719,44 +714,48 @@ document.getElementById('customerLogout').addEventListener('click',async()=>{
  renderCustomer(null);accountLoggedIn.hidden=true;document.getElementById('accountTabs').hidden=false;showSignup();accountMessage('You have been logged out successfully.');
 });
 function indianPhone(value){const digits=String(value||'').replace(/\D/g,'');return /^[0-9]{10}$/.test(digits)?'+91'+digits:null;}
-async function sendCustomerOtp(phone,button,area,options){
- const formatted=indianPhone(phone);
- if(!formatted){accountMessage('Please enter a valid 10-digit Indian mobile number.',true);return;}
- button.disabled=true;accountMessage('Sending OTP by SMS to '+formatted+'…');
+document.getElementById('accountSubmit').addEventListener('click',async()=>{
+ const form=document.getElementById('signupForm');
+ if(!form.reportValidity())return;
+ const name=document.getElementById('signupName').value.trim();
+ const phone=indianPhone(document.getElementById('signupPhone').value);
+ const password=document.getElementById('signupPassword').value;
+ const confirmPassword=document.getElementById('signupConfirmPassword').value;
+ if(!phone){accountMessage('Please enter a valid 10-digit Indian mobile number.',true);return;}
+ if(password.length<8){accountMessage('Password must be at least 8 characters.',true);return;}
+ if(password!==confirmPassword){accountMessage('Passwords do not match. Please check again.',true);return;}
+ const button=document.getElementById('accountSubmit');
+ button.disabled=true;accountMessage('Creating your customer account…');
  try{
-  const {error}=await db.auth.signInWithOtp({phone:formatted,options});
+  const {data,error}=await db.auth.signUp({phone,password,options:{data:{full_name:name,mobile_number:phone,account_type:'customer'}}});
   if(error)throw error;
-  area.hidden=false;accountMessage('OTP sent. Please check SMS on '+formatted+'.');
- }catch(err){accountMessage('OTP could not be sent: '+(err.message||'Please try again. Check SMS/Phone Auth settings.'),true);}
- finally{button.disabled=false;}
-}
-async function verifyCustomerOtp(phone,otp,button,isSignup){
- const formatted=indianPhone(phone),token=String(otp||'').trim();
- if(!formatted){accountMessage('Please enter a valid 10-digit mobile number.',true);return;}
- if(!/^[0-9]{6}$/.test(token)){accountMessage('Please enter the 6-digit OTP received by SMS.',true);return;}
- button.disabled=true;accountMessage('Verifying OTP…');
+  if(data.session&&data.user){
+   renderCustomer(data.user);
+   accountMessage('Your customer account has been created successfully. Welcome!');
+  }else{
+   accountMessage('Account request received, but Supabase Phone Confirmation is still ON. Please turn Phone Confirmation OFF in Supabase Authentication settings to allow password signup without OTP.',true);
+  }
+ }catch(err){
+  const message=err.message||'Please try again.';
+  accountMessage(message.toLowerCase().includes('already registered')?'This mobile number already has an account. Please open Login and use your password.': 'Account could not be created: '+message,true);
+ }finally{button.disabled=false;}
+});
+document.getElementById('customerLoginSubmit').addEventListener('click',async()=>{
+ const form=document.getElementById('customerLoginForm');
+ if(!form.reportValidity())return;
+ const phone=indianPhone(document.getElementById('customerPhoneLogin').value);
+ const password=document.getElementById('customerPasswordLogin').value;
+ if(!phone){accountMessage('Please enter a valid 10-digit Indian mobile number.',true);return;}
+ const button=document.getElementById('customerLoginSubmit');
+ button.disabled=true;accountMessage('Signing in…');
  try{
-  const {data,error}=await db.auth.verifyOtp({phone:formatted,token,type:'sms'});
+  const {data,error}=await db.auth.signInWithPassword({phone,password});
   if(error)throw error;
   renderCustomer(data.user);
-  accountMessage(isSignup?'Mobile verified. Your customer account is ready!':'Mobile verified. Welcome back!');
- }catch(err){accountMessage('OTP verification failed: '+(err.message||'Check the OTP and try again.'),true);}
- finally{button.disabled=false;}
-}
-document.getElementById('accountSubmit').addEventListener('click',()=>{
- const name=document.getElementById('signupName').value.trim();
- const phone=document.getElementById('signupPhone').value.trim();
- if(!name){accountMessage('Please enter your full name.',true);return;}
- sendCustomerOtp(phone,document.getElementById('accountSubmit'),document.getElementById('signupOtpArea'),{shouldCreateUser:true,data:{full_name:name,mobile_number:phone,account_type:'customer'}});
-});
-document.getElementById('verifySignupOtp').addEventListener('click',()=>{
- verifyCustomerOtp(document.getElementById('signupPhone').value,document.getElementById('signupOtp').value,document.getElementById('verifySignupOtp'),true);
-});
-document.getElementById('customerLoginSubmit').addEventListener('click',()=>{
- sendCustomerOtp(document.getElementById('customerPhoneLogin').value,document.getElementById('customerLoginSubmit'),document.getElementById('loginOtpArea'),{shouldCreateUser:false});
-});
-document.getElementById('verifyLoginOtp').addEventListener('click',()=>{
- verifyCustomerOtp(document.getElementById('customerPhoneLogin').value,document.getElementById('customerLoginOtp').value,document.getElementById('verifyLoginOtp'),false);
+  accountMessage('Login successful. Welcome back!');
+ }catch(err){
+  accountMessage('Login failed: '+(err.message||'Please check your mobile number and password.'),true);
+ }finally{button.disabled=false;}
 });
 db.from('love_bite_site_settings').select('*').eq('id',1).maybeSingle().then(({data})=>{if(data)applySettings(data);}).catch(()=>{});
 document.getElementById('orderForm').addEventListener('submit',async e=>{
