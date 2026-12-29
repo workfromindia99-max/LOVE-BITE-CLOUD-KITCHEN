@@ -665,6 +665,7 @@ function renderEditableMenu(){
 }
 const prices={'Breakfast':99,'Lunch':99,'Dinner':99,'Complete Veg Thali':99,'Special Veg Thali + Kheer':149,'Daily Tiffin':99,'Weekly Tiffin':899,'Monthly Tiffin':2999,'7-Day Pure Veg Tiffin Pack':849,'15-Day Pure Veg Tiffin Pack':1749,'30-Day Monthly Tiffin Pass':3299,'Tawa Chapati - Single':12,'Tawa Chapati - Pack of 2':24,'Tawa Chapati - Pack of 4':45,'Desi Ghee Chapati - Single':18,'Desi Ghee Chapati - Pack of 2':35,'Dal-Chawal Bowl':109,'Jeera Rice & Dal Combo':129,'Ghar Ki Sabzi - 250ml':89,'Ghar Ki Sabzi - 500ml':159,'Punjabi Sweet Lassi':69,'Masala Chaachh':49,'Ghar Ki Kheer':79,'Fresh Green Salad':39,'Homemade Achar':25,'Extra Roti Portion':20,'Extra Rice Portion':59};
 const item=document.getElementById('item'),quantity=document.getElementById('quantity'),total=document.getElementById('total');
+renderEditableMenu();
 function sendContactWhatsApp(){const field=document.getElementById('contactMessage');const message=field?field.value.trim():'';if(!message){alert('Please write your message first.');if(field)field.focus();return;}const url='https://wa.me/919878544669?text='+encodeURIComponent(message);window.open(url,'_blank');}
 function updateTotal(){const q=Math.max(1,Math.min(50,Number(quantity.value)||1));total.textContent=((prices[item.value]||99)*q).toLocaleString('en-IN')}
 function selectItem(name){item.value=name;quantity.value=1;updateTotal();document.getElementById('order').scrollIntoView({behavior:'smooth'})}
