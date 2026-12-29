@@ -52,28 +52,19 @@ iframe{display:block;width:100%;height:calc(100% - 48px);border:0}
   <div id="appbar"><span>Signed in · Punjab Da Rajwada</span><button id="logout" type="button">Logout</button></div>
   <iframe id="siteFrame" title="Punjab Da Rajwada customer website" src="about:blank"></iframe>
 </div>
+<script src="./supabase.js"></script>
 <script>
 const SUPABASE_URL='https://fjkwcruwogyhtesnteah.supabase.co';
 const SUPABASE_KEY='sb_publishable_ByKiZwCPfWh8SbK354fiQg_6hklf9be';
 let supabase=null;
-let supabaseLoading=null;
 function getSupabase(){
   if(supabase) return Promise.resolve(supabase);
-  if(supabaseLoading) return supabaseLoading;
-  supabaseLoading=new Promise((resolve,reject)=>{
-    const start=()=>{
-      if(!window.supabase?.createClient){reject(new Error('Supabase library load nahi hui. Internet check karein.'));return}
-      try{supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);resolve(supabase)}
-      catch(err){reject(err)}
-    };
-    if(window.supabase?.createClient){start();return}
-    const script=document.createElement('script');
-    script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-    script.onload=start;
-    script.onerror=()=>reject(new Error('Login service download nahi hui. Internet check karein.'));
-    document.head.appendChild(script);
-  });
-  return supabaseLoading;
+  const createClient=window.supabaseBundle?.createClient;
+  if(!createClient) return Promise.reject(new Error('APK ki local login library load nahi hui. Kripya naya APK install karein.'));
+  try{
+    supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+    return Promise.resolve(supabase);
+  }catch(err){return Promise.reject(err)}
 }
 const loginCard=document.getElementById('loginCard');
 const app=document.getElementById('app');
