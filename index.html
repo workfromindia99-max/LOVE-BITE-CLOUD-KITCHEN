@@ -650,6 +650,10 @@ header .brand-copy small[style]{
  <p style="margin:8px 0;font-weight:700;color:#174b39">UPI ID: 7814735783@ptyes</p>
  <a id="upiPayButton" href="upi://pay?pa=7814735783%40ptyes&amp;pn=ANIL%20KUMAR%20SO%20SH%20LAL%20CHAND&amp;am=99&amp;cu=INR" style="display:inline-block;margin:8px auto;padding:11px 18px;border-radius:10px;background:#168a45;color:#fff;text-decoration:none;font-weight:800">OPEN UPI APP TO PAY</a>
  <p style="margin:6px 0;font-size:13px;color:#62594f">QR scan karke upar dikhayi gayi exact amount pay karein. Payment ke baad transaction screenshot WhatsApp par bhejein.</p>
+ <label for="paymentTxnId" style="display:block;margin:12px 0 5px;font-weight:700;color:#174b39">UPI Transaction ID / UTR (optional)</label>
+ <input id="paymentTxnId" type="text" maxlength="40" placeholder="Enter UPI reference number" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #c9bda8;border-radius:9px">
+ <button type="button" onclick="sendPaymentConfirmation()" style="display:block;width:100%;margin:12px auto 4px;padding:13px 14px;border:0;border-radius:11px;background:#168a45;color:#fff;font-weight:900;font-size:15px">✅ PAYMENT DONE? SEND CONFIRMATION ON WHATSAPP</button>
+ <p style="margin:6px 0;font-size:12px;color:#62594f">Button dabane ke baad WhatsApp mein message SEND karein aur payment screenshot attach karein.</p>
  <p style="margin:8px 0 0;font-size:12px;color:#8b2b20">Payment verification ke baad hi order Paid mark hoga.</p>
 </div>
 <button class="btn submit" id="submitBtn" type="submit">PLACE ORDER ❤️</button><p class="status" id="orderStatus" aria-live="polite">Order details are securely submitted to PUNJAB DA RAJWADA.</p></form></div></section>
@@ -681,6 +685,25 @@ const prices={"Breakfast":99,"Lunch":99,"Dinner":99,"Complete Veg Thali":99,"Spe
 const item=document.getElementById('item'),quantity=document.getElementById('quantity'),total=document.getElementById('total');
 renderEditableMenu();
 function sendContactWhatsApp(){const field=document.getElementById('contactMessage');const message=field?field.value.trim():'';if(!message){alert('Please write your message first.');if(field)field.focus();return;}const url='https://wa.me/919878544669?text='+encodeURIComponent(message);window.open(url,'_blank');}
+function sendPaymentConfirmation(){
+ const name=document.getElementById('customerName').value.trim();
+ const phone=document.getElementById('customerPhone').value.trim();
+ const food=document.getElementById('item').value;
+ const qty=Number(document.getElementById('quantity').value)||1;
+ const price=prices[food]||99;
+ const amount=price*qty;
+ const txn=document.getElementById('paymentTxnId').value.trim();
+ const message='💳 *PAYMENT CONFIRMATION - PUNJAB DA RAJWADA*\\n\\n'+
+ '👤 Customer: '+(name||'Not entered')+'\\n'+
+ '📱 Mobile: '+(phone||'Not entered')+'\\n'+
+ '🍽️ Order: '+food+'\\n'+
+ '🔢 Quantity: '+qty+'\\n'+
+ '💰 Amount paid (customer stated): ₹'+amount+'\\n'+
+ '🔖 UPI Transaction ID / UTR: '+(txn||'Will share in screenshot')+'\\n\\n'+
+ '📸 I have made the UPI payment. Please find my payment screenshot attached and verify it.\\n'+
+ '🙏 Please confirm my order after checking the payment.';
+ window.open('https://wa.me/919878544669?text='+encodeURIComponent(message),'_blank');
+}
 function updateTotal(){const q=Math.max(1,Math.min(50,Number(quantity.value)||1));const amount=(prices[item.value]||99)*q;total.textContent=amount.toLocaleString('en-IN');const qrAmount=document.getElementById('qrPayAmount');if(qrAmount)qrAmount.textContent=amount.toLocaleString('en-IN');const upiButton=document.getElementById('upiPayButton');if(upiButton)upiButton.href='upi://pay?pa=7814735783%40ptyes&pn=ANIL%20KUMAR%20SO%20SH%20LAL%20CHAND&am='+amount+'&cu=INR';}
 function selectItem(name){item.value=name;quantity.value=1;updateTotal();document.getElementById('order').scrollIntoView({behavior:'smooth'})}
 item.addEventListener('change',updateTotal);quantity.addEventListener('input',updateTotal);document.getElementById('year').textContent=new Date().getFullYear();
