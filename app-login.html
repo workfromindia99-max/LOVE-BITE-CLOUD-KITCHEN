@@ -87,13 +87,15 @@ function setMode(next){
 }
 document.getElementById('directLoginBtn').addEventListener('click',function(){
   setMode('login');
-  passwordInput.focus();
-  document.getElementById('heading').scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('modeBtn').addEventListener('click',function(event){
+  event.preventDefault();
+  setMode(mode==='signup'?'login':'signup');
 });
 function showApp(){
   loginCard.classList.add('hidden');app.classList.remove('hidden');
   const frame=document.getElementById('siteFrame');
-  if(frame.src==='about:blank') frame.src='./index.html';
+  if(frame.getAttribute('src')==='about:blank') frame.src='./site.html';
 }
 function showLogin(){app.classList.add('hidden');loginCard.classList.remove('hidden');document.getElementById('siteFrame').src='about:blank';}
 async function checkSession(){
