@@ -691,6 +691,7 @@ const defaults={menu_breakfast:'आज का नाश्ता जल्द �
 let settings={...defaults};
 const editableMenuGroups=[
 "👑 Daily Tiffin & Thalis · BEST SELLERS",[
+["dailyTiffin","Daily Veg Tiffin","आज का ताज़ा, घर जैसा शुद्ध शाकाहारी टिफिन।",99],
 ["gharStandardThali","Ghar Jaisa Standard Thali","4 Fresh Chapati, Seasonal Sabzi, Dal Tadka, Steamed Rice, Salad, Achar",129],
 ["rajwadaKheerLassiThali","Rajwada Special Kheer-Lassi Thali","4 Fresh Chapati, Paneer / Special Sabzi, Dal Makhani / Dal Fry, Jeera Rice, Sweet Kheer, Chilled Lassi, Salad, Achar",199],
 ["miniMealBox","Mini Meal Box","3 Chapati, Sabzi OR Dal-Chawal, Salad, Achar",99]
@@ -733,8 +734,8 @@ function renderEditableMenu(){
  host.innerHTML=groups.map(([group,items])=>{
   const parts=group.split('·'),title=parts[0].trim(),timing=(parts.slice(1).join('·').trim()||'समय Admin Panel से अपडेट करें');
   return '<section class="menu-category-box" style="margin:22px 0;padding:18px;border:2px solid #d8bd83;border-radius:18px;background:linear-gradient(135deg,#fffaf0,#fff);box-shadow:0 5px 18px #6b4a1b12"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px"><h2 style="font-size:23px;margin:0;color:#174b39">'+title+'</h2><span style="display:inline-block;padding:7px 12px;border-radius:20px;background:#f3e6c9;color:#694b20;font-size:13px;font-weight:800">⏰ '+timing+'</span></div><div class="cards">'+items.map(([id,defaultName,defaultDesc,base])=>{
-   const saved=settings.editable_menu?.[id]||{},name=saved.name||defaultName,desc=saved.description??defaultDesc,price=Number(saved.price)||base,available=saved.available!==false;prices[name]=price;const image=saved.image_url||'./images/lunch.svg';
-   return '<article class="card"><img loading="lazy" id="menu-img-'+id+'" src="'+image.replace(/"/g,'&quot;')+'" alt="'+name.replace(/"/g,'&quot;')+'"><h3>'+name+'</h3><p>'+desc+'</p><div class="price" id="menu-price-'+id+'">₹'+price.toLocaleString('en-IN')+'</div>'+(available?'<button class="btn" type="button" data-menu-order="'+encodeURIComponent(name)+'">ORDER · ₹'+price.toLocaleString('en-IN')+'</button>':'<p style="color:#a52a22;font-weight:900">आज उपलब्ध नहीं है</p>')+'</article>';
+   const saved=settings.editable_menu?.[id]||{},name=saved.name||defaultName,desc=saved.description??defaultDesc,price=Number(saved.price)||base,available=saved.available!==false;prices[name]=price;const image=saved.image_url||(id==='dailyTiffin'?'./images/tiffin.svg':'./images/lunch.svg');
+   return '<article class="card"><img loading="lazy" id="menu-img-'+id+'" src="'+image.replace(/"/g,'&quot;')+'" alt="'+name.replace(/"/g,'&quot;')+'"><h3>'+name+'</h3><p>'+desc+'</p><div class="price" id="menu-price-'+id+'">₹'+price.toLocaleString('en-IN')+'</div>'+(available?'<button class="btn" type="button" data-menu-order="'+encodeURIComponent(name)+'">ORDER NOW · ₹'+price.toLocaleString('en-IN')+'</button>':'<p style="color:#a52a22;font-weight:900">आज उपलब्ध नहीं है</p>')+'</article>';
   }).join('')+'</div></section>';
  }).join('');
  host.querySelectorAll('[data-menu-order]').forEach(btn=>btn.addEventListener('click',()=>{const name=decodeURIComponent(btn.dataset.menuOrder);const orderSelect=document.getElementById('item');if(orderSelect&&!Array.from(orderSelect.options).some(o=>o.value===name||o.textContent.trim()===name)){const option=document.createElement('option');option.value=name;option.textContent=name;orderSelect.appendChild(option);}window.selectItem(name);}));
