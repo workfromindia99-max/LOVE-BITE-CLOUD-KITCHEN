@@ -105,11 +105,11 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
   try{
    const values={id:1};
    Object.entries(menuKeys).forEach(([id,col])=>{values[col]=$(id).value.trim();});
-   Object.entries(priceKeys).forEach(([k,col])=>{
+   for(const [k,col] of [["breakfast","breakfast_price"],["lunch","lunch_price"],["dinner","dinner_price"]]){
     const n=Number($(k+"Price").value);
     if(!Number.isInteger(n)||n<1||n>1000000)throw new Error(k+" की सही कीमत लिखें।");
     values[col]=n;
-   });
+   }
    const {error}=await client.from("love_bite_site_settings").upsert(values,{onConflict:"id"});
    if(error)throw error;
    status($("settingsStatus"),"आज का मेन्यू सेव हो गया! Customer Website refresh करके देखें।","ok");
