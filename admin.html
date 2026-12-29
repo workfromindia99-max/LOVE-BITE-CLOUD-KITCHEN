@@ -47,7 +47,7 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
 <div><label>₹149 Special Veg Thali + Kheer photo</label><input id="specialThaliFile" type="file" accept="image/*"><input id="specialThaliUrl" placeholder="Special Veg Thali + Kheer image URL"><img id="specialThaliPreview" class="preview" alt="Special Veg Thali preview"></div>
 <div><label>Breakfast price (₹)</label><input id="breakfastPrice" type="number" min="1"></div>
 <div><label>Lunch price (₹)</label><input id="lunchPrice" type="number" min="1"></div>
-<div><label>Dinner price (₹)</label><input id="dinnerPrice" type="number" min="1"></div><div style="grid-column:1/-1;margin:12px 0 18px;padding:16px;border:2px solid #d9bd83;border-radius:14px;background:linear-gradient(135deg,#fffaf0,#edf4eb)"><h3 style="margin:0 0 10px;color:#14533f">🕒 Food Service Timings · भोजन का समय</h3><div class="settings-grid"><div><strong>🌅 Breakfast · नाश्ता</strong><p style="font-size:18px;font-weight:900;color:#14533f;margin:4px 0">7:00 AM – 10:30 AM</p></div><div><strong>☀️ Lunch · दोपहर का भोजन</strong><p style="font-size:18px;font-weight:900;color:#14533f;margin:4px 0">12:00 PM – 3:00 PM</p></div><div><strong>🌙 Dinner · रात का भोजन</strong><p style="font-size:18px;font-weight:900;color:#14533f;margin:4px 0">7:00 PM – 10:30 PM</p></div></div><p class="hint" style="margin:8px 0 0">तीनों सेवाओं का समय Customer Website पर भी दिखेगा।</p></div>
+<div><label>Dinner price (₹)</label><input id="dinnerPrice" type="number" min="1"></div><div style="grid-column:1/-1;margin:12px 0 18px;padding:16px;border:2px solid #d9bd83;border-radius:14px;background:linear-gradient(135deg,#fffaf0,#edf4eb)"><h3 style="margin:0 0 10px;color:#14533f">🕒 Food Service Timings · Admin से समय बदलें</h3><p class="hint">यहाँ समय बदलकर नीचे Save website changes दबाएँ। वही समय Customer Website पर दिखेगा।</p><div class="settings-grid"><div><label for="breakfastTime">🌅 Breakfast timing</label><input id="breakfastTime" type="text" value="7:00 AM – 10:30 AM" placeholder="7:00 AM – 10:30 AM"></div><div><label for="lunchTime">☀️ Lunch timing</label><input id="lunchTime" type="text" value="12:00 PM – 3:00 PM" placeholder="12:00 PM – 3:00 PM"></div><div><label for="dinnerTime">🌙 Dinner timing</label><input id="dinnerTime" type="text" value="7:00 PM – 10:30 PM" placeholder="7:00 PM – 10:30 PM"></div></div></div>
 <div><label>Complete Veg Thali price (₹)</label><input id="thaliPrice" type="number" min="1" value="99"></div>
 <div><label>⭐ Special Veg Thali + Kheer price (₹)</label><input id="specialThaliPrice" type="number" min="1" value="149"></div>
 </div>
@@ -76,30 +76,43 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
  const menuKeys={menuBreakfastText:"menu_breakfast",menuLunchText:"menu_lunch",menuDinnerText:"menu_dinner",menuThaliText:"menu_thali",menuSpecialThaliText:"menu_special_thali"};
  const editableMenuItems=[["dailyTiffin","Daily Tiffin Pack","आज का ताज़ा, घर जैसा शुद्ध शाकाहारी टिफिन।",99],["gharStandardThali","Ghar Jaisa Standard Thali","4 Fresh Chapati, Seasonal Sabzi, Dal Tadka, Steamed Rice, Salad, Achar",129],["rajwadaKheerLassiThali","Rajwada Special Kheer-Lassi Thali","4 Fresh Chapati, Paneer / Special Sabzi, Dal Makhani / Dal Fry, Jeera Rice, Sweet Kheer, Chilled Lassi, Salad, Achar",199],["miniMealBox","Mini Meal Box","3 Chapati, Sabzi OR Dal-Chawal, Salad, Achar",99],["pack7","7-Day Pure Veg Tiffin Pack","Lunch ya Dinner plan · Salad + Achar included",849],["pack15","15-Day Pure Veg Tiffin Pack","Daily home-style meal",1749],["pack30","30-Day Monthly Tiffin Pass","Best value for Bhabat / Zirakpur PGs & families",3299],["chapati1","Tawa Chapati / Phulka — Single","Fresh tawa chapati",12],["chapati2","Tawa Chapati / Phulka — Pack of 2","Fresh tawa chapati",24],["chapati4","Tawa Chapati / Phulka — Pack of 4","Fresh tawa chapati",45],["ghee1","Desi Ghee Chapati — Single","Fresh chapati brushed with desi ghee",18],["ghee2","Desi Ghee Chapati — Pack of 2","2 fresh chapatis brushed with desi ghee",35],["dalchawal","Dal-Chawal Bowl","Homestyle dal + steamed rice + achar",109],["jeera","Jeera Rice & Dal Combo","Aromatic rice with tadka dal",129],["sabzi250","Ghar Ki Sabzi — 250ml","Daily special · 250ml container",89],["sabzi500","Ghar Ki Sabzi — 500ml","Daily special · 500ml container",159],["lassi","Punjabi Sweet Lassi","Thick, chilled glass / bottle",69],["chaachh","Masala Chaachh","Light digestive option",49],["kheer","Ghar Ki Kheer","Creamy rice pudding",79],["salad","Fresh Green Salad","Onion, cucumber, tomato, lemon",39],["achar","Homemade Achar","Small portion",25],["extraRoti","Extra Roti Portion","Quick add-on",20],["extraRice","Extra Rice Portion","Quick add-on",59]];
  let editableMenu={};
+ const editableMenuCategories=[
+  ["👑 Daily Tiffin & Thalis · BEST SELLERS",["gharStandardThali","rajwadaKheerLassiThali","miniMealBox"]],
+  ["📦 Subscriptions · PURE VEG TIFFIN PLANS",["dailyTiffin","pack7","pack15","pack30"]],
+  ["🍛 Mains — Roti, Dal & Rice · HOMESTYLE FAVOURITES",["chapati1","chapati2","chapati4","ghee1","ghee2","dalchawal","jeera","sabzi250","sabzi500"]],
+  ["🥤 Drinks & Dessert · SWEET & REFRESHING",["lassi","chaachh","kheer"]],
+  ["🥗 Sides & Add-ons · COMPLETE YOUR MEAL",["salad","achar","extraRoti","extraRice"]]
+ ];
  function renderEditableMenu(){
   const host=$("editableMenuAdmin");if(!host)return;host.replaceChildren();
-  editableMenuItems.forEach(([id,defaultName,defaultDescription,defaultPrice])=>{
-   const saved=editableMenu[id]||{},wrap=document.createElement("div");wrap.className="menu-edit-card";
-   const title=document.createElement("strong");title.textContent=defaultName;title.style.display="block";title.style.marginBottom="8px";
-   const nl=document.createElement("label");nl.textContent="Item name · आज बदलें";
-   const name=document.createElement("input");name.type="text";name.maxLength=100;name.id="menuName_"+id;name.value=saved.name??defaultName;
-   const dl=document.createElement("label");dl.textContent="Menu details / description";
-   const description=document.createElement("textarea");description.rows=2;description.maxLength=240;description.id="menuDescription_"+id;description.value=saved.description??defaultDescription;
-   const pl=document.createElement("label");pl.textContent="Today's price (₹)";
-   const price=document.createElement("input");price.type="number";price.min="1";price.max="1000000";price.id="menuPrice_"+id;price.value=saved.price??defaultPrice;
-   const al=document.createElement("label");al.style.cssText="display:flex;align-items:center;gap:8px;margin:10px 0";
-   const available=document.createElement("input");available.type="checkbox";available.id="menuAvailable_"+id;available.checked=saved.available!==false;al.append(available,document.createTextNode("आज उपलब्ध है"));
-   const fl=document.createElement("label");fl.className="menu-photo-label";fl.textContent=id==="dailyTiffin"?"📷 Daily Tiffin Pack · मोबाइल से फोटो चुनें":"📷 मोबाइल से फोटो चुनें";
-   const file=document.createElement("input");file.type="file";file.accept="image/*";file.setAttribute("aria-label","Choose food photo for "+defaultName);file.id="menuFile_"+id;fl.htmlFor=file.id;
-   const photoHint=document.createElement("p");photoHint.className="hint";photoHint.textContent="फोटो चुनने के बाद नीचे Preview दिखेगा। फिर सबसे नीचे “Save website changes” दबाएं। फोटो वेबसाइट पर भी सेव होगी।";
-   const preview=document.createElement("img");preview.className="preview";preview.alt=defaultName+" preview";preview.style.display="block";preview.src=saved.image_url||(id==="dailyTiffin"?"./images/tiffin.svg":"./images/lunch.svg");
-   const photoStatus=document.createElement("p");photoStatus.className="hint";photoStatus.textContent=saved.image_url?"✅ पहले से सेव फोटो":"अभी डिफ़ॉल्ट फोटो लगी है";
-   file.addEventListener("change",()=>{if(file.files[0]){preview.src=URL.createObjectURL(file.files[0]);photoStatus.textContent="✅ नई फोटो चुनी गई है — बदलाव सेव करना न भूलें।";}});
-   wrap.append(title,nl,name,dl,description,pl,price,al,fl,file,photoHint,preview,photoStatus);host.append(wrap);
+  editableMenuCategories.forEach(([category,ids])=>{
+   const heading=document.createElement("h3");heading.textContent=category;heading.style.cssText="grid-column:1/-1;margin:20px 0 2px;padding:12px 14px;border-radius:11px;background:linear-gradient(135deg,#173f3b,#20584a);color:#ffe3a0;font-size:17px";
+   host.append(heading);
+   ids.forEach(id=>{
+    const entry=editableMenuItems.find(item=>item[0]===id);if(!entry)return;
+    const [,defaultName,defaultDescription,defaultPrice]=entry;
+    const saved=editableMenu[id]||{},wrap=document.createElement("div");wrap.className="menu-edit-card";
+    const title=document.createElement("strong");title.textContent=defaultName;title.style.display="block";title.style.marginBottom="8px";
+    const nl=document.createElement("label");nl.textContent="Item name · आज बदलें";
+    const name=document.createElement("input");name.type="text";name.maxLength=100;name.id="menuName_"+id;name.value=saved.name??defaultName;
+    const dl=document.createElement("label");dl.textContent="Menu details / description";
+    const description=document.createElement("textarea");description.rows=2;description.maxLength=240;description.id="menuDescription_"+id;description.value=saved.description??defaultDescription;
+    const pl=document.createElement("label");pl.textContent="Today's price (₹)";
+    const price=document.createElement("input");price.type="number";price.min="1";price.max="1000000";price.id="menuPrice_"+id;price.value=saved.price??defaultPrice;
+    const al=document.createElement("label");al.style.cssText="display:flex;align-items:center;gap:8px;margin:10px 0";
+    const available=document.createElement("input");available.type="checkbox";available.id="menuAvailable_"+id;available.checked=saved.available!==false;al.append(available,document.createTextNode("आज उपलब्ध है"));
+    const fl=document.createElement("label");fl.className="menu-photo-label";fl.textContent="📷 मोबाइल से फोटो चुनें";
+    const file=document.createElement("input");file.type="file";file.accept="image/*";file.setAttribute("aria-label","Choose food photo for "+defaultName);file.id="menuFile_"+id;fl.htmlFor=file.id;
+    const photoHint=document.createElement("p");photoHint.className="hint";photoHint.textContent="फोटो चुनकर Preview देखें, फिर Save website changes दबाएं।";
+    const preview=document.createElement("img");preview.className="preview";preview.alt=defaultName+" preview";preview.style.display="block";preview.src=saved.image_url||(id==="dailyTiffin"?"./images/tiffin.svg":"./images/lunch.svg");
+    const photoStatus=document.createElement("p");photoStatus.className="hint";photoStatus.textContent=saved.image_url?"✅ पहले से सेव फोटो":"अभी डिफ़ॉल्ट फोटो लगी है";
+    file.addEventListener("change",()=>{if(file.files[0]){preview.src=URL.createObjectURL(file.files[0]);photoStatus.textContent="✅ नई फोटो चुनी गई है — बदलाव सेव करना न भूलें।";}});
+    wrap.append(title,nl,name,dl,description,pl,price,al,fl,file,photoHint,preview,photoStatus);host.append(wrap);
+   });
   });
  }
  const priceKeys={breakfast:"breakfast_price",lunch:"lunch_price",dinner:"dinner_price",thali:"thali_price",specialThali:"special_thali_price"};
- async function loadSettings(){status($("settingsStatus"),"Loading saved settings…");const {data,error}=await client.from("love_bite_site_settings").select("*").eq("id",1).maybeSingle();if(error){status($("settingsStatus"),"Settings table not ready. Run the SQL setup instructions first: "+error.message,"error");return;}const d=data||{};editableMenu=d.editable_menu||{};renderEditableMenu();$("siteEmail").value=d.site_email||"workfromindia99@gmail.com";Object.entries(keys).forEach(([k,v])=>{$(v[1]).value=d[v[0]]||"";});const dailyDefaults={menu_breakfast:"2 आलू परांठे / मिक्स परांठा, दही, अचार",menu_lunch:"बंद गोभी मटर, स्पेशल दाल, 4 चपाती, चावल, सलाद, अचार",menu_dinner:"आलू गोभी, राजमा चावल, 4 चपाती, सलाद, अचार"};Object.entries(menuKeys).forEach(([id,col])=>{$(id).value=d[col]??dailyDefaults[col]??"";});Object.entries(priceKeys).forEach(([k,v])=>{$(k+"Price").value=d[v]??({breakfast:69,lunch:79,dinner:80,thali:99,specialThali:149,daily:99,weekly:899,monthly:2999}[k]);});$("logoPreview").src=d.logo_url||"";$("thaliPreview").src=d.thali_image_url||"";$("specialThaliPreview").src=d.special_thali_image_url||"";status($("settingsStatus"),"Settings loaded.","ok");}
+ async function loadSettings(){status($("settingsStatus"),"Loading saved settings…");const {data,error}=await client.from("love_bite_site_settings").select("*").eq("id",1).maybeSingle();if(error){status($("settingsStatus"),"Settings table not ready. Run the SQL setup instructions first: "+error.message,"error");return;}const d=data||{};editableMenu=d.editable_menu||{};renderEditableMenu();const serviceTimes=editableMenu._service_timings||{};$("breakfastTime").value=serviceTimes.breakfast||"7:00 AM – 10:30 AM";$("lunchTime").value=serviceTimes.lunch||"12:00 PM – 3:00 PM";$("dinnerTime").value=serviceTimes.dinner||"7:00 PM – 10:30 PM";$("siteEmail").value=d.site_email||"workfromindia99@gmail.com";Object.entries(keys).forEach(([k,v])=>{$(v[1]).value=d[v[0]]||"";});const dailyDefaults={menu_breakfast:"2 आलू परांठे / मिक्स परांठा, दही, अचार",menu_lunch:"बंद गोभी मटर, स्पेशल दाल, 4 चपाती, चावल, सलाद, अचार",menu_dinner:"आलू गोभी, राजमा चावल, 4 चपाती, सलाद, अचार"};Object.entries(menuKeys).forEach(([id,col])=>{$(id).value=d[col]??dailyDefaults[col]??"";});Object.entries(priceKeys).forEach(([k,v])=>{$(k+"Price").value=d[v]??({breakfast:69,lunch:79,dinner:80,thali:99,specialThali:149,daily:99,weekly:899,monthly:2999}[k]);});$("logoPreview").src=d.logo_url||"";$("thaliPreview").src=d.thali_image_url||"";$("specialThaliPreview").src=d.special_thali_image_url||"";status($("settingsStatus"),"Settings loaded.","ok");}
  async function saveTodayMenu(){
   const btn=$("saveTodayMenu");btn.disabled=true;status($("settingsStatus"),"आज का Breakfast, Lunch और Dinner मेन्यू सेव हो रहा है…");
   try{
@@ -118,7 +131,7 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
  }
  async function saveSettings(){const btn=$("saveSettings");btn.disabled=true;status($("settingsStatus"),"Uploading images and saving…");try{const values={id:1};const siteEmail=$("siteEmail").value.trim();if(siteEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(siteEmail))throw new Error("Enter a valid website email address.");values.site_email=siteEmail;Object.entries(menuKeys).forEach(([id,col])=>{values[col]=$(id).value.trim();});for(const [k,v] of Object.entries(keys)){let url=$(v[1]).value.trim();const file=$(v[2]).files[0];if(file){if(!file.type.startsWith("image/"))throw new Error("Please select image files only.");const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase();const path="site/"+k+"-"+Date.now()+"."+ext;const up=await client.storage.from("website-photos").upload(path,file,{upsert:true,contentType:file.type});if(up.error)throw up.error;url=client.storage.from("website-photos").getPublicUrl(path).data.publicUrl;$(v[1]).value=url;}if(url)values[v[0]]=url;}
  Object.entries(priceKeys).forEach(([k,v])=>{const n=Number($(k+"Price").value);if(!Number.isInteger(n)||n<1||n>1000000)throw new Error("Enter a valid price for "+k+".");values[v]=n;});
- const nextMenu={...editableMenu};
+ const nextMenu={...editableMenu};nextMenu._service_timings={breakfast:$("breakfastTime").value.trim(),lunch:$("lunchTime").value.trim(),dinner:$("dinnerTime").value.trim()};for(const [label,value] of Object.entries(nextMenu._service_timings)){if(!value)throw new Error("Please enter the "+label+" service timing.");if(value.length>60)throw new Error("Service timing is too long for "+label+".");}
  for(const [id,defaultName,defaultDescription,defaultPrice] of editableMenuItems){
   const name=$("menuName_"+id).value.trim(),description=$("menuDescription_"+id).value.trim(),n=Number($("menuPrice_"+id).value);
   if(!name)throw new Error("Enter an item name for "+defaultName+".");
