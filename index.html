@@ -554,6 +554,26 @@ header .brand-copy small[style]{
 @media(max-width:700px){.hero .delivery-royal{width:min(82%,270px);padding:7px 12px;font-size:13px;margin:11px auto 5px}.hero .delivery-royal strong{font-size:18px}}
 
 .daily-menu-text{padding:10px 12px;margin:10px 0!important;border:1px dashed #c9a45d;border-radius:10px;background:#fff8e9;color:#285344;font-weight:700;line-height:1.55;white-space:pre-wrap;min-height:42px}
+
+/* Full Menu & Add-ons — elegant, mobile-first royal presentation */
+#new-menu{padding-top:clamp(34px,5vw,58px);padding-bottom:clamp(42px,6vw,70px)}
+#new-menu>h2{font-size:clamp(30px,5vw,42px);letter-spacing:.2px;color:#173f35}
+#new-menu>.sub{max-width:850px}
+#new-menu #editableMenuContent{max-width:1180px;margin:24px auto 0}
+#new-menu .menu-category-box{padding:clamp(14px,2.5vw,24px)!important;margin:26px 0!important;border:2px solid #c9a45b!important;border-radius:24px!important;background:linear-gradient(145deg,#fffaf0,#f4ead5 52%,#eaf1e8)!important;box-shadow:0 12px 30px rgba(35,55,42,.12)!important}
+#new-menu .menu-category-box>div:first-child{padding:4px 4px 12px;border-bottom:1px solid #dfc998}
+#new-menu .menu-category-box>div:first-child h2{font-family:Georgia,serif;font-size:clamp(21px,3.5vw,29px)!important;line-height:1.25;color:#174b39!important;text-align:left}
+#new-menu .menu-category-box>div:first-child span{background:linear-gradient(135deg,#f5e6bd,#e7d09a)!important;border:1px solid #d2b36e;color:#60451e!important}
+#new-menu .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px;margin-top:18px}
+#new-menu .card{min-width:0;display:flex;flex-direction:column;align-items:center;padding:17px 15px 19px;border:1px solid #c9a45b;background:linear-gradient(155deg,#17483d,#10382f 72%,#183f42);border-radius:20px;box-shadow:0 10px 24px rgba(13,49,39,.18)}
+#new-menu .card img{height:172px;max-width:100%;object-fit:cover;border-radius:14px;border:1px solid #d8bd83;background:#fff7e8}
+#new-menu .card h3{font-size:clamp(19px,2.5vw,22px);min-height:2.4em;color:#ffe3a0;text-align:center}
+#new-menu .card p{flex:1;color:#fff8e9;font-size:14px;line-height:1.55;text-align:center}
+#new-menu .card .price{margin:8px auto 12px}
+#new-menu .card .btn{width:min(100%,220px);margin:4px auto 0;padding:12px 16px;background:linear-gradient(135deg,#f2d58b,#c4933d);color:#173b2f;border:1px solid #ffebbb;font-weight:950}
+@media(max-width:600px){#new-menu .menu-category-box{margin:18px 0!important;border-radius:18px!important}#new-menu .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}#new-menu .card{padding:12px 9px;border-radius:15px}#new-menu .card img{height:112px}#new-menu .card h3{font-size:16px;min-height:0}#new-menu .card p{font-size:12px}#new-menu .card .price{font-size:23px;min-width:86px;padding:6px 12px}#new-menu .card .btn{font-size:12px;padding:10px 7px}}
+@media(max-width:360px){#new-menu .cards{grid-template-columns:1fr}#new-menu .card img{height:160px}}
+
 </style>
 <style>
 #pwaInstallButton{display:none;position:fixed;z-index:9998;left:50%;bottom:18px;transform:translateX(-50%);border:2px solid #f1d58d;border-radius:999px;padding:14px 22px;background:linear-gradient(135deg,#174b3c,#0d392e);color:#fff;font-size:15px;font-weight:900;box-shadow:0 8px 24px #0004;cursor:pointer;white-space:nowrap}#pwaInstallButton.show{display:block}
@@ -633,7 +653,7 @@ header .brand-copy small[style]{
 <div class="card"><img id="weeklyTiffinImage" src="./images/tiffin.svg" alt="Weekly Tiffin"><h3>Weekly Tiffin</h3><p>साप्ताहिक प्लान · पहले से बुकिंग करें</p><div class="price" id="priceWeekly">₹899</div><button class="btn" onclick="selectItem('Weekly Tiffin')">ORDER WEEKLY</button></div>
 <div class="card"><img id="monthlyTiffinImage" src="./images/tiffin.svg" alt="Monthly Tiffin"><h3>Monthly Tiffin</h3><p>26 दिन का प्लान · पहले से बुकिंग करें</p><p>26 Days Plan</p><div class="price" id="priceMonthly">₹2,999</div><button class="btn" onclick="selectItem('Monthly Tiffin')">ORDER MONTHLY</button></div></div></section>
 
-<section id="new-menu" class="light"><h2>🍽️ आज का ताज़ा मेन्यू · Today's Fresh Menu</h2><p class="sub" id="menuDate">आज का मेन्यू</p><p class="sub">मेन्यू, फोटो और कीमतें Admin Panel से रोज़ अपडेट की जाती हैं। अपनी पसंद का आइटम चुनकर ORDER करें।</p><div id="editableMenuContent"></div></section>
+<section id="new-menu" class="light"><h2>👑 Full Menu &amp; Add-ons</h2><p class="sub">PUNJAB DA RAJWADA · ASLI PUNJABI SWAD · PURE VEGETARIAN</p><p class="sub" id="menuDate">आज का मेन्यू</p><p class="sub">हर पसंद के लिए ताज़ा, घर जैसा स्वाद। अपना पसंदीदा आइटम चुनें और ORDER NOW करें। फोटो और कीमतें Admin Panel से अपडेट की जा सकती हैं।</p><div id="editableMenuContent"></div></section>
 
 <section id="order" class="light"><h2>🛒 Place Your Order</h2><p>Fill in your details. Your order will be saved and WhatsApp will open.</p><div class="order-area"><form id="orderForm">
 <label for="customerName">Your Name *</label><input id="customerName" required autocomplete="name" placeholder="Enter your name">
@@ -672,7 +692,40 @@ const SUPABASE_URL='https://fjkwcruwogyhtesnteah.supabase.co';
 const SUPABASE_KEY='sb_publishable_ByKiZwCPfWh8SbK354fiQg_6hklf9be';
 const defaults={menu_breakfast:'आज का नाश्ता जल्द अपडेट होगा।',menu_lunch:'आज का लंच जल्द अपडेट होगा।',menu_dinner:'आज का डिनर जल्द अपडेट होगा।',menu_tiffin:'आज का टिफिन जल्द अपडेट होगा।',menu_thali:'आज की ₹99 कम्प्लीट वेज थाली जल्द अपडेट होगी।',menu_special_thali:'स्पेशल वेज थाली के साथ स्वादिष्ट खीर',logo_url:'https://fjkwcruwogyhtesnteah.supabase.co/storage/v1/object/public/website-photos/logo/1798179022103-1002128198.png',breakfast_image_url:'./images/breakfast.svg',lunch_image_url:'./images/lunch.svg',dinner_image_url:'./images/dinner.svg',thali_image_url:'./images/love-bite-thali.svg',special_thali_image_url:'./images/love-bite-thali.svg',tiffin_image_url:'./images/tiffin.svg',breakfast_price:99,lunch_price:99,dinner_price:99,thali_price:99,special_thali_price:149,daily_price:99,weekly_price:899,monthly_price:2999,site_email:'workfromindia99@gmail.com'};
 let settings={...defaults};
-const editableMenuGroups=["🌅 Breakfast & Morning Snacks · 7:00 AM–10:30 AM",[["alooPyazParatha","Aloo Pyaz Paratha Box","Stuffed paratha served with curd & pickle",99],["paneerBhurjiParatha","Paneer Bhurji Paratha Box","Stuffed paratha served with curd & pickle",139],["gobhiParatha","Gobhi Paratha Box","Stuffed paratha served with curd & pickle",109],["mixVegParatha","Mix Veg Paratha Box","Stuffed paratha served with curd & pickle",119],["poha","Poha Breakfast Pack","Fresh morning poha",69],["upma","Upma Breakfast Pack","Fresh homestyle upma",79],["breadPakora","Bread Pakora Pack","Crispy veg bread pakora",69],["vegSandwich","Veg Sandwich","Fresh vegetable sandwich",89],["chai2","Kulhad Chai / Masala Tea Flask (2 cups)","Tea flask for two",69],["choleBhature","Weekend Chole Bhature","Sunday special · chole with bhature",149],["pooriSabzi","Poori Sabzi","Sunday morning special",99]]],"🍱 Lunch & Express Meals · 12:00 PM–3:00 PM",[["rajmaChawal","Rajma Chawal Bowl","Rajma with steamed rice · bowl or tray",139],["kadhiChawal","Kadhi Pakora Chawal Bowl","Punjabi kadhi pakora with rice · bowl or tray",139],["dalMakhaniRice","Dal Makhani Jeera Rice Bowl","Creamy dal makhani with jeera rice",169],["paneerTikkaRice","Paneer Tikka Rice Bowl","Paneer tikka with rice",189],["matarPaneerRice","Matar Paneer Rice Bowl","Matar paneer with steamed rice",169]]],"🏠 Daily Tiffin & Meal Plans · Pre-booking",[["pack7","7-Day Pure Veg Tiffin Pack","Lunch ya Dinner plan · Salad + Achar included",849],["pack15","15-Day Pure Veg Tiffin Pack","Daily home-style meal",1749],["pack30","30-Day Monthly Tiffin Pass","Best value for Bhabat/Zirakpur PGs & families",3299]]],"☕ Evening Snacks & Tea · 4:00 PM–7:00 PM",[["masalaFries","Masala Fries","Crispy masala fries",89],]],"🍮 Drinks & Desserts · 11:00 AM–10:00 PM",[["lassi","Punjabi Sweet Lassi","Thick, chilled glass/bottle",69],["chaachh","Masala Chaachh","Light digestive option",49],["kheer","Ghar Ki Kheer","Creamy rice pudding",79],["gulabJamun","Gulab Jamun (2 pcs)","Two pieces",59],["moongDalHalwa","Moong Dal Halwa","Homestyle moong dal halwa",69],["sujiHalwa","Suji Halwa Cup","Homestyle suji halwa",59],["coldCoffee","Cold Coffee","Chilled creamy cold coffee",99]]],"🍚 Roti, Dal, Rice & Daily Sabzi · 11:30 AM–10:00 PM",[["chapati1","Tawa Chapati / Phulka — Single","Fresh tawa chapati",12],["chapati2","Tawa Chapati / Phulka — Pack of 2","Fresh tawa chapati",24],["chapati4","Tawa Chapati / Phulka — Pack of 4","Fresh tawa chapati",45],["ghee1","Desi Ghee Chapati — Single","Desi ghee chapati",18],["ghee2","Desi Ghee Chapati — Pack of 2","Desi ghee chapati",35],["dalchawal","Dal-Chawal Bowl","Homestyle dal + steamed rice + achar",109],["jeera","Jeera Rice & Dal Combo","Aromatic rice with tadka dal",129],["sabzi250","Ghar Ki Sabzi — 250ml","Daily special · 250ml container",89],["sabzi500","Ghar Ki Sabzi — 500ml","Daily special · 500ml container",159]]],"🥗 Sides & Add-ons · With Meals",[["salad","Fresh Green Salad","Onion, cucumber, tomato, lemon",39],["achar","Homemade Achar","Small portion",25],["extraRoti","Extra Roti Portion","Quick add-on",20],["extraRice","Extra Rice Portion","Quick add-on",59]]],"🍽️ Meal Upgrades · With Meals",[["gheeButter2","Ghee / Butter Roti Add-on (2 pcs)","2 Tawa Roti or Lachha Paratha · Thali & lunch-box upgrade",59],["extraDal150","Extra Dal Bowl (150ml)","Extra homestyle dal in 150ml container",49],["extraSabzi150","Extra Sabzi Bowl (150ml)","Extra daily sabzi in 150ml container",59],["raita120","Curd / Boondi Raita Cup (120ml)","Chilled curd or boondi raita",39],["papadMint","Papad & Mint Chutney Pack","2 papad pieces with mint dip",25]]],"🎉 Office, Family & Group Orders · Advance Booking",[["executiveTray","Executive Special Tray","One-day special meal upgrade for tiffin subscribers",199],["officeBox5","5 Office Lunch Boxes","Five pure-veg lunch boxes · bulk order on WhatsApp",699],["officeBox10","10 Office Lunch Boxes","Ten pure-veg lunch boxes · bulk order on WhatsApp",1299]]]]
+const editableMenuGroups=[
+"👑 Daily Tiffin & Thalis · BEST SELLERS",[
+["gharStandardThali","Ghar Jaisa Standard Thali","4 Fresh Chapati, Seasonal Sabzi, Dal Tadka, Steamed Rice, Salad, Achar",129],
+["rajwadaKheerLassiThali","Rajwada Special Kheer-Lassi Thali","4 Fresh Chapati, Paneer / Special Sabzi, Dal Makhani / Dal Fry, Jeera Rice, Sweet Kheer, Chilled Lassi, Salad, Achar",199],
+["miniMealBox","Mini Meal Box","3 Chapati, Sabzi OR Dal-Chawal, Salad, Achar",99]
+],
+"📦 Subscriptions · PURE VEG TIFFIN PLANS",[
+["pack7","7-Day Pure Veg Tiffin Pack","Lunch ya Dinner plan · Salad + Achar included",849],
+["pack15","15-Day Pure Veg Tiffin Pack","Daily home-style meal",1749],
+["pack30","30-Day Monthly Tiffin Pass","Best value for Bhabat / Zirakpur PGs & families",3299]
+],
+"🍛 Mains — Roti, Dal & Rice · HOMESTYLE FAVOURITES",[
+["chapati1","Tawa Chapati / Phulka — Single","Fresh tawa chapati",12],
+["chapati2","Tawa Chapati / Phulka — Pack of 2","Fresh tawa chapati",24],
+["chapati4","Tawa Chapati / Phulka — Pack of 4","Fresh tawa chapati",45],
+["ghee1","Desi Ghee Chapati — Single","Fresh chapati brushed with desi ghee",18],
+["ghee2","Desi Ghee Chapati — Pack of 2","2 fresh chapatis brushed with desi ghee",35],
+["dalchawal","Dal-Chawal Bowl","Homestyle dal + steamed rice + achar",109],
+["jeera","Jeera Rice & Dal Combo","Aromatic rice with tadka dal",129],
+["sabzi250","Ghar Ki Sabzi — 250ml","Daily special · 250ml container",89],
+["sabzi500","Ghar Ki Sabzi — 500ml","Daily special · 500ml container",159]
+],
+"🥤 Drinks & Dessert · SWEET & REFRESHING",[
+["lassi","Punjabi Sweet Lassi","Thick, chilled glass / bottle",69],
+["chaachh","Masala Chaachh","Light digestive option",49],
+["kheer","Ghar Ki Kheer","Creamy rice pudding",79]
+],
+"🥗 Sides & Add-ons · COMPLETE YOUR MEAL",[
+["salad","Fresh Green Salad","Onion, cucumber, tomato, lemon",39],
+["achar","Homemade Achar","Small portion",25],
+["extraRoti","Extra Roti Portion","Quick add-on",20],
+["extraRice","Extra Rice Portion","Quick add-on",59]
+]
+];
 function renderEditableMenu(){
  const host=document.getElementById('editableMenuContent');if(!host)return;
  const groups=[];
