@@ -4,14 +4,16 @@
   "private": true,
   "description": "Android APK wrapper for Punjab Da Rajwada Cloud Kitchen",
   "scripts": {
-    "build:web": "rm -rf www && mkdir -p www && cp index.html www/site.html && cp app-login.html www/index.html && cp manifest.json sw.js www/ && cp -R images www/images",
+    "build:web": "rm -rf www && mkdir -p www && cp index.html www/site.html && cp app-login.html www/index.html && cp manifest.json sw.js www/ && cp -R images www/images && npx esbuild supabase-bundle.js --bundle --format=iife --global-name=supabaseBundle --outfile=www/supabase.js",
     "android:sync": "npm run build:web && cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.1",
-    "@capacitor/core": "^6.2.1"
+    "@capacitor/core": "^6.2.1",
+    "@supabase/supabase-js": "^2.57.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "^6.2.1"
+    "@capacitor/cli": "^6.2.1",
+    "esbuild": "^0.25.0"
   }
 }
