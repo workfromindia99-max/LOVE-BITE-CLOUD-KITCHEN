@@ -145,3 +145,8 @@ on storage.objects for update to authenticated
 using (bucket_id='website-photos' and lower(coalesce(auth.jwt() ->> 'email','')) = 'workfromindia99@gmail.com')
 with check (bucket_id='website-photos' and lower(coalesce(auth.jwt() ->> 'email','')) = 'workfromindia99@gmail.com');
 notify pgrst, 'reload schema';
+
+
+-- Editable new menu catalogue: per-item daily prices and public photo URLs.
+alter table public.love_bite_site_settings add column if not exists editable_menu jsonb not null default '{}'::jsonb;
+notify pgrst, 'reload schema';
