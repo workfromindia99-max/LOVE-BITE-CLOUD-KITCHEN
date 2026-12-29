@@ -1,4 +1,4 @@
-const CACHE_NAME = 'punjab-da-rajwada-pwa-v7';
+const CACHE_NAME = 'punjab-da-rajwada-pwa-v8';
 const APP_SHELL = ['./', './index.html'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
