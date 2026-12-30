@@ -667,7 +667,7 @@ header .brand-cloud{font-size:clamp(22px,2.8vw,30px)!important;letter-spacing:2p
 <div class="card"><img id="lunchImage" src="./images/lunch.svg" alt="Lunch"><h3>Lunch · दोपहर का भोजन</h3><p>घर जैसा ताज़ा लंच · 12:00 PM–3:00 PM</p><p id="menuLunch" class="daily-menu-text">आज का लंच Admin Panel से अपडेट होगा।</p><div class="price" id="priceLunch">₹79</div><button id="orderLunchBtn" class="btn" type="button">ORDER NOW</button></div>
 <div class="card"><img id="dinnerImage" src="./images/dinner.svg" alt="Dinner"><h3>Dinner · रात का भोजन</h3><p>ताज़ा डिनर · 7:00 PM–10:30 PM</p><p id="menuDinner" class="daily-menu-text">आज का डिनर Admin Panel से अपडेट होगा।</p><div class="price" id="priceDinner">₹80</div><button id="orderDinnerBtn" class="btn" type="button">ORDER NOW</button></div></div></section>
 
-<section id="meal-bowl-combos" class="light"><h2>🥣 Meal Bowl &amp; Combos</h2><p class="sub">रिहायशी इलाकों के लिए Family Packs · À la carte · Party Packs</p><p class="sub">अपनी पसंद के अनुसार आइटम, कीमत और फोटो Admin Panel से अपडेट करें।</p><div id="mealBowlComboContent" class="cards"></div></section>
+<section id="meal-bowl-combos" class="light"><h2>🥣 Meal Bowl &amp; Combos</h2><p class="sub">रिहायशी इलाकों के लिए Family Pack (3–4 लोग) · À la carte · Party Pack (8–10 लोग)</p><p class="sub">अपनी पसंद के अनुसार आइटम, कीमत और फोटो Admin Panel से अपडेट करें।</p><div id="mealBowlComboContent" class="cards"></div></section>
 
 <section id="new-menu" class="light"><h2>👑 Full Menu &amp; Add-ons</h2><p class="sub">HERITAGE ELITE THALI · ASLI INDIAN SWAD · PURE VEGETARIAN</p><p class="sub" id="menuDate">आज का मेन्यू</p><p class="sub">हर पसंद के लिए ताज़ा, घर जैसा स्वाद। अपना पसंदीदा आइटम चुनें और ORDER NOW करें।</p><div id="editableMenuContent"></div></section>
 
@@ -758,8 +758,8 @@ function renderEditableMenu(){
 const mealBowlComboItems=[
  ["mealBowl","Veg Meal Bowl","Fresh wholesome vegetarian meal bowl",129],
  ["vegCombo","Veg Meal Combo","A complete vegetarian combo meal",179],
- ["familyPack","Family À la carte Pack","Family portions · choose dishes as required",499],
- ["partyPack","Party Pack","Vegetarian party servings · quantity can be customized",999]
+ ["familyPack","Family Pack (3–4 People)","Serves 3–4 people · 2 veg dishes (approx. 400ml each), dal (400ml), rice (750g), 8 chapatis, salad & pickle",499],
+ ["partyPack","Party Pack (8–10 People)","Serves 8–10 people · 3 veg dishes (approx. 700ml each), dal (1kg), rice (1.5kg), 16 chapatis, salad & pickle",999]
 ];
 function renderMealBowlComboSection(){
  const host=document.getElementById('mealBowlComboContent');if(!host)return;
