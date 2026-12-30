@@ -99,7 +99,7 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
    ids.forEach(id=>{
     const entry=editableMenuItems.find(item=>item[0]===id);if(!entry)return;
     const [,defaultName,defaultDescription,defaultPrice]=entry;
-    const saved=editableMenu[id]||{},wrap=document.createElement("div");wrap.className="menu-edit-card";
+    const saved=editableMenu[id]||{},wrap=document.createElement("div");wrap.className="menu-edit-card";if(id==="familyPack"||id==="partyPack"){wrap.style.cssText="border:3px solid #d6ad58;border-radius:16px;padding:16px;background:linear-gradient(145deg,#fff4d7,#fffaf0 55%,#e4efe5);box-shadow:0 10px 24px #76531b20";}
     const title=document.createElement("strong");title.textContent=defaultName;title.style.display="block";title.style.marginBottom="8px";
     const nl=document.createElement("label");nl.textContent="Item name · आज बदलें";
     const name=document.createElement("input");name.type="text";name.maxLength=100;name.id="menuName_"+id;name.value=saved.name??defaultName;
@@ -111,7 +111,7 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
     const available=document.createElement("input");available.type="checkbox";available.id="menuAvailable_"+id;available.checked=saved.available!==false;al.append(available,document.createTextNode("आज उपलब्ध है"));
     const fl=document.createElement("label");fl.className="menu-photo-label";fl.textContent="📷 मोबाइल से फोटो चुनें";
     const file=document.createElement("input");file.type="file";file.accept="image/*";file.setAttribute("aria-label","Choose food photo for "+defaultName);file.id="menuFile_"+id;fl.htmlFor=file.id;
-    const photoHint=document.createElement("p");photoHint.className="hint";photoHint.textContent="फोटो चुनकर Preview देखें, फिर Save website changes दबाएं।";
+    const photoHint=document.createElement("p");photoHint.className="hint";photoHint.textContent=(id==="familyPack"?"Family Pack · 3–4 लोग | ":id==="partyPack"?"Party Pack · 8–10 लोग | ":"")+"फोटो चुनें, मेन्यू/रेट बदलें और Preview देखकर Save website changes दबाएं।";
     const preview=document.createElement("img");preview.className="preview";preview.alt=defaultName+" preview";preview.style.display="block";preview.src=saved.image_url||(id==="dailyTiffin"?"./images/tiffin.svg":"./images/lunch.svg");
     const photoStatus=document.createElement("p");photoStatus.className="hint";photoStatus.textContent=saved.image_url?"✅ पहले से सेव फोटो":"अभी डिफ़ॉल्ट फोटो लगी है";
     file.addEventListener("change",()=>{if(file.files[0]){preview.src=URL.createObjectURL(file.files[0]);photoStatus.textContent="✅ नई फोटो चुनी गई है — बदलाव सेव करना न भूलें।";}});
