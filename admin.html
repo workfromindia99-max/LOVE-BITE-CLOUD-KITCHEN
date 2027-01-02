@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff7ee">
-<title>LOVE BITE | Admin</title>
+<title>HERITAGE ELITE THALI | Admin</title>
 <style>
 :root{color-scheme:light;--ink:#29231f;--muted:#71675f;--red:#c63d2d;--cream:#fff7ee;--line:#eee5d8}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -20,22 +20,24 @@ button.secondary{background:#f6eee5;color:var(--ink)}button:disabled{opacity:.6}
 .hidden{display:none!important}.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.settings-grid label{margin-top:8px}.settings-grid input{margin-top:4px}.hint{font-size:12px;color:#71675f}.preview{width:100%;max-width:220px;height:150px;object-fit:contain;background:#fff7ee;border:1px solid #d9bd83;border-radius:10px;margin-top:9px}.settings-grid input[type="file"]{display:block;box-sizing:border-box;width:100%;min-height:58px;padding:10px;margin-top:7px;border:2px dashed #c49a55;border-radius:10px;background:#fff1c9;color:#3b3329;font-size:15px;font-weight:800;cursor:pointer}.settings-grid input[type="file"]::file-selector-button{min-height:38px;margin-right:10px;padding:8px 13px;border:0;border-radius:8px;background:#f2c14e;color:#38280b;font-size:14px;font-weight:900;cursor:pointer}.menu-edit-card{min-width:0;padding:14px;border:1px solid #d9bd83;border-radius:12px;background:#fff;box-shadow:0 3px 12px #4b2c1408}.menu-edit-card strong{font-size:15px;line-height:1.35;color:#14533f}.menu-photo-label{display:block;margin-top:12px;padding:8px 10px;border-radius:9px;background:#f6ecd8;color:#62471e;font-weight:850}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 @media(max-width:560px){header{padding:16px 4%}.brand{gap:10px;padding:10px 12px}.brand-mascot{flex-basis:54px;width:54px;height:54px;border-radius:16px}.brand-mascot svg{width:47px;height:47px}.brand-main{font-size:clamp(28px,8vw,38px)!important;letter-spacing:1px!important}.brand-cloud{font-size:clamp(18px,5vw,25px)!important;letter-spacing:1px!important}.panel{padding:17px}main{margin-top:18px}h1{font-size:22px}}
 
-/* LOVE BITE admin — clear premium navy, teal and champagne interface */
-:root{--navy:#102b42;--teal:#18574f;--gold:#d6b15e;--ink:#19384a;--paper:#fffaf0}
-body{background:radial-gradient(circle at 8% 5%,#ead9b4,transparent 34%),linear-gradient(145deg,#fdf8ec,#e6eee8)!important;color:var(--ink)!important}
-header,.topline{background:linear-gradient(110deg,#102b42,#18574f)!important;color:#fffaf0!important;border-bottom:3px solid var(--gold)!important}
-h1,h2,h3{color:#153e50!important;text-shadow:0 1px 0 #fff,0 2px 5px #173d3b18!important}
-.panel,.card,.settings-grid>div{background:linear-gradient(145deg,#fffefa,#f5eedf)!important;border:1px solid #dfc98f!important;border-radius:16px!important;box-shadow:0 10px 26px #173d3b12!important}
-label{color:#21495a!important;font-weight:850!important}
-input,select,textarea{background:#fffdf7!important;color:#19384a!important;border:1px solid #d8c69b!important;font-size:16px!important}
-button,.button{background:linear-gradient(135deg,#1d6658,#123d4e)!important;color:#fff!important;border:1px solid #d6b15e!important;border-radius:11px!important;font-weight:850!important;box-shadow:0 5px 13px #123d4e22!important}
-button.secondary{background:linear-gradient(135deg,#e6d5a8,#c9a85d)!important;color:#17384d!important}
-.status,.hint{color:#4d6570!important}
+/* HERITAGE ELITE THALI — royal blue and gold admin theme */
+:root{color-scheme:dark;--ink:#fff4dc;--muted:#d7c9a8;--red:#e5bd62;--cream:#071a3b;--line:#b88e42}
+body{background:linear-gradient(145deg,#04132d,#0a2857 55%,#04132d)!important;color:#fff4dc!important}
+header{background:linear-gradient(135deg,#071a3b,#0b2b5b 55%,#04132d)!important;border-bottom:3px solid #e5bd62!important}
+.brand{background:linear-gradient(145deg,#12386f,#082451 58%,#04132d)!important;border:2px solid #e5bd62!important;box-shadow:0 14px 30px #0008,inset 0 0 0 4px #ffffff12!important;color:#fff4dc!important}
+.brand-main,.brand b{color:#ffe39a!important;-webkit-text-fill-color:#ffe39a!important;text-shadow:0 2px 0 #634a1e,0 5px 12px #000b!important}
+.brand-cloud,.brand span,.brand small{color:#fff0c4!important}
+.panel{background:linear-gradient(150deg,#102f68,#071a3b)!important;border:1px solid #d6ad55!important;box-shadow:0 14px 32px #0007!important;color:#fff4dc!important}
+h1,h2,h3,label{color:#ffe39a!important}
+.muted,.hint{color:#e5d9bb!important}
+input,select,textarea{background:#fffdf6!important;color:#132d52!important;border:1px solid #d9c47f!important}
+button,.button{background:linear-gradient(135deg,#e8c45f,#b88a2d)!important;color:#071b49!important;border:1px solid #fff0b8!important;font-weight:900!important}
+button.secondary{background:linear-gradient(135deg,#153b76,#09214e)!important;color:#fff0c4!important;border:1px solid #d6ad55!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<header><div class="brand"><div class="brand-mascot" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 16c-1-7 9-10 13-4 5-6 15-2 13 6 7 1 8 11 1 14H17c-8-3-5-14 5-16Z" fill="#fff" stroke="#bd8a53" stroke-width="2.5" stroke-linejoin="round"/><path d="M25 17c2-3 5-3 7 0m6-1c2-3 5-3 7 0" fill="none" stroke="#e4b879" stroke-width="2" stroke-linecap="round"/><path d="M13 34h38l-4 13c-1 4-5 7-10 7H27c-5 0-9-3-10-7l-4-13Z" fill="#d98b4f" stroke="#8e5b39" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 37h28" stroke="#fff0d6" stroke-width="3" stroke-linecap="round"/><path d="M25 43c2 2 4 2 6 0m7 0c2 2 4 2 6 0" fill="none" stroke="#fff8e8" stroke-width="2" stroke-linecap="round"/><path d="M29 49c3 2 5 2 8 0" fill="none" stroke="#fff8e8" stroke-width="2" stroke-linecap="round"/><path d="M10 27c-3-4-1-7 2-9m40 9c3-4 1-7-2-9" fill="none" stroke="#bd8a53" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="brand-copy"><span class="brand-main">LOVE BITE</span><span class="brand-cloud">CLOUD KITCHEN</span><span class="brand-tagline">GHAR JAISA SWAD · PURE VEG</span><span style="display:block;width:max-content;max-width:100%;margin-top:8px;padding:4px 10px;border-radius:30px;background:#f4eee4;border:1px solid #e9dfd0;color:#936b43;font-size:12px;font-weight:800;letter-spacing:.4px">ASLI INDIAN SWAD</span><span style="display:block;font-size:11px;color:#79613a;letter-spacing:.5px;margin-top:6px">Royal Taste • Indian Tradition</span><span style="display:block;font-size:11px;color:#71675f;letter-spacing:1.2px;margin-top:8px">ADMIN PANEL</span></div></div><p>Private order dashboard · Zirakpur</p><p style="margin-top:12px"><a class="button" href="https://g.page/r/CYXpJuiw8GBnEAE/review" target="_blank" rel="noopener">⭐ Google Review Link</a></p></header>
+<header><div class="brand"><div class="brand-mascot" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 16c-1-7 9-10 13-4 5-6 15-2 13 6 7 1 8 11 1 14H17c-8-3-5-14 5-16Z" fill="#fff" stroke="#bd8a53" stroke-width="2.5" stroke-linejoin="round"/><path d="M25 17c2-3 5-3 7 0m6-1c2-3 5-3 7 0" fill="none" stroke="#e4b879" stroke-width="2" stroke-linecap="round"/><path d="M13 34h38l-4 13c-1 4-5 7-10 7H27c-5 0-9-3-10-7l-4-13Z" fill="#d98b4f" stroke="#8e5b39" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 37h28" stroke="#fff0d6" stroke-width="3" stroke-linecap="round"/><path d="M25 43c2 2 4 2 6 0m7 0c2 2 4 2 6 0" fill="none" stroke="#fff8e8" stroke-width="2" stroke-linecap="round"/><path d="M29 49c3 2 5 2 8 0" fill="none" stroke="#fff8e8" stroke-width="2" stroke-linecap="round"/><path d="M10 27c-3-4-1-7 2-9m40 9c3-4 1-7-2-9" fill="none" stroke="#bd8a53" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="brand-copy"><span class="brand-main">HERITAGE<br>ELITE THALI</span><span class="brand-cloud">CLOUD KITCHEN</span><span style="display:block;width:max-content;max-width:100%;margin-top:8px;padding:4px 10px;border-radius:30px;background:#f4eee4;border:1px solid #e9dfd0;color:#936b43;font-size:12px;font-weight:800;letter-spacing:.4px">ASLI INDIAN SWAD</span><span style="display:block;font-size:11px;color:#79613a;letter-spacing:.5px;margin-top:6px">Royal Taste • Indian Tradition</span><span style="display:block;font-size:11px;color:#71675f;letter-spacing:1.2px;margin-top:8px">ADMIN PANEL</span></div></div><p>Private order dashboard · Zirakpur</p><p style="margin-top:12px"><a class="button" href="https://g.page/r/CYXpJuiw8GBnEAE/review" target="_blank" rel="noopener">⭐ Google Review Link</a></p></header>
 <main>
 <section class="panel" id="loginPanel">
 <h1>Admin Login</h1><p class="muted">अपने सुरक्षित Owner/Admin account से login करें। यहां से Customer Website का मेन्यू, फोटो, कीमतें और ऑर्डर संभालें।</p>
@@ -46,7 +48,7 @@ button.secondary{background:linear-gradient(135deg,#e6d5a8,#c9a85d)!important;co
 </form><div id="loginStatus" class="status" role="status"></div>
 </section>
 <section class="panel hidden" id="settingsPanel">
-<h2>👑 LOVE BITE · Website & Menu Manager</h2>
+<h2>👑 HERITAGE ELITE THALI · Website & Menu Manager</h2>
 
 <p class="muted">पहले Full Menu & Add-ons अपडेट करें। फिर आज का मेन्यू और वेबसाइट की बाकी जानकारी बदलें। अंत में Save website changes दबाएं।</p>
 <div style="margin:14px 0 18px;padding:18px;border:3px solid #168a45;border-radius:16px;background:linear-gradient(135deg,#f0fff4,#fffaf0)">
@@ -58,9 +60,9 @@ button.secondary{background:linear-gradient(135deg,#e6d5a8,#c9a85d)!important;co
 <div style="border:2px solid #c49a55;border-radius:12px;padding:12px;background:#fffaf0"><label>🌙 Dinner में आज क्या मिलेगा?</label><textarea id="menuDinnerText" rows="3" placeholder="आज के डिनर के आइटम लिखें"></textarea><label for="dinnerPrice">Dinner की कीमत (₹)</label><input id="dinnerPrice" type="number" min="1" step="1" inputmode="numeric" placeholder="जैसे 80"><label for="dinnerDailyPhoto" style="display:block;margin-top:14px;font-size:16px;color:#14533f">📸 Dinner की फोटो यहाँ से लगाएँ</label><input id="dinnerDailyPhoto" type="file" accept="image/*" style="display:block!important;visibility:visible!important;opacity:1!important;width:100%;min-height:58px"><img id="dinnerDailyPreview" class="preview" alt="Dinner photo preview"></div>
 </div>
 <div style="margin-top:12px"><button id="saveTodayMenu" type="button" style="background:#168a45;width:100%;font-size:17px">✅ आज का Breakfast · Lunch · Dinner मेन्यू सेव करें</button></div>
-</div><div style="margin:14px 0 8px;padding:14px 16px;border:2px solid #d9bd83;border-radius:14px;background:#fffaf0"><h3 style="margin:0 0 6px;color:#14533f">🍽️ Full Menu & Add-ons · पूरी मेन्यू एडिटिंग</h3><p class="hint" style="margin:0">हर कार्ड का नाम, विवरण, कीमत और फोटो अलग-अलग बदलें। Family Pack में 3–4 लोगों और Party Pack में 8–10 लोगों की प्रस्तावित मात्रा पहले से लिखी है। जरूरत के अनुसार Admin Panel से बदल सकते हैं। फोटो चुनकर Preview देखें, फिर नीचे Save website changes दबाएं।</p><div id="editableMenuAdmin" class="settings-grid"></div></div><h3 style="margin:22px 0 8px;color:#14533f">⚙️ बाकी Website Settings</h3><div class="settings-grid"><div style="grid-column:1/-1;border:1px solid #d9bd83;border-radius:12px;padding:14px;background:#fffaf0"><h3 style="margin:0 0 8px">📧 Customer Website Email</h3><label for="siteEmail">Website contact email address</label><input id="siteEmail" type="email" placeholder="yourbusiness@example.com" autocomplete="email"><p class="hint">Save करने पर Customer Website के footer में email और mail link अपने-आप बदल जाएगा।</p></div><div style="grid-column:1/-1;background:linear-gradient(135deg,#173f3b,#20584a);border:2px solid #d6b467;border-radius:16px;padding:18px;margin:4px 0;text-align:center;color:#fff8e9"><h2 style="margin:0 0 7px;color:#f5d991">ORDER NOW</h2><h3 style="margin:0 0 7px;color:#ffe3a0;font-size:21px">📋 आज का मेन्यू · Today's Menu</h3><p style="font-size:14px;line-height:1.7;margin:0;color:#fff8e9">पता भरने और ऑर्डर करने से पहले देखें कि आज Breakfast, Lunch और Dinner में क्या मिल रहा है।</p></div><div style="grid-column:1/-1;background:#fff4e8;border:2px solid #e8c9a8;border-radius:14px;padding:16px;margin:4px 0"><h3 style="margin:0 0 6px;color:#a52a22;font-size:22px">📋 आज का मेन्यू सेट करें</h3><p class="hint" style="font-size:14px;margin:0">रोज़ यहां लिखें कि LOVE BITE में आज ग्राहक को क्या मिलेगा। नीचे पांचों खाने के बॉक्स भरें और <b>आज का मेन्यू सेव करें</b> दबाएं। सेव होने के बाद यही जानकारी Customer Website पर पहले दिखाई देगी।</p></div><div><label>⭐ ⭐ ₹99 Complete Veg Thali में क्या मिलेगा?</label><textarea id="menuThaliText" rows="3" placeholder="कम्प्लीट वेज थाली"></textarea></div>
+</div><div style="margin:14px 0 8px;padding:14px 16px;border:2px solid #d9bd83;border-radius:14px;background:#fffaf0"><h3 style="margin:0 0 6px;color:#14533f">🍽️ Full Menu & Add-ons · पूरी मेन्यू एडिटिंग</h3><p class="hint" style="margin:0">हर कार्ड का नाम, विवरण, कीमत और फोटो अलग-अलग बदलें। Family Pack में 3–4 लोगों और Party Pack में 8–10 लोगों की प्रस्तावित मात्रा पहले से लिखी है। जरूरत के अनुसार Admin Panel से बदल सकते हैं। फोटो चुनकर Preview देखें, फिर नीचे Save website changes दबाएं।</p><div id="editableMenuAdmin" class="settings-grid"></div></div><h3 style="margin:22px 0 8px;color:#14533f">⚙️ बाकी Website Settings</h3><div class="settings-grid"><div style="grid-column:1/-1;border:1px solid #d9bd83;border-radius:12px;padding:14px;background:#fffaf0"><h3 style="margin:0 0 8px">📧 Customer Website Email</h3><label for="siteEmail">Website contact email address</label><input id="siteEmail" type="email" placeholder="yourbusiness@example.com" autocomplete="email"><p class="hint">Save करने पर Customer Website के footer में email और mail link अपने-आप बदल जाएगा।</p></div><div style="grid-column:1/-1;background:linear-gradient(135deg,#173f3b,#20584a);border:2px solid #d6b467;border-radius:16px;padding:18px;margin:4px 0;text-align:center;color:#fff8e9"><h2 style="margin:0 0 7px;color:#f5d991">ORDER NOW</h2><h3 style="margin:0 0 7px;color:#ffe3a0;font-size:21px">📋 आज का मेन्यू · Today's Menu</h3><p style="font-size:14px;line-height:1.7;margin:0;color:#fff8e9">पता भरने और ऑर्डर करने से पहले देखें कि आज Breakfast, Lunch और Dinner में क्या मिल रहा है।</p></div><div style="grid-column:1/-1;background:#fff4e8;border:2px solid #e8c9a8;border-radius:14px;padding:16px;margin:4px 0"><h3 style="margin:0 0 6px;color:#a52a22;font-size:22px">📋 आज का मेन्यू सेट करें</h3><p class="hint" style="font-size:14px;margin:0">रोज़ यहां लिखें कि HERITAGE ELITE THALI में आज ग्राहक को क्या मिलेगा। नीचे पांचों खाने के बॉक्स भरें और <b>आज का मेन्यू सेव करें</b> दबाएं। सेव होने के बाद यही जानकारी Customer Website पर पहले दिखाई देगी।</p></div><div><label>⭐ ⭐ ₹99 Complete Veg Thali में क्या मिलेगा?</label><textarea id="menuThaliText" rows="3" placeholder="कम्प्लीट वेज थाली"></textarea></div>
 <div><label>⭐ ₹149 Special Veg Thali + Kheer में क्या मिलेगा?</label><textarea id="menuSpecialThaliText" rows="3" placeholder="स्पेशल वेज थाली, खीर आदि लिखें"></textarea></div>
-<div><label>LOVE BITE Logo</label><input id="logoFile" type="file" accept="image/*"><input id="logoUrl" placeholder="Logo image URL"><img id="logoPreview" class="preview" alt="Logo preview"></div>
+<div><label>HERITAGE ELITE THALI Logo</label><input id="logoFile" type="file" accept="image/*"><input id="logoUrl" placeholder="Logo image URL"><img id="logoPreview" class="preview" alt="Logo preview"></div>
 <div><label>Breakfast photo</label><input id="breakfastFile" type="file" accept="image/*"><input id="breakfastUrl" placeholder="Image URL"></div>
 <div><label>Lunch photo</label><input id="lunchFile" type="file" accept="image/*"><input id="lunchUrl" placeholder="Image URL"></div>
 <div><label>Dinner photo</label><input id="dinnerFile" type="file" accept="image/*"><input id="dinnerUrl" placeholder="Image URL"></div>
@@ -80,7 +82,7 @@ button.secondary{background:linear-gradient(135deg,#e6d5a8,#c9a85d)!important;co
 <div id="ordersStatus" class="status" role="status">Loading orders…</div><div id="ordersList"></div>
 </section>
 <section class="panel"><p class="muted">Security note: never share your password or private service-role key in chat. This page uses the public project key and Supabase sign-in; database access is controlled by your Supabase Row Level Security policies.</p><a class="button" href="./">Back to website</a>
- </section>
+<a class="button" href="https://www.instagram.com/heritageelitethalicloudkitchen?jplx=cmRlZnV0NTJ1MDhi" target="_blank" rel="noopener">📸 HERITAGE ELITE Instagram</a> <a class="button" href="https://www.facebook.com/share/1AXcdSh14C/" target="_blank" rel="noopener">📘 HERITAGE ELITE Facebook</a></section>
 </main>
 <script>
 (() => {
@@ -164,7 +166,7 @@ button.secondary{background:linear-gradient(135deg,#e6d5a8,#c9a85d)!important;co
  }
  values.editable_menu=nextMenu;
     
- const {error}=await client.from("love_bite_site_settings").upsert(values,{onConflict:"id"});if(error)throw error;status($("settingsStatus"),"Saved! Open or refresh the customer website to see the changes.","ok");}catch(e){const msg=e.message||String(e);const schemaHint=/PGRST204|schema cache|column .* does not exist/i.test(msg)?"\n\nFIX: Supabase SQL Editor में updated supabase-setup.sql चलाएँ, फिर Reload saved settings दबाएँ. SQL file: https://github.com/workfromindia99-max/LOVE-BITE-CLOUD-KITCHEN/blob/main/menu-editor-migration.sql":"";status($("settingsStatus"),"Could not save: "+msg+schemaHint,"error");}finally{btn.disabled=false;}}
+ const {error}=await client.from("love_bite_site_settings").upsert(values,{onConflict:"id"});if(error)throw error;status($("settingsStatus"),"Saved! Open or refresh the customer website to see the changes.","ok");}catch(e){const msg=e.message||String(e);const schemaHint=/PGRST204|schema cache|column .* does not exist/i.test(msg)?"\n\nFIX: Supabase SQL Editor में updated supabase-setup.sql चलाएँ, फिर Reload saved settings दबाएँ. SQL file: ./menu-editor-migration.sql":"";status($("settingsStatus"),"Could not save: "+msg+schemaHint,"error");}finally{btn.disabled=false;}}
  const showDashboard=async(user)=>{if((user.email||"").toLowerCase()!=="workfromindia99@gmail.com"){await client.auth.signOut();dashboard.classList.add("hidden");settingsPanel.classList.add("hidden");loginPanel.classList.remove("hidden");status($("loginStatus"),"Access denied. This is a private owner/admin account. Customer accounts cannot access the admin panel.","error");return;}loginPanel.classList.add("hidden");dashboard.classList.remove("hidden");settingsPanel.classList.remove("hidden");$("signedIn").textContent="Owner/Admin: "+(user.email||"admin");loadOrders();loadSettings();};
  async function loadOrders(){
    status($("ordersStatus"),"Loading saved orders…");$("ordersList").replaceChildren();
@@ -172,7 +174,7 @@ button.secondary{background:linear-gradient(135deg,#e6d5a8,#c9a85d)!important;co
    if(result.error && /created_at|column/i.test(result.error.message)) result=await client.from("love_bite_orders").select("*").limit(100);
    if(result.error){status($("ordersStatus"),"Could not read the orders table. "+result.error.message+"\nCheck that the orders table exists and its RLS policy allows the signed-in admin to SELECT orders.","error");return;}
    const rows=result.data||[];
-   if(!rows.length){status($("ordersStatus"),"No saved orders found in the new LOVE BITE order table yet.","");return;}
+   if(!rows.length){status($("ordersStatus"),"No saved orders found for HERITAGE ELITE THALI yet.","");return;}
    status($("ordersStatus"),rows.length+" saved order record(s).","ok");
    const candidates = {
      "Customer name":["customer_name","customer","name","full_name","customername","user_name"],
@@ -229,12 +231,12 @@ button.secondary{background:linear-gradient(135deg,#e6d5a8,#c9a85d)!important;co
          const customer=String(row.customer_name||row.name||"Customer");
          const item=String(row.item_name||row.item||row.product_name||"your order");
          const messages={
-           New:"Your order has been received by LOVE BITE. Thank you!",
-           Pending:"Your order at LOVE BITE is currently pending. We will update you shortly.",
-           Received:"Good news! Your order at LOVE BITE has been accepted.",
-           Cancelled:"We are sorry. Your order at LOVE BITE has been cancelled. Please contact us if you need help."
+           New:"Your order has been received by HERITAGE ELITE THALI. Thank you!",
+           Pending:"Your order at HERITAGE ELITE THALI is currently pending. We will update you shortly.",
+           Received:"Good news! Your order at HERITAGE ELITE THALI has been accepted.",
+           Cancelled:"We are sorry. Your order at HERITAGE ELITE THALI has been cancelled. Please contact us if you need help."
          };
-         const message="Hello "+customer+"\n\n"+messages[next]+"\n\nOrder: "+item+"\nThank you — LOVE BITE";
+         const message="Hello "+customer+"\n\n"+messages[next]+"\n\nOrder: "+item+"\nThank you — HERITAGE ELITE THALI";
          window.open("https://wa.me/"+destination+"?text="+encodeURIComponent(message),"_blank");
          sendStatus.disabled=true;statusNote.textContent="Saving order status…";
          const {error}=await client.from("love_bite_orders").update({order_status:next}).eq("id",row.id);
