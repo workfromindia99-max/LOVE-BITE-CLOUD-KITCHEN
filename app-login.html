@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff7ee">
-<title>Punjab Da Rajwada | Customer Login</title>
+<title>LOVE BITE | Customer Login</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(145deg,#fff0df,#fffaf4);color:#33251e;display:flex;align-items:center;justify-content:center;padding:18px}
 main{width:100%;max-width:440px;background:#fff;border:1px solid #f0ddca;border-radius:22px;padding:26px 22px;box-shadow:0 12px 38px #5a2b1614;text-align:center}
@@ -20,11 +20,11 @@ button:disabled{opacity:.55}.switch{background:#fff0df;color:#8d3028;border:1px 
 #appbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:4px 12px;background:#fff7ee;border-bottom:1px solid #ead9c8;font-size:13px}
 #logout{width:auto;margin:0;padding:8px 13px;font-size:13px}
 iframe{display:block;width:100%;height:calc(100% - 48px);border:0}
-</style>
+body{background:radial-gradient(circle at 10% 8%,#e9d9b5,transparent 34%),linear-gradient(145deg,#fffaf0,#e6eee8)!important;color:#17384d!important}main{background:linear-gradient(145deg,#fffefa,#f4eddd)!important;border:1px solid #d9bd72!important;box-shadow:0 16px 38px #102b4230!important}.brand{color:#153e50!important;text-shadow:0 2px 0 #e5d3a2,0 4px 8px #153e5033!important}.tag{color:#276253!important}h1{color:#153e50!important}button{background:linear-gradient(135deg,#1d6658,#123d4e)!important;border:1px solid #d6b15e!important}#directLoginBtn{background:linear-gradient(135deg,#245e9a,#153d68)!important}</style>
 </head>
 <body>
 <main id="loginCard">
-  <div class="brand">PUNJAB DA RAJWADA ❤️</div>
+  <div class="brand">LOVE BITE ❤️</div>
   <div class="tag">Ghar Jaisa Swad · Customer App</div>
   <h1 id="heading">Customer Sign Up</h1>
   <p id="intro">Pehli baar account banayein. Email ID aur apna password set karein.</p>
@@ -49,8 +49,8 @@ iframe{display:block;width:100%;height:calc(100% - 48px);border:0}
   <p class="note">Email par verification link aayega. Verification ke baad email ID aur password se login karein. Password kisi ke saath share na karein.</p>
 </main>
 <div id="app" class="hidden">
-  <div id="appbar"><span>Signed in · Punjab Da Rajwada</span><button id="logout" type="button">Logout</button></div>
-  <iframe id="siteFrame" title="Punjab Da Rajwada customer website" src="about:blank"></iframe>
+  <div id="appbar"><span>Signed in · LOVE BITE</span><button id="logout" type="button">Logout</button></div>
+  <iframe id="siteFrame" title="LOVE BITE customer website" src="about:blank"></iframe>
 </div>
 <script src="./supabase.js"></script>
 <script>
@@ -102,7 +102,7 @@ document.getElementById('modeBtn').addEventListener('click',function(event){
 function showApp(){
   loginCard.classList.add('hidden');app.classList.remove('hidden');
   const frame=document.getElementById('siteFrame');
-  if(frame.getAttribute('src')==='about:blank') frame.src='./site.html';
+  if(frame.getAttribute('src')==='about:blank') frame.src='./customer.html';
 }
 function showLogin(){app.classList.add('hidden');loginCard.classList.remove('hidden');document.getElementById('siteFrame').src='about:blank';}
 async function checkSession(){
