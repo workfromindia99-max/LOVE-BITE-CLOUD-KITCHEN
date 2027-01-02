@@ -1,13 +1,13 @@
 {
-  "name": "HERITAGE ELITE THALI",
-  "short_name": "HERITAGE ELITE THALI",
-  "description": "HERITAGE ELITE THALI Cloud Kitchen — Asli Punjabi Swad",
+  "name": "LOVE BITE",
+  "short_name": "LOVE BITE",
+  "description": "LOVE BITE Cloud Kitchen — Asli Punjabi Swad",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fbf5e8",
-  "theme_color": "#123f35",
+  "background_color": "#fffaf1",
+  "theme_color": "#123d4e",
   "lang": "en-IN",
   "icons": [
     {
