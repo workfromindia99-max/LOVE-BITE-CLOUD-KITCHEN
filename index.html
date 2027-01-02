@@ -830,6 +830,98 @@ header nav a:hover,header nav a:focus-visible{
   #meals .card p#menuDinner{font-size:19px!important;min-height:92px!important;padding:14px 10px!important}
 }
 
+
+/* Full-site deep royal-blue theme with a larger, prominent brand logo. */
+html{background:#04132d!important}
+body{
+ background:linear-gradient(145deg,#020b1d 0%,#061a3b 42%,#0a2c5b 100%)!important;
+ background-attachment:fixed!important;
+ color:#f5f7ff!important;
+}
+header{
+ background:linear-gradient(110deg,#020b1d 0%,#082653 55%,#061a3b 100%)!important;
+ border-bottom:2px solid #d8b45f!important;
+ box-shadow:0 8px 24px #0008!important;
+}
+header .brand{
+ width:min(100%,900px)!important;
+ max-width:900px!important;
+ min-width:0!important;
+ padding:15px 20px!important;
+ gap:20px!important;
+ background:linear-gradient(145deg,#123c78 0%,#092653 58%,#04142f 100%)!important;
+ border:2px solid #e3c16e!important;
+ box-shadow:0 12px 30px #0009,inset 0 0 0 3px #ffffff12!important;
+}
+header .brand-crest{
+ flex:0 0 142px!important;
+ width:142px!important;
+ height:142px!important;
+ border-radius:22px!important;
+ border:3px solid #f0d58c!important;
+ box-shadow:0 0 0 5px #e3c16e30,0 10px 24px #0009!important;
+}
+header .brand-crest img,header .brand-crest svg{
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+}
+header .brand-main{
+ font-size:clamp(30px,4.5vw,48px)!important;
+ color:#ffe5a0!important;-webkit-text-fill-color:#ffe5a0!important;
+ text-shadow:0 2px 0 #72501b,0 5px 14px #000b!important;
+}
+header .brand-cloud{
+ font-size:clamp(19px,2.8vw,27px)!important;
+ color:#fff2c9!important;-webkit-text-fill-color:#fff2c9!important;
+}
+header .brand-copy small,header .brand-copy small[style]{
+ color:#f5e6bd!important;-webkit-text-fill-color:#f5e6bd!important;
+}
+nav a{
+ background:linear-gradient(135deg,#123d78,#061b3c)!important;
+ color:#fff!important;border:1px solid #d6b45f!important;
+ box-shadow:0 3px 9px #0005!important;
+}
+section,.light,#meals,#new-menu,#meal-bowl-combos,#order,#contact,#location,#reviews,#account{
+ background:linear-gradient(145deg,#061735 0%,#0a2852 55%,#071b3a 100%)!important;
+ color:#f5f7ff!important;
+}
+section h1,section h2,section h3,section p,section label,
+section .sub,section strong{color:#f7f1df}
+section h2{ text-shadow:0 2px 8px #0008!important }
+.card,.order-area,.review-card,.menu-card{
+ background:linear-gradient(145deg,#12386a 0%,#0a2850 58%,#061a38 100%)!important;
+ color:#fff!important;border:1px solid #d4b15f!important;
+ box-shadow:0 10px 24px #0006!important;
+}
+.card h3,.card p:not(.daily-menu-text),.card label{color:#fff4d8!important}
+#serviceTimings>div{
+ background:linear-gradient(145deg,#12386a,#061a38)!important;
+ border-color:#d9b866!important;
+}
+#serviceTimings h2,#serviceTimings>div>p{color:#fff1cb!important}
+#serviceTimings>div>div>div{
+ background:linear-gradient(145deg,#173f76,#0a2850)!important;
+ border-color:#d5b66d!important;
+}
+#serviceTimings strong,#serviceTimings [id$="ServiceTime"]{color:#fff0c7!important}
+input,select,textarea{
+ background:#fffdf7!important;color:#142b49!important;border:1px solid #d8bc78!important;
+}
+button,.btn{
+ box-shadow:0 5px 13px #0005!important;
+}
+footer{
+ background:linear-gradient(145deg,#020b1d,#082653)!important;
+ color:#fff1cf!important;border-top:2px solid #d8b45f!important;
+}
+@media(max-width:700px){
+ header .brand{width:100%!important;max-width:100%!important;padding:10px 11px!important;gap:10px!important}
+ header .brand-crest{flex:0 0 104px!important;width:104px!important;height:104px!important;border-radius:16px!important}
+ header .brand-main{font-size:clamp(23px,6.3vw,32px)!important;letter-spacing:.6px!important}
+ header .brand-cloud{font-size:15px!important;letter-spacing:.8px!important}
+ header .brand-copy small,header .brand-copy small[style]{font-size:9px!important;letter-spacing:.2px!important}
+}
+
 </style>
 <style>
 #pwaInstallButton{display:none;position:fixed;z-index:9998;left:50%;bottom:18px;transform:translateX(-50%);border:2px solid #f1d58d;border-radius:999px;padding:14px 22px;background:linear-gradient(135deg,#174b3c,#0d392e);color:#fff;font-size:15px;font-weight:900;box-shadow:0 8px 24px #0004;cursor:pointer;white-space:nowrap}#pwaInstallButton.show{display:block}
