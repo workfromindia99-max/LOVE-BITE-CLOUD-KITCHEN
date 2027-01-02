@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#faf8f2"/><stop offset="1" stop-color="#d9c39a"/></linearGradient><linearGradient id="plate" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e7e2d8"/></linearGradient><filter id="sh"><feGaussianBlur stdDeviation="12"/></filter></defs>
+ <rect width="800" height="500" rx="34" fill="url(#bg)"/><circle cx="105" cy="90" r="48" fill="#fff" opacity=".45"/><circle cx="700" cy="400" r="72" fill="#fff" opacity=".35"/>
+ <ellipse cx="400" cy="393" rx="240" ry="35" fill="#43534a" opacity=".14" filter="url(#sh)"/>
+ <ellipse cx="400" cy="280" rx="250" ry="150" fill="#b8a995"/><ellipse cx="400" cy="265" rx="250" ry="150" fill="url(#plate)" stroke="#fff" stroke-width="9"/>
+ <ellipse cx="400" cy="263" rx="218" ry="122" fill="#f2eadb"/>
+ <g><ellipse cx="300" cy="240" rx="92" ry="66" fill="#b85f45"/><ellipse cx="300" cy="231" rx="83" ry="57" fill="#f5ad55"/><path d="M250 224q40-34 92 0" fill="none" stroke="#ffe3a1" stroke-width="8" stroke-linecap="round"/>
+ <ellipse cx="512" cy="240" rx="80" ry="62" fill="#6f956d"/><ellipse cx="512" cy="231" rx="70" ry="52" fill="#93b56f"/><circle cx="490" cy="221" r="9" fill="#f6d16b"/><circle cx="530" cy="241" r="10" fill="#f6d16b"/>
+ <ellipse cx="405" cy="315" rx="100" ry="53" fill="#fffdf7" stroke="#e5dccb" stroke-width="4"/><path d="M330 312q72-35 150 0" fill="none" stroke="#d9c49b" stroke-width="7" stroke-linecap="round"/>
+ </g>
+ <g fill="#293744"><ellipse cx="370" cy="260" rx="8" ry="12"/><ellipse cx="430" cy="260" rx="8" ry="12"/></g><path d="M382 281q18 18 36 0" fill="none" stroke="#b85f45" stroke-width="7" stroke-linecap="round"/>
+ <g fill="#fff" opacity=".85"><path d="M173 166l10-18 10 18-10 18z"/><path d="M630 132l8-15 8 15-8 15z"/></g>
+ <rect x="242" y="425" width="316" height="44" rx="22" fill="#293744"/><text x="400" y="454" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="3" fill="#fff">RAJWADA THALI</text>
+ </svg>
