@@ -15,4 +15,27 @@
 <ellipse cx="256" cy="434" rx="108" ry="24" fill="#fffaf0" stroke="#a8793e" stroke-width="3"/>
 <circle cx="211" cy="431" r="15" fill="#d6a43c"/><circle cx="256" cy="425" r="17" fill="#4d8b57"/><circle cx="301" cy="431" r="15" fill="#b94e2c"/>
 <text x="256" y="493" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#fff4d7" letter-spacing="1">CLOUD KITCHEN</text>
+<!-- Small cheerful Indian-food cartoons around the royal profile -->
+<g stroke="#fff7e4" stroke-width="3" stroke-linejoin="round">
+ <g transform="translate(67 155) rotate(-16)">
+  <path d="M-24 15L0-22 24 15Q0 29-24 15Z" fill="#e7a83d" stroke="#fff0c4" stroke-width="4"/>
+  <path d="M-15 10L0-12 15 10Q0 18-15 10Z" fill="#f6c85d" stroke="#b87828" stroke-width="2"/>
+  <circle cx="-4" cy="7" r="2" fill="#9b4d27" stroke="none"/><circle cx="6" cy="3" r="2" fill="#9b4d27" stroke="none"/>
+ </g>
+ <g transform="translate(445 155)">
+  <ellipse cx="0" cy="11" rx="25" ry="10" fill="#f5eee0" stroke="#fff" stroke-width="3"/>
+  <path d="M-19 7Q-17-17 0-18Q17-17 19 7Z" fill="#fff8df" stroke="#d8b77a" stroke-width="2"/>
+  <circle cx="-7" cy="-3" r="2" fill="#d8b77a" stroke="none"/><circle cx="7" cy="-5" r="2" fill="#d8b77a" stroke="none"/>
+ </g>
+ <g transform="translate(68 331) rotate(-12)">
+  <path d="M-22-4Q-20-23 0-23Q20-23 22-4L18 18H-18Z" fill="#d85a32"/>
+  <path d="M-15-4Q-13-16 0-16Q13-16 15-4" fill="none" stroke="#ffd36e" stroke-width="5"/>
+  <circle cx="-8" cy="3" r="3" fill="#ffd36e" stroke="none"/><circle cx="8" cy="3" r="3" fill="#ffd36e" stroke="none"/>
+ </g>
+ <g transform="translate(445 331)">
+  <path d="M-26-4H26L19 17Q0 29-19 17Z" fill="#d65b38"/>
+  <path d="M-24-4Q-19-19 0-18Q19-19 24-4Z" fill="#f2b84c"/>
+  <circle cx="-9" cy="-8" r="3" fill="#4f9a58" stroke="none"/><circle cx="7" cy="-12" r="3" fill="#4f9a58" stroke="none"/><circle cx="14" cy="-3" r="2.5" fill="#a83f2b" stroke="none"/>
+ </g>
+</g>
 </svg>
