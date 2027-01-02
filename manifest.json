@@ -11,15 +11,9 @@
   "lang": "en-IN",
   "icons": [
     {
-      "src": "https://fjkwcruwogyhtesnteah.supabase.co/storage/v1/object/public/website-photos/logo/1798179022103-1002128198.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "https://fjkwcruwogyhtesnteah.supabase.co/storage/v1/object/public/website-photos/logo/1798179022103-1002128198.png",
-      "sizes": "512x512",
-      "type": "image/png",
+      "src": "./heritage-elite-profile.svg?v=4",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ],
