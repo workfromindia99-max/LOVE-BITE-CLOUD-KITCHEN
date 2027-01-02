@@ -701,6 +701,90 @@ header .brand-cloud,header .brand small{color:#fff0c4!important}
 nav a{color:#ffebbd!important;border:1px solid #d6ad5566!important;border-radius:999px!important;padding:8px 12px!important;background:#ffffff0b!important}
 nav a:hover,nav a:focus-visible{background:linear-gradient(135deg,#e8c45f,#b88a2d)!important;color:#071b49!important}
 @media(max-width:700px){header .brand{background:linear-gradient(145deg,#12386f,#04132d)!important}nav a{background:#ffffff16!important;color:#fff!important}}
+
+/* FINAL COMPACT ROYAL-YELLOW PROFILE — mobile-first readability */
+header{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:8px!important;
+  padding:8px 10px!important;
+  background:linear-gradient(135deg,#f6d978 0%,#ffedaa 48%,#e8bd4f 100%)!important;
+  border-bottom:3px solid #9b6b19!important;
+  box-shadow:0 5px 16px rgba(83,55,10,.18)!important;
+}
+header .brand{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-start!important;gap:10px!important;
+  width:max-content!important;max-width:100%!important;min-width:0!important;
+  padding:7px 12px!important;margin:0 auto!important;
+  background:linear-gradient(145deg,#fff4c5 0%,#f3d36d 55%,#ffe9a0 100%)!important;
+  border:2px solid #a9771e!important;border-radius:15px!important;
+  box-shadow:0 5px 14px rgba(83,55,10,.2),inset 0 1px 0 #fff9dc!important;
+}
+header .brand:after{inset:4px!important;border-color:rgba(145,96,18,.22)!important;border-radius:10px!important}
+header .brand-crest{
+  display:block!important;flex:0 0 66px!important;width:66px!important;height:66px!important;
+  max-width:66px!important;object-fit:cover!important;object-position:center!important;
+  border:2px solid #95651a!important;border-radius:12px!important;
+  background:#fff4c5!important;box-shadow:0 3px 8px rgba(69,47,12,.2)!important;
+}
+header .brand-copy{
+  display:flex!important;flex:1 1 auto!important;min-width:0!important;
+  flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+  text-align:left!important;gap:1px!important;
+}
+header .brand-main{
+  display:block!important;font-family:Georgia,serif!important;
+  font-size:clamp(20px,3vw,27px)!important;line-height:1.02!important;
+  letter-spacing:.35px!important;font-weight:900!important;
+  color:#76251f!important;-webkit-text-fill-color:#76251f!important;
+  background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;
+  text-shadow:0 1px 0 #fff2c6,0 2px 2px rgba(82,38,12,.22)!important;
+}
+header .brand-cloud{
+  display:block!important;font-family:Georgia,serif!important;
+  font-size:clamp(14px,2vw,18px)!important;line-height:1.12!important;
+  letter-spacing:.6px!important;font-weight:900!important;
+  color:#183e35!important;-webkit-text-fill-color:#183e35!important;
+  background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;
+  text-shadow:0 1px 0 #fff4d0!important;
+}
+header .brand-copy small,
+header .brand-copy small[style]{
+  display:block!important;max-width:100%!important;margin:2px 0 0!important;
+  padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+  color:#49320e!important;-webkit-text-fill-color:#49320e!important;
+  font-size:10px!important;line-height:1.2!important;letter-spacing:.35px!important;
+  font-weight:900!important;text-align:left!important;text-shadow:none!important;
+}
+header nav{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  flex-wrap:wrap!important;gap:4px!important;width:100%!important;
+}
+header nav a{
+  color:#38250a!important;text-shadow:none!important;
+  font-size:12px!important;font-weight:900!important;
+  padding:5px 8px!important;border:1px solid rgba(117,78,15,.18)!important;
+  border-radius:18px!important;background:rgba(255,249,220,.62)!important;
+}
+header nav a:hover,header nav a:focus-visible{
+  color:#fff!important;background:#76251f!important;
+}
+@media(min-width:701px){
+  header{flex-direction:row!important;justify-content:space-between!important;padding:8px 18px!important}
+  header .brand{margin:0!important}
+  header nav{width:auto!important;flex:1 1 auto!important;justify-content:flex-end!important}
+}
+@media(max-width:700px){
+  header{padding:7px 8px!important;gap:7px!important}
+  header .brand{width:min(100%,390px)!important;gap:8px!important;padding:6px 9px!important}
+  header .brand-crest{flex-basis:58px!important;width:58px!important;height:58px!important;max-width:58px!important;border-radius:10px!important}
+  header .brand-main{font-size:clamp(19px,5.5vw,24px)!important;line-height:1.03!important}
+  header .brand-cloud{font-size:14px!important;line-height:1.1!important}
+  header .brand-copy small,header .brand-copy small[style]{font-size:9px!important;line-height:1.15!important;letter-spacing:.15px!important}
+  header nav{gap:3px!important}
+  header nav a{font-size:11px!important;padding:4px 7px!important}
+}
+
 </style>
 <style>
 #pwaInstallButton{display:none;position:fixed;z-index:9998;left:50%;bottom:18px;transform:translateX(-50%);border:2px solid #f1d58d;border-radius:999px;padding:14px 22px;background:linear-gradient(135deg,#174b3c,#0d392e);color:#fff;font-size:15px;font-weight:900;box-shadow:0 8px 24px #0004;cursor:pointer;white-space:nowrap}#pwaInstallButton.show{display:block}
